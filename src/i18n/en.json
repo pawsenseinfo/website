@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PawSense: leave the door open, keep paws out",
-    "description": "PawSense warns your cat or dog with sound when they approach a room you'd rather they stayed out of. Not on sale yet; join the list to hear when it launches."
+    "description": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. Not on sale yet; join the list to hear when it launches."
   },
   "nav": {
     "cta": "Join the list",
@@ -10,7 +10,7 @@
   },
   "hero": {
     "title": "Leave the door open. Paws stay out.",
-    "lead": "PawSense warns your cat or dog with sound when they approach a room you'd rather they stayed out of. No closed doors, no gates.",
+    "lead": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. No closed doors, no gates.",
     "status": "Not on sale yet. We'll tell the list when it launches."
   },
   "visual": {
@@ -33,7 +33,7 @@
     "steps": [
       {
         "name": "It notices",
-        "text": "It detects a cat or dog coming up to the doorway."
+        "text": "Its camera watches the doorway and spots a cat or dog coming up to it."
       },
       {
         "name": "It warns",
@@ -66,6 +66,10 @@
     "title": "Inside the box",
     "items": [
       {
+        "name": "Camera",
+        "text": "A camera watches the doorway; that's how it spots an approaching cat or dog."
+      },
+      {
         "name": "XIAO ESP32-S3",
         "text": "A thumb-sized processor board with Wi-Fi and Bluetooth. Its small size keeps the enclosure small too."
       },
@@ -81,12 +85,32 @@
   },
   "road": {
     "title": "Where we are",
-    "states": { "done": "Done", "now": "In progress", "next": "Up next" },
+    "states": {
+      "done": "Done",
+      "now": "In progress",
+      "next": "Up next"
+    },
     "stages": [
-      { "state": "done", "name": "Electronics", "text": "A custom circuit board designed around the XIAO ESP32-S3." },
-      { "state": "now", "name": "Enclosure", "text": "We're working on a case that sits in a room like a household object." },
-      { "state": "next", "name": "Home trials", "text": "We'll test in real homes which sound works for which pet." },
-      { "state": "next", "name": "Launch", "text": "The waitlist hears the date and the price first." }
+      {
+        "state": "done",
+        "name": "Electronics",
+        "text": "A custom circuit board designed around the XIAO ESP32-S3."
+      },
+      {
+        "state": "now",
+        "name": "Enclosure",
+        "text": "We're working on a case that sits in a room like a household object."
+      },
+      {
+        "state": "next",
+        "name": "Home trials",
+        "text": "We'll test in real homes which sound works for which pet."
+      },
+      {
+        "state": "next",
+        "name": "Launch",
+        "text": "The waitlist hears the date and the price first."
+      }
     ]
   },
   "faq": {
@@ -138,7 +162,9 @@
     "sections": [
       {
         "h": "Data controller",
-        "p": ["[Name of the data controller], [address]. Contact: [email address]."]
+        "p": [
+          "[Name of the data controller], [address]. Contact: [email address]."
+        ]
       },
       {
         "h": "What we collect",
@@ -163,7 +189,9 @@
       },
       {
         "h": "How long we keep it",
-        "p": ["Until you leave the list or ask us to delete it. If the list is closed, the data is deleted."]
+        "p": [
+          "Until you leave the list or ask us to delete it. If the list is closed, the data is deleted."
+        ]
       },
       {
         "h": "Your rights",

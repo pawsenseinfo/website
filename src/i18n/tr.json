@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PawSense: kapı açık kalsın, patiler dışarıda",
-    "description": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu sesle uyarır. Henüz satışta değil; çıktığında haber almak için listeye katılın."
+    "description": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Henüz satışta değil; çıktığında haber almak için listeye katılın."
   },
   "nav": {
     "cta": "Listeye katıl",
@@ -10,7 +10,7 @@
   },
   "hero": {
     "title": "Kapı açık kalsın, patiler dışarıda.",
-    "lead": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu sesle uyarır. Kapıyı kapatmanıza, bariyer kurmanıza gerek kalmaz.",
+    "lead": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Kapıyı kapatmanıza, bariyer kurmanıza gerek kalmaz.",
     "status": "Henüz satışta değil. Çıktığında listedekilere haber vereceğiz."
   },
   "visual": {
@@ -33,7 +33,7 @@
     "steps": [
       {
         "name": "Algılar",
-        "text": "Kapı eşiğine yaklaşan kedi ya da köpeği fark eder."
+        "text": "Kamerasıyla kapı eşiğini izler; yaklaşan kedi ya da köpeği fark eder."
       },
       {
         "name": "Uyarır",
@@ -66,6 +66,10 @@
     "title": "Kutunun içinde",
     "items": [
       {
+        "name": "Kamera",
+        "text": "Kapı eşiğini kamerayla izler; yaklaşan kedi ya da köpeği böyle fark eder."
+      },
+      {
         "name": "XIAO ESP32-S3",
         "text": "Başparmak büyüklüğünde, Wi-Fi ve Bluetooth'lu bir işlemci kartı. Küçük olması kutuyu da küçük tutuyor."
       },
@@ -81,12 +85,32 @@
   },
   "road": {
     "title": "Şu an neredeyiz",
-    "states": { "done": "Tamamlandı", "now": "Sürüyor", "next": "Sırada" },
+    "states": {
+      "done": "Tamamlandı",
+      "now": "Sürüyor",
+      "next": "Sırada"
+    },
     "stages": [
-      { "state": "done", "name": "Elektronik tasarım", "text": "XIAO ESP32-S3 çevresinde özel devre kartı tasarlandı." },
-      { "state": "now", "name": "Kutu tasarımı", "text": "Odada eşya gibi duracak dış kutu üzerinde çalışıyoruz." },
-      { "state": "next", "name": "Ev içi testler", "text": "Hangi sesin hangi hayvanda işe yaradığını gerçek evlerde deneyeceğiz." },
-      { "state": "next", "name": "Lansman", "text": "Tarih ve fiyat önce bekleme listesine duyurulacak." }
+      {
+        "state": "done",
+        "name": "Elektronik tasarım",
+        "text": "XIAO ESP32-S3 çevresinde özel devre kartı tasarlandı."
+      },
+      {
+        "state": "now",
+        "name": "Kutu tasarımı",
+        "text": "Odada eşya gibi duracak dış kutu üzerinde çalışıyoruz."
+      },
+      {
+        "state": "next",
+        "name": "Ev içi testler",
+        "text": "Hangi sesin hangi hayvanda işe yaradığını gerçek evlerde deneyeceğiz."
+      },
+      {
+        "state": "next",
+        "name": "Lansman",
+        "text": "Tarih ve fiyat önce bekleme listesine duyurulacak."
+      }
     ]
   },
   "faq": {
@@ -138,7 +162,9 @@
     "sections": [
       {
         "h": "Veri sorumlusu",
-        "p": ["[Veri sorumlusunun adı / unvanı], [adres]. İletişim: [e-posta adresi]."]
+        "p": [
+          "[Veri sorumlusunun adı / unvanı], [adres]. İletişim: [e-posta adresi]."
+        ]
       },
       {
         "h": "Hangi verileri topluyoruz",
@@ -163,7 +189,9 @@
       },
       {
         "h": "Ne kadar saklıyoruz",
-        "p": ["Listeden çıkana ya da silinmesini isteyene kadar. Liste kapatılırsa veriler silinir."]
+        "p": [
+          "Listeden çıkana ya da silinmesini isteyene kadar. Liste kapatılırsa veriler silinir."
+        ]
       },
       {
         "h": "Haklarınız",

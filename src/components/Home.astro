@@ -86,10 +86,10 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
 
     <section class="shell py-14 lg:py-20">
       <h2 class="h-section">{d.inside.title}</h2>
-      <div class="glass mt-10 grid rounded-[2rem] md:grid-cols-3">
+      <div class="mt-10 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {
           d.inside.items.map((item) => (
-            <div class="spec p-7 md:p-9">
+            <div class="bg-surface p-7 md:p-8">
               <h3 class="glow-text text-2xl">{item.name}</h3>
               <p class="mt-3 text-mute">{item.text}</p>
             </div>
@@ -161,15 +161,6 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
   @media (min-width: 768px) {
     .hero {
       min-height: calc(100svh - 4.25rem);
-    }
-  }
-  .spec + .spec {
-    border-top: 1px solid var(--color-line);
-  }
-  @media (min-width: 768px) {
-    .spec + .spec {
-      border-top: 0;
-      border-left: 1px solid var(--color-line);
     }
   }
   /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama ışıldar. */
