@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ProductVisual from './ProductVisual.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const [door, sound, object] = d.why.items;
+const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
+---
+
+<Base lang={lang} page="home" title={d.meta.title} description={d.meta.description}>
+  <div class="aura" aria-hidden="true"></div>
+  <Header lang={lang} page="home" />
+
+  <section class="shell relative pb-16 pt-14 text-center md:pt-20 lg:pb-24">
+    <p class="glass mx-auto inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.9rem] text-mute">
+      <span class="size-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+      {d.visual.badge}
+    </p>
+    <h1 class="mx-auto mt-6 max-w-[13ch] text-[clamp(2.9rem,8.4vw,6.5rem)]">{d.hero.title}</h1>
+    <p class="mx-auto mt-6 max-w-[38rem] text-lg leading-relaxed text-mute md:text-xl">{d.hero.lead}</p>
+    <div class="mt-9">
+      <WaitlistForm lang={lang} id="ust" />
+    </div>
+    <div class="mt-10 md:mt-14">
+      <ProductVisual lang={lang} />
+    </div>
+  </section>
+
+  <main id="icerik">
+    <section class="shell py-14 lg:py-20">
+      <h2 class="h-section">{d.how.title}</h2>
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">
+        {
+          d.how.steps.map((step, i) => (
+            <li class="glass card">
+              <span class="glow-text text-6xl font-semibold tracking-tighter" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="mt-8 text-2xl">{step.name}</h3>
+              <p class="mt-2 text-mute">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="shell py-14 lg:py-20">
+      <h2 class="h-section">{d.why.title}</h2>
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        <article class="glass card relative min-h-64 overflow-hidden lg:col-span-2">
+          <div class="max-w-[26rem]">
+            <h3 class="text-3xl">{door.name}</h3>
+            <p class="mt-3 text-mute">{door.text}</p>
+          </div>
+          <svg class="door" viewBox="0 0 240 240" aria-hidden="true">
+            <path d="M20 220h70M150 220h70" stroke="#f3f5f8" stroke-width="6" stroke-linecap="round" opacity="0.5"></path>
+            <path d="M90 220V100" stroke="url(#door-g)" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M90 100a120 120 0 0 1 60 120" fill="none" stroke="#f3f5f8" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.5"></path>
+            <defs>
+              <linearGradient id="door-g" gradientUnits="userSpaceOnUse" x1="90" y1="100" x2="90" y2="220">
+                <stop offset="0" stop-color="#ffb24d"></stop>
+                <stop offset="1" stop-color="#ff7d5c"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </article>
+
+        <article class="glass card flex flex-col justify-between gap-10">
+          <div class="flex h-24 items-center gap-1.5" aria-hidden="true">
+            {bars.map((h) => <span class="bar" style={`height:${h}%`} />)}
+          </div>
+          <div>
+            <h3 class="text-3xl">{sound.name}</h3>
+            <p class="mt-3 text-mute">{sound.text}</p>
+          </div>
+        </article>
+
+        <article class="glass card grid grid-cols-[minmax(0,1fr)] items-center gap-8 overflow-hidden lg:col-span-3 lg:grid-cols-[1fr_auto]">
+          <div class="max-w-[38rem]">
+            <h3 class="text-3xl">{object.name}</h3>
+            <p class="mt-3 text-mute">{object.text}</p>
+          </div>
+          <div class="flex items-end gap-4" aria-hidden="true">
+            <span class="shape size-14 rounded-[1.2rem] sm:size-16 sm:rounded-[1.4rem]"></span>
+            <span class="shape size-20 rounded-[1.7rem] sm:size-24 sm:rounded-[2rem]"></span>
+            <span class="shape h-14 w-24 rounded-full sm:h-16 sm:w-28"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell py-14 lg:py-20">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
+        <h2 class="h-section">{d.faq.title}</h2>
+        <div class="grid gap-3">
+          {
+            d.faq.items.map((item) => (
+              <details class="faq glass rounded-3xl px-6 py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+                  {item.q}
+                  <span class="faq-mark" aria-hidden="true" />
+                </summary>
+                <p class="mt-3 max-w-[38rem] text-mute">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="liste" class="shell scroll-mt-24 py-14 lg:py-20">
+      <div class="closing glass relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center md:py-24">
+        <h2 class="relative mx-auto max-w-[14ch] text-[clamp(2.4rem,6vw,4.5rem)]">{d.closing.title}</h2>
+        <p class="relative mx-auto mb-9 mt-5 max-w-[32rem] text-lg text-mute">{d.closing.text}</p>
+        <div class="relative">
+          <WaitlistForm lang={lang} id="alt" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  /* Sayfanın tepesindeki sıcak ışık. */
+  .aura {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 46rem;
+    pointer-events: none;
+    background:
+      radial-gradient(50% 55% at 50% 0%, rgb(255 150 70 / 0.22), transparent 70%),
+      radial-gradient(35% 40% at 85% 10%, rgb(255 125 92 / 0.1), transparent 70%);
+  }
+  h1 {
+    background: linear-gradient(180deg, #fff 30%, #aab2c0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+  .door {
+    position: absolute;
+    right: 2rem;
+    bottom: -0.5rem;
+    width: 15rem;
+    opacity: 0.9;
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .door {
+      display: block;
+    }
+  }
+  .bar {
+    flex: 1;
+    min-width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--color-amber), var(--color-coral));
+  }
+  .shape {
+    display: block;
+    background: linear-gradient(150deg, #39435a, #121722 70%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 18px 30px -14px #000;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: auto -10% -60% -10%;
+    height: 120%;
+    background: radial-gradient(50% 50% at 50% 50%, rgb(255 140 70 / 0.32), transparent 70%);
+    pointer-events: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-mark {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--color-amber);
+  }
+  .faq-mark::before,
+  .faq-mark::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .faq-mark::after {
+    transform: rotate(90deg);
+  }
+  .faq[open] .faq-mark::after {
+    transform: rotate(0deg);
+  }
+</style>

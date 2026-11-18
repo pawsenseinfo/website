@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "title": "PawSense: leave the door open, keep paws out",
+    "description": "PawSense warns your cat or dog with sound when they approach a room you'd rather they stayed out of. Not on sale yet; join the list to hear when it launches."
+  },
+  "nav": {
+    "cta": "Join the list",
+    "langLabel": "Language",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Leave the door open. Paws stay out.",
+    "lead": "PawSense warns your cat or dog with sound when they approach a room you'd rather they stayed out of. No closed doors, no gates.",
+    "status": "Not on sale yet. We'll tell the list when it launches."
+  },
+  "visual": {
+    "alt": "Concept drawing: a PawSense on the floor sends out rings of sound; approaching paw prints reach the rings and turn back.",
+    "caption": "Concept drawing. The product design is in progress.",
+    "badge": "Coming soon. The waitlist is open.",
+    "room": "Bedroom",
+    "hall": "Hallway",
+    "device": "PawSense"
+  },
+  "how": {
+    "title": "How it works",
+    "steps": [
+      {
+        "name": "It notices",
+        "text": "It detects a cat or dog coming up to the doorway."
+      },
+      {
+        "name": "It warns",
+        "text": "It plays a short sound. No shock, no spray, no physical contact; only sound."
+      },
+      {
+        "name": "They turn back",
+        "text": "The aim is for your pet to turn around at the threshold and, over time, stop treating that room as theirs."
+      }
+    ]
+  },
+  "why": {
+    "title": "Why PawSense",
+    "items": [
+      {
+        "name": "The door stays open",
+        "text": "Nursery, kitchen or home office: without shutting the door or putting a gate across it."
+      },
+      {
+        "name": "Sound only",
+        "text": "Nothing touches your pet. We don't use electricity, sprays or traps."
+      },
+      {
+        "name": "It suits the room",
+        "text": "We're designing it to look like something you'd choose for your home, not a gadget. The enclosure is still in progress; the list sees the first images."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": [
+      {
+        "q": "Will the sound bother me?",
+        "a": "The device can play both audible and ultrasonic sound. We're testing which sound should play when, and we'll share the results with the list."
+      },
+      {
+        "q": "Does it work on every pet?",
+        "a": "We're building PawSense for cats and dogs. How well sound deters varies from one animal to another; we don't promise it will work on every pet."
+      },
+      {
+        "q": "When does it launch, and what will it cost?",
+        "a": "We haven't announced a date or a price. The waitlist hears both first."
+      },
+      {
+        "q": "What will you do with my email address?",
+        "a": "We use it only to send PawSense announcements. You can leave the list at any time."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Hear about it first.",
+    "text": "Join the list and get the date, the price and the first images before anyone else."
+  },
+  "form": {
+    "emailLabel": "Your email address",
+    "emailPlaceholder": "you@example.com",
+    "submit": "Join the list",
+    "sending": "Sending…",
+    "consentBefore": "I agree to my email address being processed for PawSense announcements and stored with an email service for that purpose.",
+    "consentLink": "Privacy notice",
+    "success": "You've joined the list. We'll write when PawSense launches.",
+    "errEmail": "Enter a valid email address, for example name@example.com.",
+    "errConsent": "Tick the consent box to join the list.",
+    "errServer": "We couldn't save your signup. Check your connection and try again."
+  },
+  "footer": {
+    "privacy": "Privacy notice",
+    "note": "PawSense is in development."
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "description": "How personal data is handled for the PawSense waitlist.",
+    "draft": "Draft: the data controller details must be completed and the text reviewed by a lawyer before launch.",
+    "back": "Back to the home page",
+    "sections": [
+      {
+        "h": "Data controller",
+        "p": ["[Name of the data controller], [address]. Contact: [email address]."]
+      },
+      {
+        "h": "What we collect",
+        "p": [
+          "The waitlist form collects only your email address and the language you viewed the page in (Turkish or English).",
+          "The site sets no cookies. We count visits with a measurement tool that stores no personal data and sets no cookies."
+        ]
+      },
+      {
+        "h": "Why, and on what legal basis",
+        "p": [
+          "We process your email address only to send announcements about PawSense (launch date, price, product news).",
+          "The legal basis is your consent (GDPR Art. 6(1)(a); Turkish KVKK Art. 5/1), given through the checkbox on the form."
+        ]
+      },
+      {
+        "h": "Who we share it with",
+        "p": [
+          "The mailing list is kept with Brevo (Sendinblue SAS, France), which acts as our processor.",
+          "We don't sell your data or pass it to anyone else for marketing."
+        ]
+      },
+      {
+        "h": "How long we keep it",
+        "p": ["Until you leave the list or ask us to delete it. If the list is closed, the data is deleted."]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "You can ask to access, correct or delete your data, object to its processing, and withdraw your consent (GDPR Arts. 15-21; KVKK Art. 11).",
+          "Use the unsubscribe link at the bottom of any email, or write to the contact address above. You can also complain to your national data protection authority."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { paths, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = t(lang).privacy;
+---
+
+<Base lang={lang} page="privacy" title={`${p.title} | PawSense`} description={p.description}>
+  <Header lang={lang} page="privacy" />
+  <main id="icerik" class="shell py-14 lg:py-20">
+    <div class="mx-auto max-w-[42rem]">
+      <h1 class="text-[clamp(2.2rem,5vw,3.5rem)]">{p.title}</h1>
+      <p class="mt-6 rounded-2xl border border-amber/50 bg-amber/10 px-5 py-4 text-[0.95rem] font-medium text-amber">{p.draft}</p>
+      {
+        p.sections.map((section) => (
+          <section class="mt-10">
+            <h2 class="text-2xl">{section.h}</h2>
+            {section.p.map((text) => (
+              <p class="mt-3 text-mute">{text}</p>
+            ))}
+          </section>
+        ))
+      }
+      <p class="mt-12">
+        <a href={paths[lang].home} class="font-medium text-amber underline underline-offset-4">{p.back}</a>
+      </p>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Base>

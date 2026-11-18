@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { paths, t, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+}
+const { lang, page, title, description } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const d = t(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={abs(paths[lang][page])} />
+    <link rel="alternate" hreflang="tr" href={abs(paths.tr[page])} />
+    <link rel="alternate" hreflang="en" href={abs(paths.en[page])} />
+    <link rel="alternate" hreflang="x-default" href={abs(paths.tr[page])} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(paths[lang][page])} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="theme-color" content="#0a0d13" />
+  </head>
+  <body class="relative">
+    <a
+      href="#icerik"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-night"
+      >{d.nav.skip}</a
+    >
+    <slot />
+  </body>
+</html>

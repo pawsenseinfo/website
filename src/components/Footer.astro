@@ -1,0 +1,16 @@
+---
+import { paths, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<footer class="shell">
+  <div class="flex flex-col gap-3 border-t border-line py-8 text-[0.9rem] text-mute sm:flex-row sm:items-center sm:justify-between">
+    <p>© {new Date().getFullYear()} PawSense. {d.footer.note}</p>
+    <a href={paths[lang].privacy} class="hover:text-ink">{d.footer.privacy}</a>
+  </div>
+</footer>
