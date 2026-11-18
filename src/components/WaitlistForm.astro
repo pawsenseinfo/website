@@ -10,7 +10,7 @@ const f = t(lang).form;
 ---
 
 <form
-  class="waitlist mx-auto w-full max-w-xl text-left"
+  class="waitlist w-full max-w-xl text-left"
   data-waitlist
   data-lang={lang}
   data-sending={f.sending}
@@ -22,7 +22,7 @@ const f = t(lang).form;
 >
   <div data-fields>
     <label for={`${id}-email`} class="sr-only">{f.emailLabel}</label>
-    <div class="field glass flex flex-col gap-2 rounded-[1.75rem] p-2 sm:flex-row sm:rounded-full">
+    <div class="field glass flex flex-col gap-2 rounded-[1.75rem] p-1.5 sm:flex-row sm:rounded-full">
       <input
         id={`${id}-email`}
         name="email"
@@ -42,8 +42,8 @@ const f = t(lang).form;
       <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
     </div>
 
-    <label class="mt-4 flex items-start gap-3 px-2 text-[0.85rem] leading-snug text-mute">
-      <input type="checkbox" name="consent" required class="mt-0.5 size-[1.15rem] shrink-0 accent-amber" />
+    <label class="mt-4 flex items-start gap-3 text-[0.85rem] leading-snug text-mute">
+      <input type="checkbox" name="consent" required class="mt-0.5 size-[1.15rem] shrink-0 -accent" />
       <span>
         {f.consentBefore}
         <a href={paths[lang].privacy} class="text-ink underline underline-offset-2">{f.consentLink}</a>
@@ -51,12 +51,12 @@ const f = t(lang).form;
     </label>
   </div>
 
-  <p id={`${id}-status`} data-status role="status" aria-live="polite" class="mt-3 min-h-6 px-2 text-[0.95rem] font-medium"></p>
+  <p id={`${id}-status`} data-status role="status" aria-live="polite" class="mt-3 min-h-6 text-[0.95rem] font-medium"></p>
 
   <!-- Kayıttan sonra görünür: ziyaretçi bağlantıyı başkasına iletebilir. -->
-  <div data-after hidden class="mt-3 flex flex-wrap items-center gap-3 px-2 text-[0.95rem] text-mute">
+  <div data-after hidden class="mt-3 flex flex-wrap items-center gap-3 text-[0.95rem] text-mute">
     <span>{f.shareText}</span>
-    <button type="button" data-share data-copied={f.copied} class="rounded-full border border-line px-4 py-2 font-medium text-ink hover:border-amber">
+    <button type="button" data-share data-copied={f.copied} class="rounded-full border border-line px-4 py-2 font-medium text-ink hover:-accent">
       {f.share}
     </button>
   </div>
@@ -64,8 +64,7 @@ const f = t(lang).form;
 
 <style>
   .field:focus-within {
-    border-color: var(--color-amber);
-    box-shadow: 0 0 0 4px rgb(255 178 77 / 0.15);
+    border-color: var(--color-accent);
   }
   [data-status][data-kind='error'] {
     color: var(--color-alert);

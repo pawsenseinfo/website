@@ -11,10 +11,11 @@
   "hero": {
     "title": "Kapı açık kalsın, patiler dışarıda.",
     "lead": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Kapıyı kapatmanıza, bariyer kurmanıza gerek kalmaz.",
-    "status": "Henüz satışta değil. Çıktığında listedekilere haber vereceğiz."
+    "status": "Henüz satışta değil. Çıktığında listedekilere haber vereceğiz.",
+    "more": "Nasıl çalıştığını gör"
   },
   "visual": {
-    "alt": "Konsept çizim: yerdeki PawSense halka halka ses yayıyor; yaklaşan pati izleri halkalara gelince geri dönüyor.",
+    "alt": "Konsept çizim: oluklu cam bir panelin önünde duran PawSense cihazı.",
     "caption": "Konsept çizim. Ürün tasarımı sürüyor.",
     "badge": "Yakında. Bekleme listesi açık.",
     "room": "Yatak odası",
@@ -266,5 +267,19 @@
       }
     ],
     "note": "PawSense bir caydırıcıdır, fiziksel bir engel değildir. Bebek kapısı çoğu köpeği durdurur; kediler üzerinden atlayabilir."
+  },
+  "eye": {
+    "title": "PawSense'in gözünden",
+    "labelLeft": "PawSense'in gözünden",
+    "labelRight": "Kapı eşiği",
+    "rooms": [
+      "Bebek odası",
+      "Mutfak",
+      "Çalışma odası",
+      "Yatak odası",
+      "Misafir odası"
+    ],
+    "line": "Kapısını açık bırakmak istediğiniz her oda için.",
+    "note": "Görsel temsilidir; cihazın gerçek kamera görüntüsü değildir."
   }
 }

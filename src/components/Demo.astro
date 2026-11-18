@@ -9,16 +9,16 @@ interface Props {
 const h = t(Astro.props.lang).how;
 ---
 
-<section class="shell py-14 lg:py-20" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
+<section id="nasil" class="shell scroll-mt-20 py-14 lg:py-20" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
   <h2 class="h-section">{h.title}</h2>
 
   <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
-    <ol class="order-2 grid content-start gap-3 lg:order-1">
+    <ol class="order-2 grid content-start lg:order-1">
       {
         h.steps.map((step, i) => (
-          <li class="step glass rounded-3xl p-6" data-step={i + 1}>
+          <li class="step" data-step={i + 1}>
             <div class="flex items-baseline gap-4">
-              <span class="num text-4xl font-semibold tracking-tighter" aria-hidden="true">
+              <span class="num font-display text-2xl font-semibold" aria-hidden="true">
                 {i + 1}
               </span>
               <h3 class="text-2xl">{step.name}</h3>
@@ -32,10 +32,6 @@ const h = t(Astro.props.lang).how;
     <div class="scene glass order-1 lg:order-2">
       <svg viewBox="0 0 640 440" role="img" aria-label={h.demoAlt} data-scene>
         <defs>
-          <linearGradient id="d-grad" gradientUnits="userSpaceOnUse" x1="150" y1="170" x2="490" y2="340">
-            <stop offset="0" stop-color="#ffb24d"></stop>
-            <stop offset="1" stop-color="#ff7d5c"></stop>
-          </linearGradient>
           <g id="d-paw">
             <ellipse cx="0" cy="4" rx="6" ry="5"></ellipse>
             <circle cx="-7.2" cy="-2.6" r="2.6"></circle>
@@ -53,24 +49,24 @@ const h = t(Astro.props.lang).how;
         <path class="zone zone-warn" d="M215 170A105 105 0 0 0 425 170Z"></path>
 
         <!-- ses dalgaları -->
-        <g class="waves" data-waves fill="none" stroke="url(#d-grad)" stroke-width="3">
+        <g class="waves" data-waves fill="none" stroke="var(--color-accent)" stroke-width="3">
           <circle class="wave" cx="399" cy="191" r="150"></circle>
           <circle class="wave" cx="399" cy="191" r="150"></circle>
           <circle class="wave" cx="399" cy="191" r="150"></circle>
         </g>
 
         <!-- duvar ve kapı -->
-        <path d="M0 170H260M380 170H640" stroke="#f3f5f8" stroke-width="8" stroke-linecap="round" opacity="0.6"></path>
-        <path d="M260 70A100 100 0 0 1 360 170" fill="none" stroke="#f3f5f8" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.4"></path>
-        <path d="M260 168V70" stroke="url(#d-grad)" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M0 170H260M380 170H640" stroke="var(--color-ink)" stroke-width="8" stroke-linecap="round" opacity="0.6"></path>
+        <path d="M260 70A100 100 0 0 1 360 170" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.4"></path>
+        <path d="M260 168V70" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round"></path>
 
-        <g data-trail fill="#f3f5f8">
+        <g data-trail fill="var(--color-ink)">
           {Array.from({ length: 12 }).map(() => <use href="#d-paw" opacity="0" />)}
         </g>
 
         <!-- cihaz -->
-        <rect x="386" y="178" width="26" height="26" rx="8" fill="#1c2332" stroke="#fff" stroke-opacity="0.35"></rect>
-        <circle class="led" data-led cx="399" cy="191" r="5" fill="#ffb24d"></circle>
+        <rect x="386" y="178" width="26" height="26" rx="8" fill="var(--color-body-b)" stroke="#fff" stroke-opacity="0.35"></rect>
+        <circle class="led" data-led cx="399" cy="191" r="5" fill="var(--color-accent)"></circle>
 
         <g class="labels">
           <text x="24" y="38">{h.room}</text>
@@ -80,8 +76,8 @@ const h = t(Astro.props.lang).how;
 
         <!-- evcil hayvan -->
         <g data-pet transform="translate(80 400)">
-          <circle r="17" fill="#f3f5f8"></circle>
-          <use href="#d-paw" fill="#0a0d13" transform="translate(0 1) scale(1.05)"></use>
+          <circle r="17" fill="var(--color-ink)"></circle>
+          <use href="#d-paw" fill="var(--color-night)" transform="translate(0 1) scale(1.05)"></use>
         </g>
       </svg>
 
@@ -94,29 +90,27 @@ const h = t(Astro.props.lang).how;
 </section>
 
 <style>
+  /* Adımlar kart değil; solda süren adımı gösteren tek bir çizgi var. */
   .step {
-    transition:
-      border-color 0.25s ease,
-      background-color 0.25s ease,
-      transform 0.25s ease;
+    padding: 1.4rem 0 1.4rem 1.5rem;
+    border-left: 2px solid var(--color-line);
+    transition: border-color 0.25s ease;
   }
   .step .num {
     color: var(--color-mute);
     transition: color 0.25s ease;
   }
   .step.is-active {
-    border-color: var(--color-amber);
-    background-color: rgb(255 178 77 / 0.08);
-    transform: translateX(4px);
+    border-color: var(--color-accent);
   }
   .step.is-active .num {
-    color: var(--color-amber);
+    color: var(--color-accent);
   }
 
   .scene {
     position: relative;
     overflow: hidden;
-    border-radius: 2rem;
+    border-radius: 0.75rem;
     background: var(--color-surface);
   }
   .scene svg {
@@ -141,14 +135,14 @@ const h = t(Astro.props.lang).how;
       stroke-opacity 0.3s ease;
   }
   .zone-sense {
-    fill: var(--color-amber);
+    fill: var(--color-accent);
     fill-opacity: 0.03;
-    stroke: var(--color-amber);
+    stroke: var(--color-accent);
     stroke-opacity: 0.25;
     stroke-dasharray: 4 8;
   }
   .zone-warn {
-    fill: var(--color-coral);
+    fill: var(--color-accent);
     fill-opacity: 0.05;
   }
   .scene[data-level='1'] .zone-sense,
@@ -195,15 +189,15 @@ const h = t(Astro.props.lang).how;
   }
   .bar button {
     border: 1px solid var(--color-line);
-    border-radius: 999px;
+    border-radius: 0.6rem;
     padding: 0.45rem 1rem;
     color: var(--color-ink);
     font-weight: 500;
     cursor: pointer;
   }
   .bar button[aria-pressed='true'] {
-    border-color: var(--color-amber);
-    color: var(--color-amber);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 </style>
 

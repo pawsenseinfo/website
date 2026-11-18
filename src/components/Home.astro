@@ -4,6 +4,8 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ProductVisual from './ProductVisual.astro';
 import Demo from './Demo.astro';
+import FlutedGlass from './FlutedGlass.astro';
+import HeatScene from './HeatScene.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { t, type Lang } from '../i18n';
 
@@ -12,26 +14,25 @@ interface Props {
 }
 const { lang } = Astro.props;
 const d = t(lang);
-const [door, sound, object] = d.why.items;
-const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
 ---
 
 <Base lang={lang} page="home" title={d.meta.title} description={d.meta.description}>
-  <div class="aura" aria-hidden="true"></div>
   <Header lang={lang} page="home" />
 
-  <!-- İlk ekran: başlık, form ve ürün sahnesi tek bakışta görünür. -->
-  <section class="hero shell relative flex flex-col pb-6 pt-10 text-center md:pt-12">
-    <p class="glass mx-auto inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.9rem] text-mute">
-      <span class="size-1.5 rounded-full bg-amber" aria-hidden="true"></span>
-      {d.visual.badge}
-    </p>
-    <h1 class="mx-auto mt-5 max-w-[13ch] text-[clamp(2.9rem,min(8.4vw,11svh),6.5rem)]">{d.hero.title}</h1>
-    <p class="mx-auto mt-5 max-w-[38rem] text-lg leading-relaxed text-mute md:text-xl">{d.hero.lead}</p>
-    <div class="mt-7">
-      <WaitlistForm lang={lang} id="ust" />
-    </div>
-    <div class="mt-6 md:flex md:min-h-[21rem] md:flex-1">
+  <!-- İlk ekran: solda başlık ve form, sağda oluklu cam panel ve cihaz. -->
+  <section class="hero shell flex flex-col pb-10 pt-6">
+    <div class="grid flex-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+      <div class="flex flex-col justify-center py-6 lg:py-10">
+        <h1 class="max-w-[12ch] text-[clamp(2.9rem,min(6.2vw,11svh),5.5rem)]">{d.hero.title}</h1>
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-mute">{d.hero.lead}</p>
+        <p class="mt-3 font-medium">{d.hero.status}</p>
+        <div class="mt-7">
+          <WaitlistForm lang={lang} id="ust" />
+        </div>
+        <p class="mt-2">
+          <a href="#nasil" class="btn-ghost">{d.hero.more}</a>
+        </p>
+      </div>
       <ProductVisual lang={lang} />
     </div>
   </section>
@@ -39,54 +40,25 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
   <main id="icerik">
     <Demo lang={lang} />
 
+    <HeatScene lang={lang} />
+
     <section class="shell py-14 lg:py-20">
       <h2 class="h-section">{d.why.title}</h2>
-      <div class="mt-10 grid gap-4 lg:grid-cols-3">
-        <article class="glass card relative min-h-64 overflow-hidden lg:col-span-2">
-          <div class="max-w-[26rem]">
-            <h3 class="text-3xl">{door.name}</h3>
-            <p class="mt-3 text-mute">{door.text}</p>
-          </div>
-          <svg class="door" viewBox="0 0 240 240" aria-hidden="true">
-            <path d="M20 220h70M150 220h70" stroke="#f3f5f8" stroke-width="6" stroke-linecap="round" opacity="0.5"></path>
-            <path d="M90 220V100" stroke="url(#door-g)" stroke-width="6" stroke-linecap="round"></path>
-            <path d="M90 100a120 120 0 0 1 60 120" fill="none" stroke="#f3f5f8" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.5"></path>
-            <defs>
-              <linearGradient id="door-g" gradientUnits="userSpaceOnUse" x1="90" y1="100" x2="90" y2="220">
-                <stop offset="0" stop-color="#ffb24d"></stop>
-                <stop offset="1" stop-color="#ff7d5c"></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </article>
-
-        <article class="glass card flex flex-col justify-between gap-10">
-          <div class="flex h-24 items-center gap-1.5" aria-hidden="true">
-            {bars.map((h) => <span class="bar" style={`height:${h}%`} />)}
-          </div>
-          <div>
-            <h3 class="text-3xl">{sound.name}</h3>
-            <p class="mt-3 text-mute">{sound.text}</p>
-          </div>
-        </article>
-
-        <article class="glass card grid grid-cols-[minmax(0,1fr)] items-center gap-8 overflow-hidden lg:col-span-3 lg:grid-cols-[1fr_auto]">
-          <div class="max-w-[38rem]">
-            <h3 class="text-3xl">{object.name}</h3>
-            <p class="mt-3 text-mute">{object.text}</p>
-          </div>
-          <div class="flex items-end gap-4" aria-hidden="true">
-            <span class="shape size-14 rounded-[1.2rem] sm:size-16 sm:rounded-[1.4rem]"></span>
-            <span class="shape size-20 rounded-[1.7rem] sm:size-24 sm:rounded-[2rem]"></span>
-            <span class="shape h-14 w-24 rounded-full sm:h-16 sm:w-28"></span>
-          </div>
-        </article>
-      </div>
+      <dl class="mt-10 border-t border-line">
+        {
+          d.why.items.map((item) => (
+            <div class="grid gap-2 border-b border-line py-7 md:grid-cols-[1fr_1.5fr] md:gap-10 md:py-9">
+              <dt class="font-display text-3xl font-semibold tracking-tight md:text-4xl">{item.name}</dt>
+              <dd class="max-w-[36rem] text-lg text-mute">{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <section class="shell py-14 lg:py-20">
       <h2 class="h-section">{d.compare.title}</h2>
-      <div class="glass mt-10 overflow-x-auto rounded-[2rem]">
+      <div class="glass mt-10 overflow-x-auto rounded-xl">
         <table class="compare w-full min-w-[40rem] border-collapse text-left">
           <thead>
             <tr>
@@ -117,11 +89,11 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
 
     <section class="shell py-14 lg:py-20">
       <h2 class="h-section">{d.inside.title}</h2>
-      <div class="mt-10 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {
           d.inside.items.map((item) => (
-            <div class="bg-surface p-7 md:p-8">
-              <h3 class="glow-text text-2xl">{item.name}</h3>
+            <div class="bg-surface p-7">
+              <h3 class="text-2xl">{item.name}</h3>
               <p class="mt-3 text-mute">{item.text}</p>
             </div>
           ))
@@ -148,10 +120,10 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     <section class="shell py-14 lg:py-20">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
         <h2 class="h-section">{d.faq.title}</h2>
-        <div class="grid gap-3">
+        <div class="border-t border-line">
           {
             d.faq.items.map((item) => (
-              <details class="faq glass rounded-3xl px-6 py-5">
+              <details class="faq border-b border-line py-5">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                   {item.q}
                   <span class="faq-mark" aria-hidden="true" />
@@ -165,10 +137,11 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     </section>
 
     <section id="liste" class="shell scroll-mt-24 py-14 lg:py-20">
-      <div class="closing glass relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center md:py-24">
-        <h2 class="relative mx-auto max-w-[14ch] text-[clamp(2.4rem,6vw,4.5rem)]">{d.closing.title}</h2>
-        <p class="relative mx-auto mb-9 mt-5 max-w-[32rem] text-lg text-mute">{d.closing.text}</p>
-        <div class="relative">
+      <div class="closing relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
+        <FlutedGlass />
+        <div class="plate relative w-full max-w-[36rem] rounded-[1.25rem] bg-night p-7 md:p-10">
+          <h2 class="max-w-[12ch] text-[clamp(2.4rem,5.5vw,4.25rem)]">{d.closing.title}</h2>
+          <p class="mb-8 mt-5 max-w-[30rem] text-lg text-mute">{d.closing.text}</p>
           <WaitlistForm lang={lang} id="alt" />
         </div>
       </div>
@@ -179,22 +152,12 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
 </Base>
 
 <style>
-  /* Sayfanın tepesindeki sıcak ışık. */
-  .aura {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 46rem;
-    pointer-events: none;
-    background:
-      radial-gradient(50% 55% at 50% 0%, rgb(255 150 70 / 0.22), transparent 70%),
-      radial-gradient(35% 40% at 85% 10%, rgb(255 125 92 / 0.1), transparent 70%);
-  }
   @media (min-width: 768px) {
     .hero {
-      min-height: calc(100svh - 4.25rem);
+      min-height: calc(100svh - 4rem);
     }
   }
-  /* Karşılaştırma tablosu: PawSense sütunu ışıkla ayrılır. */
+  /* Karşılaştırma tablosu: PawSense sütunu renkle ayrılır. */
   .compare th,
   .compare td {
     padding: 1.05rem 1.25rem;
@@ -214,11 +177,11 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     font-weight: 500;
   }
   .compare .ours {
-    background: rgb(255 178 77 / 0.08);
-    border-inline: 1px solid rgb(255 178 77 / 0.35);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border-inline: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
   }
   .compare thead .ours {
-    color: var(--color-amber);
+    color: var(--color-accent);
   }
   .mark {
     display: inline-flex;
@@ -244,7 +207,7 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     background: linear-gradient(90deg, currentColor 50%, transparent 50%);
   }
 
-  /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama ışıldar. */
+  /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama kehribar. */
   .stage-item {
     position: relative;
     padding-left: 2.25rem;
@@ -280,12 +243,11 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     background: var(--color-ink);
   }
   .stage-item[data-state='now'] .dot {
-    border-color: var(--color-amber);
-    background: var(--color-amber);
-    box-shadow: 0 0 0 5px rgb(255 178 77 / 0.2), 0 0 18px 2px rgb(255 178 77 / 0.7);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
   }
   .stage-item[data-state='now'] .state {
-    color: var(--color-amber);
+    color: var(--color-accent);
     font-weight: 600;
   }
   .stage-item[data-state='next'] h3 {
@@ -308,47 +270,9 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
       top: 0;
     }
   }
-  h1 {
-    background: linear-gradient(180deg, #fff 30%, #aab2c0);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-bottom: 0.08em;
-  }
-  .door {
-    position: absolute;
-    right: 2rem;
-    bottom: -0.5rem;
-    width: 15rem;
-    opacity: 0.9;
-    display: none;
-  }
-  @media (min-width: 640px) {
-    .door {
-      display: block;
-    }
-  }
-  .bar {
-    flex: 1;
-    min-width: 3px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, var(--color-amber), var(--color-coral));
-  }
-  .shape {
-    display: block;
-    background: linear-gradient(150deg, #39435a, #121722 70%);
-    border: 1px solid rgb(255 255 255 / 0.16);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 18px 30px -14px #000;
-  }
-  .closing::before {
-    content: '';
-    position: absolute;
-    inset: auto -10% -60% -10%;
-    height: 120%;
-    background: radial-gradient(50% 50% at 50% 50%, rgb(255 140 70 / 0.32), transparent 70%);
-    pointer-events: none;
+  /* Kapanış: cam panelin önünde duran koyu levha. */
+  .plate {
+    box-shadow: 0 50px 90px -30px rgb(0 0 0 / 0.8);
   }
   .faq summary::-webkit-details-marker {
     display: none;
@@ -358,7 +282,7 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     flex: none;
     width: 0.9rem;
     height: 0.9rem;
-    color: var(--color-amber);
+    color: var(--color-accent);
   }
   .faq-mark::before,
   .faq-mark::after {

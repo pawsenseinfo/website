@@ -16,7 +16,7 @@ const p = t(lang).privacy;
   <main id="icerik" class="shell py-14 lg:py-20">
     <div class="mx-auto max-w-[42rem]">
       <h1 class="text-[clamp(2.2rem,5vw,3.5rem)]">{p.title}</h1>
-      <p class="mt-6 rounded-2xl border border-amber/50 bg-amber/10 px-5 py-4 text-[0.95rem] font-medium text-amber">{p.draft}</p>
+      <p class="mt-6 rounded-2xl border -accent/50 -accent/10 px-5 py-4 text-[0.95rem] font-medium -accent">{p.draft}</p>
       {
         p.sections.map((section) => (
           <section class="mt-10">
@@ -28,7 +28,7 @@ const p = t(lang).privacy;
         ))
       }
       <p class="mt-12">
-        <a href={paths[lang].home} class="font-medium text-amber underline underline-offset-4">{p.back}</a>
+        <a href={paths[lang].home} class="font-medium -accent underline underline-offset-4">{p.back}</a>
       </p>
     </div>
   </main>

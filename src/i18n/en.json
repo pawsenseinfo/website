@@ -11,10 +11,11 @@
   "hero": {
     "title": "Leave the door open. Paws stay out.",
     "lead": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. No closed doors, no gates.",
-    "status": "Not on sale yet. We'll tell the list when it launches."
+    "status": "Not on sale yet. We'll tell the list when it launches.",
+    "more": "See how it works"
   },
   "visual": {
-    "alt": "Concept drawing: a PawSense on the floor sends out rings of sound; approaching paw prints reach the rings and turn back.",
+    "alt": "Concept drawing: the PawSense device in front of a panel of fluted glass.",
     "caption": "Concept drawing. The product design is in progress.",
     "badge": "Coming soon. The waitlist is open.",
     "room": "Bedroom",
@@ -266,5 +267,19 @@
       }
     ],
     "note": "PawSense is a deterrent, not a physical barrier. A pet gate stops most dogs; cats can jump over it."
+  },
+  "eye": {
+    "title": "Through PawSense's eyes",
+    "labelLeft": "Through PawSense's eyes",
+    "labelRight": "At the doorway",
+    "rooms": [
+      "Nursery",
+      "Kitchen",
+      "Home office",
+      "Bedroom",
+      "Guest room"
+    ],
+    "line": "For every room whose door you'd rather leave open.",
+    "note": "Illustration only; this is not the device's real camera image."
   }
 }

@@ -1,7 +1,8 @@
 ---
-// Ürün görseli hazır olana kadar kullanılan konsept sahne: cihaz yerde,
-// ses halka halka yayılıyor, pati izleri halkalara gelince geri dönüyor.
-// Render ya da fotoğraf gelince yalnızca bu bileşeni değiştirmek yeterli.
+// Ürün görseli hazır olana kadar kullanılan konsept sahne: oluklu (yivli) cam
+// bir panel, arkasında limondan yeşile dönen ışık, önünde duran cihaz.
+// Render ya da fotoğraf gelince yalnızca .device öğesini değiştirmek yeterli.
+import FlutedGlass from './FlutedGlass.astro';
 import { t, type Lang } from '../i18n';
 
 interface Props {
@@ -9,164 +10,71 @@ interface Props {
 }
 const v = t(Astro.props.lang).visual;
 
-// [x, y, yön (derece, yukarı = 0), opaklık]
-const paws: [number, number, number, number][] = [
-  [280, 486, 70, 0.75],
-  [338, 462, 70, 0.75],
-  [392, 436, 62, 0.75],
-  [432, 402, 30, 0.7],
-  [436, 362, -20, 0.6],
-  [402, 334, -62, 0.45],
-  [350, 312, -68, 0.32],
-  [296, 291, -68, 0.2],
-  [242, 270, -68, 0.1],
-];
 ---
 
-<figure class="stage glass">
-  <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label={v.alt}>
+<figure class="stage">
+  <FlutedGlass />
+
+  <svg class="device" viewBox="0 0 200 200" role="img" aria-label={v.alt}>
     <defs>
-      <radialGradient id="pv-glow">
-        <stop offset="0" stop-color="#ff9a4a" stop-opacity="0.5"></stop>
-        <stop offset="0.45" stop-color="#ff7d5c" stop-opacity="0.14"></stop>
-        <stop offset="1" stop-color="#ff7d5c" stop-opacity="0"></stop>
-      </radialGradient>
-      <linearGradient id="pv-ring" x1="0" x2="1">
-        <stop offset="0" stop-color="#ffb24d"></stop>
-        <stop offset="1" stop-color="#ff7d5c"></stop>
-      </linearGradient>
       <linearGradient id="pv-body" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stop-color="#39435a"></stop>
-        <stop offset="0.5" stop-color="#1c2332"></stop>
-        <stop offset="1" stop-color="#0f141e"></stop>
+        <stop offset="0" stop-color="var(--color-body-a)"></stop>
+        <stop offset="0.5" stop-color="var(--color-body-b)"></stop>
+        <stop offset="1" stop-color="var(--color-body-c)"></stop>
       </linearGradient>
       <linearGradient id="pv-edge" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"></stop>
-        <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.05"></stop>
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"></stop>
+        <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"></stop>
       </linearGradient>
-      <g id="pv-paw">
-        <ellipse cx="0" cy="4" rx="6" ry="5"></ellipse>
-        <circle cx="-7.2" cy="-2.6" r="2.6"></circle>
-        <circle cx="-2.6" cy="-7.6" r="2.8"></circle>
-        <circle cx="2.6" cy="-7.6" r="2.8"></circle>
-        <circle cx="7.2" cy="-2.6" r="2.6"></circle>
-      </g>
     </defs>
-
-    <ellipse cx="600" cy="410" rx="560" ry="230" fill="url(#pv-glow)"></ellipse>
-
-    <!-- duran halkalar -->
-    <g fill="none" stroke="url(#pv-ring)" stroke-width="1.5">
-      <ellipse cx="600" cy="410" rx="170" ry="62" opacity="0.55"></ellipse>
-      <ellipse cx="600" cy="410" rx="300" ry="110" opacity="0.32"></ellipse>
-      <ellipse cx="600" cy="410" rx="440" ry="160" opacity="0.16"></ellipse>
-    </g>
-
-    <!-- yayılan ses -->
-    <g class="waves" fill="none" stroke="url(#pv-ring)" stroke-width="3">
-      <ellipse cx="600" cy="410" rx="440" ry="160"></ellipse>
-      <ellipse cx="600" cy="410" rx="440" ry="160"></ellipse>
-      <ellipse cx="600" cy="410" rx="440" ry="160"></ellipse>
-    </g>
-
-    <g fill="#f3f5f8">
-      {paws.map(([x, y, r, o]) => <use href="#pv-paw" transform={`translate(${x} ${y}) rotate(${r}) scale(1.7)`} opacity={o} />)}
-    </g>
-
-    <!-- cihaz -->
-    <ellipse cx="600" cy="414" rx="92" ry="18" fill="#000" opacity="0.55"></ellipse>
-    <rect x="530" y="270" width="140" height="140" rx="42" fill="url(#pv-body)"></rect>
-    <rect x="530.75" y="270.75" width="138.5" height="138.5" rx="41.25" fill="none" stroke="url(#pv-edge)" stroke-width="1.5"></rect>
-    <circle cx="600" cy="340" r="40" fill="#0a0d13"></circle>
-    <circle class="led" cx="600" cy="340" r="40" fill="none" stroke="url(#pv-ring)" stroke-width="3"></circle>
-    <g fill="#f3f5f8" opacity="0.28">
-      <circle cx="600" cy="340" r="2.4"></circle>
-      <circle cx="586" cy="340" r="2.4"></circle>
-      <circle cx="614" cy="340" r="2.4"></circle>
-      <circle cx="600" cy="326" r="2.4"></circle>
-      <circle cx="600" cy="354" r="2.4"></circle>
-      <circle cx="590" cy="330" r="2.4"></circle>
-      <circle cx="610" cy="330" r="2.4"></circle>
-      <circle cx="590" cy="350" r="2.4"></circle>
-      <circle cx="610" cy="350" r="2.4"></circle>
+    <rect x="30" y="30" width="140" height="140" rx="42" fill="url(#pv-body)"></rect>
+    <rect x="30.75" y="30.75" width="138.5" height="138.5" rx="41.25" fill="none" stroke="url(#pv-edge)" stroke-width="1.5"></rect>
+    <circle cx="100" cy="100" r="40" fill="var(--color-night)"></circle>
+    <circle class="led" cx="100" cy="100" r="40" fill="none" stroke="var(--color-accent)" stroke-width="3"></circle>
+    <g fill="var(--color-ink)" opacity="0.3">
+      <circle cx="100" cy="100" r="2.4"></circle>
+      <circle cx="86" cy="100" r="2.4"></circle>
+      <circle cx="114" cy="100" r="2.4"></circle>
+      <circle cx="100" cy="86" r="2.4"></circle>
+      <circle cx="100" cy="114" r="2.4"></circle>
+      <circle cx="90" cy="90" r="2.4"></circle>
+      <circle cx="110" cy="90" r="2.4"></circle>
+      <circle cx="90" cy="110" r="2.4"></circle>
+      <circle cx="110" cy="110" r="2.4"></circle>
     </g>
   </svg>
+
   <figcaption>{v.caption}</figcaption>
 </figure>
 
 <style>
   .stage {
     position: relative;
-    overflow: hidden;
-    border-radius: 2rem;
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 40%),
-      var(--color-surface);
-  }
-  /* Geniş ekranda sahne, ilk ekranda kalan yüksekliği doldurur. */
-  @media (min-width: 768px) {
-    .stage {
-      aspect-ratio: auto;
-      flex: 1;
-      min-height: 21rem;
-    }
-  }
-  /* Zemin ızgarası: sahneye derinlik verir. */
-  .stage::before {
-    content: '';
-    position: absolute;
-    inset: 45% -30% -40%;
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    transform: perspective(600px) rotateX(62deg);
-    transform-origin: 50% 0;
-    mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent);
-  }
-  svg {
-    position: absolute;
-    inset: 0;
-    display: block;
     width: 100%;
     height: 100%;
+    min-height: 22rem;
+    border-radius: 1.75rem;
+  }
+  /* Cihaz camın önünde durur. */
+  .device {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(11rem, 44%, 16rem);
+    transform: translate(-50%, -50%) rotate(-6deg);
+    filter: drop-shadow(0 38px 40px rgb(0 0 0 / 0.6)) drop-shadow(0 8px 12px rgb(0 0 0 / 0.4));
   }
   figcaption {
     position: absolute;
     left: 1.25rem;
-    top: 1rem;
+    bottom: 1rem;
     font-size: 0.8rem;
-    color: var(--color-mute);
-  }
-  /* Sayfadaki tek otomatik hareket: ses dalgaları cihazdan dışarı yayılır. */
-  .waves ellipse {
-    opacity: 0;
-    transform-origin: 600px 410px;
-    animation: wave 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  }
-  .waves ellipse:nth-child(2) {
-    animation-delay: 1.2s;
-  }
-  .waves ellipse:nth-child(3) {
-    animation-delay: 2.4s;
+    color: var(--color-ink);
+    opacity: 0.85;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
   }
   .led {
     animation: led 3.6s ease-in-out infinite;
-  }
-  @keyframes wave {
-    0% {
-      transform: scale(0.2);
-      opacity: 0;
-    }
-    15% {
-      opacity: 0.9;
-    }
-    100% {
-      transform: scale(1.15);
-      opacity: 0;
-    }
   }
   @keyframes led {
     0%,
@@ -174,7 +82,7 @@ const paws: [number, number, number, number][] = [
       opacity: 1;
     }
     50% {
-      opacity: 0.55;
+      opacity: 0.5;
     }
   }
 </style>
