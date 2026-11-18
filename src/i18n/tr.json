@@ -295,5 +295,13 @@
     "figure": "0",
     "figureLabel": "hayvana dokunan parça",
     "cta": "Listeye katıl"
+  },
+  "room": {
+    "lines": [
+      "Odanın",
+      "parçası."
+    ],
+    "text": "Cihaz gibi değil, ev eşyası gibi dursun diye tasarlıyoruz.",
+    "cta": "Listeye katıl"
   }
 }

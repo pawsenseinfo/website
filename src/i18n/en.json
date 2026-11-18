@@ -295,5 +295,13 @@
     "figure": "0",
     "figureLabel": "parts that touch your pet",
     "cta": "Join the list"
+  },
+  "room": {
+    "lines": [
+      "Part of",
+      "the room."
+    ],
+    "text": "Designed to sit in a room like furniture, not like a gadget.",
+    "cta": "Join the list"
   }
 }

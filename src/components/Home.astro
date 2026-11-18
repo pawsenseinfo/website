@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ProductVisual from './ProductVisual.astro';
+import RoomScene from './RoomScene.astro';
 import Demo from './Demo.astro';
 import FlutedGlass from './FlutedGlass.astro';
 import GraphiteScene from './GraphiteScene.astro';
@@ -109,6 +110,8 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
       <p class="mt-4 max-w-[46rem] text-[0.95rem] text-mute">{d.compare.note}</p>
     </section>
+
+    <RoomScene lang={lang} />
 
     <section class="shell py-16 lg:py-28">
       <h2 class="h-section" data-reveal>{d.inside.title}</h2>
