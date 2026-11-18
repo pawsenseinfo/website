@@ -8,9 +8,28 @@ const { lang } = Astro.props;
 const d = t(lang);
 ---
 
-<footer class="shell">
+<footer class="shell overflow-hidden">
   <div class="flex flex-col gap-3 border-t border-line py-8 text-[0.9rem] text-mute sm:flex-row sm:items-center sm:justify-between">
     <p>© {new Date().getFullYear()} PawSense. {d.footer.note}</p>
     <a href={paths[lang].privacy} class="hover:text-ink">{d.footer.privacy}</a>
   </div>
+  <p class="wordmark" aria-hidden="true">PawSense</p>
 </footer>
+
+<style>
+  /* Sayfanın sonunda alttan taşan büyük marka yazısı. */
+  .wordmark {
+    margin-bottom: -0.2em;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 19.5vw, 17rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02));
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+  }
+</style>

@@ -25,6 +25,7 @@ const list = Array.from({ length: flutes }, (_, i) => i);
       ))
     }
   </div>
+  <div class="sheen"></div>
   <div class="ribs"></div>
   <div class="edge"></div>
 </div>
@@ -41,6 +42,8 @@ const list = Array.from({ length: flutes }, (_, i) => i);
     position: absolute;
     inset: 0;
     display: flex;
+    /* Bantların kenarını yumuşatır. */
+    filter: blur(0.8px);
   }
   /* Bir oluk: arkadaki ışığa açılan 24px'lik pencere. */
   .flute {
@@ -84,18 +87,33 @@ const list = Array.from({ length: flutes }, (_, i) => i);
       radial-gradient(340px 50% at 760px 34%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
       linear-gradient(140deg, #0c1a0d, #07140c);
   }
+  /* Camın üzerinden ağır ağır geçen ışık: tek katman, yalnızca transform. */
+  .sheen {
+    position: absolute;
+    inset: 0 -60%;
+    background: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0) 62%);
+    animation: sheen 11s ease-in-out infinite alternate;
+  }
+  @keyframes sheen {
+    from {
+      transform: translateX(-38%);
+    }
+    to {
+      transform: translateX(38%);
+    }
+  }
   /* Oluk kenarlarındaki parlama ve gölge. */
   .ribs {
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(
       90deg,
-      rgb(255 255 255 / 0.3) 0,
-      rgb(255 255 255 / 0.09) 1.5px,
+      rgb(255 255 255 / 0.22) 0,
+      rgb(255 255 255 / 0.07) 1.5px,
       rgb(255 255 255 / 0) 6px,
       rgb(0 0 0 / 0) 13px,
-      rgb(0 0 0 / 0.22) 21px,
-      rgb(0 0 0 / 0.46) 24px
+      rgb(0 0 0 / 0.16) 21px,
+      rgb(0 0 0 / 0.36) 24px
     );
   }
   .edge {

@@ -283,5 +283,17 @@
     ],
     "line": "Kapısını açık bırakmak istediğiniz her oda için.",
     "note": "Görsel temsilidir; cihazın gerçek kamera görüntüsü değildir."
+  },
+  "zero": {
+    "metaLeft": "Caydırma yöntemi",
+    "metaRight": "Yalnızca ses",
+    "lines": [
+      "Şok yok.",
+      "Sprey yok.",
+      "Temas yok."
+    ],
+    "figure": "0",
+    "figureLabel": "hayvana dokunan parça",
+    "cta": "Listeye katıl"
   }
 }

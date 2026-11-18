@@ -12,7 +12,7 @@ const v = t(Astro.props.lang).visual;
 
 ---
 
-<figure class="stage">
+<figure class="stage rise" style="--d: 200ms">
   <FlutedGlass />
 
   <svg class="device" viewBox="0 0 200 200" role="img" aria-label={v.alt}>
@@ -54,6 +54,8 @@ const v = t(Astro.props.lang).visual;
     height: 100%;
     min-height: 22rem;
     border-radius: 1.75rem;
+    /* Camdan zemine sızan hafif ışık. */
+    box-shadow: 0 0 140px -30px rgb(198 255 61 / 0.22);
   }
   /* Cihaz camın önünde durur. */
   .device {
@@ -63,6 +65,12 @@ const v = t(Astro.props.lang).visual;
     width: clamp(11rem, 44%, 16rem);
     transform: translate(-50%, -50%) rotate(-6deg);
     filter: drop-shadow(0 38px 40px rgb(0 0 0 / 0.6)) drop-shadow(0 8px 12px rgb(0 0 0 / 0.4));
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translate(-50%, calc(-50% - 12px)) rotate(-4.5deg);
+    }
   }
   figcaption {
     position: absolute;

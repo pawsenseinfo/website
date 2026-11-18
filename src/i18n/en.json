@@ -283,5 +283,17 @@
     ],
     "line": "For every room whose door you'd rather leave open.",
     "note": "Illustration only; this is not the device's real camera image."
+  },
+  "zero": {
+    "metaLeft": "Deterrent method",
+    "metaRight": "Sound only",
+    "lines": [
+      "No shock.",
+      "No spray.",
+      "No contact."
+    ],
+    "figure": "0",
+    "figureLabel": "parts that touch your pet",
+    "cta": "Join the list"
   }
 }

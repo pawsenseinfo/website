@@ -1,6 +1,7 @@
 ---
 // "Nasıl çalışır" bölümü: kendi kendine oynayan, imleçle de yönetilebilen
 // canlı gösterim. Üç adım, sahnede olan şeye göre sırayla yanar.
+import FlutedGlass from './FlutedGlass.astro';
 import { t, type Lang } from '../i18n';
 
 interface Props {
@@ -9,10 +10,10 @@ interface Props {
 const h = t(Astro.props.lang).how;
 ---
 
-<section id="nasil" class="shell scroll-mt-20 py-14 lg:py-20" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
-  <h2 class="h-section">{h.title}</h2>
+<section id="nasil" class="shell scroll-mt-20 py-16 lg:py-28" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
+  <h2 class="h-section" data-reveal>{h.title}</h2>
 
-  <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
+  <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]" data-reveal style="--d: 100ms">
     <ol class="order-2 grid content-start lg:order-1">
       {
         h.steps.map((step, i) => (
@@ -30,6 +31,10 @@ const h = t(Astro.props.lang).how;
     </ol>
 
     <div class="scene glass order-1 lg:order-2">
+      <!-- Korunan oda: sahnenin üst bölümü cam arkasında kalır. -->
+      <div class="room-glass">
+        <FlutedGlass tone="b" flutes={44} />
+      </div>
       <svg viewBox="0 0 640 440" role="img" aria-label={h.demoAlt} data-scene>
         <defs>
           <g id="d-paw">
@@ -42,7 +47,7 @@ const h = t(Astro.props.lang).how;
         </defs>
 
         <!-- korunan oda -->
-        <rect x="0" y="0" width="640" height="170" fill="#fff" opacity="0.03"></rect>
+        <rect x="0" y="0" width="640" height="170" fill="#000" opacity="0.35"></rect>
 
         <!-- algılama ve uyarı alanları -->
         <path class="zone zone-sense" d="M150 170A170 170 0 0 0 490 170Z"></path>
@@ -56,9 +61,9 @@ const h = t(Astro.props.lang).how;
         </g>
 
         <!-- duvar ve kapı -->
-        <path d="M0 170H260M380 170H640" stroke="var(--color-ink)" stroke-width="8" stroke-linecap="round" opacity="0.6"></path>
+        <path d="M0 170H260M380 170H640" stroke="var(--color-ink)" stroke-width="8" stroke-linecap="round" opacity="0.92"></path>
         <path d="M260 70A100 100 0 0 1 360 170" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.4"></path>
-        <path d="M260 168V70" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M260 168V70" stroke="var(--color-ink)" stroke-width="5" stroke-linecap="round"></path>
 
         <g data-trail fill="var(--color-ink)">
           {Array.from({ length: 12 }).map(() => <use href="#d-paw" opacity="0" />)}
@@ -110,10 +115,17 @@ const h = t(Astro.props.lang).how;
   .scene {
     position: relative;
     overflow: hidden;
-    border-radius: 0.75rem;
+    border-radius: 1.75rem;
     background: var(--color-surface);
   }
+  /* Çizimin üst 170/440'lık bölümüyle aynı alan. */
+  .room-glass {
+    position: absolute;
+    inset: 0 0 auto 0;
+    aspect-ratio: 640 / 170;
+  }
   .scene svg {
+    position: relative;
     display: block;
     width: 100%;
     height: auto;
@@ -136,9 +148,9 @@ const h = t(Astro.props.lang).how;
   }
   .zone-sense {
     fill: var(--color-accent);
-    fill-opacity: 0.03;
+    fill-opacity: 0.06;
     stroke: var(--color-accent);
-    stroke-opacity: 0.25;
+    stroke-opacity: 0.45;
     stroke-dasharray: 4 8;
   }
   .zone-warn {

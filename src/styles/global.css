@@ -67,6 +67,13 @@
     letter-spacing: -0.015em;
     line-height: 0.96;
   }
+  a,
+  button {
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
   ::selection {
     background: var(--color-accent);
     color: var(--color-night);
@@ -114,7 +121,9 @@
     color: var(--btn-fg, var(--color-night));
     font-weight: 600;
     border-radius: 999px;
-    transition: filter 0.15s ease;
+    transition:
+      filter 0.2s ease,
+      transform 0.15s ease;
   }
   .btn-glow:hover {
     filter: brightness(1.1);
@@ -132,9 +141,54 @@
     border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
     border-radius: 999px;
     font-weight: 500;
-    transition: border-color 0.15s ease;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.15s ease;
   }
   .btn-ghost:hover {
     border-color: var(--color-ink);
+  }
+  .btn-glow:active,
+  .btn-ghost:active {
+    transform: scale(0.98);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+}
+
+/*
+  Yumuşak giriş hareketleri.
+  .rise: sayfa açılırken (üst bölüm). [data-reveal]: kaydırınca görünen bloklar;
+  yalnızca JS çalışıyorsa gizlenir, böylece JS'siz tarayıcıda içerik hep görünür.
+  --d ile sıraya dizilir.
+*/
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

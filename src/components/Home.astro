@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import ProductVisual from './ProductVisual.astro';
 import Demo from './Demo.astro';
 import FlutedGlass from './FlutedGlass.astro';
+import GraphiteScene from './GraphiteScene.astro';
 import HeatScene from './HeatScene.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import { t, type Lang } from '../i18n';
@@ -24,13 +25,13 @@ const tones = ['a', 'b', 'c'] as const;
   <section class="hero shell flex flex-col pb-10 pt-6">
     <div class="grid flex-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
       <div class="flex flex-col justify-center py-6 lg:py-10">
-        <h1 class="max-w-[12ch] text-[clamp(2.9rem,min(6.2vw,11svh),5.5rem)]">{d.hero.title}</h1>
-        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-mute">{d.hero.lead}</p>
-        <p class="mt-3 font-medium">{d.hero.status}</p>
-        <div class="mt-7">
+        <h1 class="rise max-w-[12ch] text-[clamp(2.9rem,min(6.2vw,11svh),5.5rem)]">{d.hero.title}</h1>
+        <p class="rise mt-6 max-w-[34rem] text-lg leading-relaxed text-mute" style="--d: 90ms">{d.hero.lead}</p>
+        <p class="rise mt-3 font-medium" style="--d: 160ms">{d.hero.status}</p>
+        <div class="rise mt-7" style="--d: 240ms">
           <WaitlistForm lang={lang} id="ust" />
         </div>
-        <p class="mt-2">
+        <p class="rise mt-2" style="--d: 320ms">
           <a href="#nasil" class="btn-ghost">{d.hero.more}</a>
         </p>
       </div>
@@ -43,12 +44,12 @@ const tones = ['a', 'b', 'c'] as const;
 
     <HeatScene lang={lang} />
 
-    <section class="shell py-14 lg:py-20">
-      <h2 class="h-section">{d.why.title}</h2>
+    <section class="shell py-16 lg:py-28">
+      <h2 class="h-section" data-reveal>{d.why.title}</h2>
       <div class="mt-10 grid gap-4 md:grid-cols-3">
         {
           d.why.items.map((item, i) => (
-            <article class="relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] p-3">
+            <article class="why relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 110}ms`}>
               <FlutedGlass tone={tones[i]} flutes={30} />
               <svg class="picto" viewBox="0 0 120 120" aria-hidden="true">
                 {i === 0 && <path d="M16 100h88M30 100V24h44v76M74 24l22 12v76l-22-12" />}
@@ -66,7 +67,7 @@ const tones = ['a', 'b', 'c'] as const;
                   </>
                 )}
               </svg>
-              <div class="plate relative rounded-[1.1rem] bg-night p-6">
+              <div class="plate relative min-h-[12.25rem] rounded-[1.1rem] bg-night p-6">
                 <h3 class="text-2xl">{item.name}</h3>
                 <p class="mt-2 text-mute">{item.text}</p>
               </div>
@@ -76,9 +77,11 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
     </section>
 
-    <section class="shell py-14 lg:py-20">
-      <h2 class="h-section">{d.compare.title}</h2>
-      <div class="glass mt-10 overflow-x-auto rounded-xl">
+    <GraphiteScene lang={lang} />
+
+    <section class="shell py-16 lg:py-28">
+      <h2 class="h-section" data-reveal>{d.compare.title}</h2>
+      <div class="glass mt-10 overflow-x-auto rounded-[1.25rem]" data-reveal style="--d: 100ms">
         <table class="compare w-full min-w-[40rem] border-collapse text-left">
           <thead>
             <tr>
@@ -107,10 +110,10 @@ const tones = ['a', 'b', 'c'] as const;
       <p class="mt-4 max-w-[46rem] text-[0.95rem] text-mute">{d.compare.note}</p>
     </section>
 
-    <section class="shell py-14 lg:py-20">
-      <h2 class="h-section">{d.inside.title}</h2>
+    <section class="shell py-16 lg:py-28">
+      <h2 class="h-section" data-reveal>{d.inside.title}</h2>
       <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-        <figure class="relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]">
+        <figure class="relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]" data-reveal style="--d: 100ms">
           <FlutedGlass tone="b" flutes={42} />
           <svg class="exploded" viewBox="0 0 420 560" role="img" aria-label={d.inside.figAlt}>
             <path d="M190 40V530" stroke="#fff" stroke-opacity="0.45" stroke-dasharray="3 7" />
@@ -166,7 +169,7 @@ const tones = ['a', 'b', 'c'] as const;
         <ol class="self-center border-t border-line">
           {
             d.inside.items.map((item, i) => (
-              <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-6">
+              <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-6" data-reveal style={`--d: ${150 + i * 90}ms`}>
                 <span class="part-num" aria-hidden="true">
                   {i + 1}
                 </span>
@@ -181,16 +184,16 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
     </section>
 
-    <section class="shell py-14 lg:py-20">
-      <h2 class="h-section">{d.road.title}</h2>
-      <div class="relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true">
+    <section class="shell py-16 lg:py-28">
+      <h2 class="h-section" data-reveal>{d.road.title}</h2>
+      <div class="relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true" data-reveal style="--d: 100ms">
         <FlutedGlass />
         <div class="progress-dim"></div>
       </div>
       <ol class="road mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
         {
-          d.road.stages.map((stage) => (
-            <li class="stage-item" data-state={stage.state}>
+          d.road.stages.map((stage, i) => (
+            <li class="stage-item" data-state={stage.state} data-reveal style={`--d: ${200 + i * 90}ms`}>
               <span class="dot" aria-hidden="true" />
               <p class="state">{d.road.states[stage.state as keyof typeof d.road.states]}</p>
               <h3 class="mt-2 text-2xl">{stage.name}</h3>
@@ -201,10 +204,10 @@ const tones = ['a', 'b', 'c'] as const;
       </ol>
     </section>
 
-    <section class="shell py-14 lg:py-20">
+    <section class="shell py-16 lg:py-28">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
-        <h2 class="h-section">{d.faq.title}</h2>
-        <div class="border-t border-line">
+        <h2 class="h-section" data-reveal>{d.faq.title}</h2>
+        <div class="border-t border-line" data-reveal style="--d: 100ms">
           {
             d.faq.items.map((item) => (
               <details class="faq border-b border-line py-5">
@@ -220,8 +223,8 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
     </section>
 
-    <section id="liste" class="shell scroll-mt-24 py-14 lg:py-20">
-      <div class="closing relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
+    <section id="liste" class="shell scroll-mt-24 py-16 lg:py-28">
+      <div data-reveal class="closing relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
         <FlutedGlass />
         <div class="plate relative w-full max-w-[36rem] rounded-[1.25rem] bg-night p-7 md:p-10">
           <h2 class="max-w-[12ch] text-[clamp(2.4rem,5.5vw,4.25rem)]">{d.closing.title}</h2>
@@ -284,8 +287,8 @@ const tones = ['a', 'b', 'c'] as const;
     color: var(--color-ink);
   }
   .mark[data-v='y']::before {
-    background: var(--color-ok);
-    border-color: var(--color-ok);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
   }
   .mark[data-v='p']::before {
     background: linear-gradient(90deg, currentColor 50%, transparent 50%);
@@ -414,7 +417,44 @@ const tones = ['a', 'b', 'c'] as const;
   }
   /* Kapanış: cam panelin önünde duran koyu levha. */
   .plate {
-    box-shadow: 0 50px 90px -30px rgb(0 0 0 / 0.8);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      0 50px 90px -30px rgb(0 0 0 / 0.8);
+  }
+  /* Yanıtlar yumuşakça açılır (destekleyen tarayıcılarda). */
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.4s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .why .picto {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .why:hover .picto {
+    transform: translateX(-50%) translateY(-6px);
+  }
+  .faq summary {
+    transition: color 0.2s ease;
+  }
+  .faq summary:hover {
+    color: var(--color-accent);
+  }
+  .compare tbody tr {
+    transition: background-color 0.2s ease;
+  }
+  .compare tbody tr:hover {
+    background: rgb(255 255 255 / 0.03);
   }
   .faq summary::-webkit-details-marker {
     display: none;

@@ -12,7 +12,7 @@ const e = t(Astro.props.lang).eye;
 
 <section class="heat-scene" aria-labelledby="eye-title">
   <!--
-    Beyaz şekiller önce bulanıklaştırılır, sonra saydamlık değeri yedi basamağa
+    Beyaz şekiller önce bulanıklaştırılır, sonra saydamlık değeri on basamağa
     bölünüp her basamak bir renge eşlenir: siyah, koyu yeşil, yeşil, limon.
   -->
   <svg class="heat" viewBox="0 0 1200 700" aria-hidden="true">
@@ -21,11 +21,11 @@ const e = t(Astro.props.lang).eye;
         <feGaussianBlur stdDeviation="24"></feGaussianBlur>
         <feColorMatrix type="matrix" values="0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 0 0 0 1"></feColorMatrix>
         <feComponentTransfer>
-          <feFuncR type="discrete" tableValues="0.043 0.059 0.059 0.059 0.133 0.776 0.949"></feFuncR>
-          <feFuncG type="discrete" tableValues="0.043 0.141 0.290 0.663 0.878 1 1"></feFuncG>
-          <feFuncB type="discrete" tableValues="0.047 0.078 0.165 0.345 0.416 0.239 0.722"></feFuncB>
+          <feFuncR type="discrete" tableValues="0.043 0.051 0.059 0.059 0.059 0.059 0.133 0.478 0.776 0.949"></feFuncR>
+          <feFuncG type="discrete" tableValues="0.043 0.102 0.165 0.290 0.478 0.663 0.878 0.941 1 1"></feFuncG>
+          <feFuncB type="discrete" tableValues="0.047 0.063 0.094 0.165 0.251 0.345 0.416 0.310 0.239 0.722"></feFuncB>
         </feComponentTransfer>
-        <feGaussianBlur stdDeviation="0.6"></feGaussianBlur>
+        <feGaussianBlur stdDeviation="1.1"></feGaussianBlur>
       </filter>
     </defs>
     <g filter="url(#heat-f)" fill="#fff">
@@ -69,9 +69,9 @@ const e = t(Astro.props.lang).eye;
     <div>
       <h2 id="eye-title" class="sr-only">{e.title}</h2>
       <ul class="rooms">
-        {e.rooms.map((room) => <li>{room}</li>)}
+        {e.rooms.map((room, i) => <li data-reveal style={`--d: ${i * 80}ms`}>{room}</li>)}
       </ul>
-      <p class="line">{e.line}</p>
+      <p class="line" data-reveal style="--d: 420ms">{e.line}</p>
     </div>
 
     <p class="note">{e.note}</p>
@@ -98,10 +98,8 @@ const e = t(Astro.props.lang).eye;
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
-    min-height: 46rem;
-    padding-block: 1.75rem 15rem;
+    gap: 2.5rem;
+    padding-block: 1.75rem calc(62vw + 1rem);
   }
   .labels {
     display: flex;
@@ -114,7 +112,7 @@ const e = t(Astro.props.lang).eye;
   }
   .rooms {
     font-family: var(--font-body);
-    font-size: clamp(2.6rem, 6.6vw, 6rem);
+    font-size: clamp(2.6rem, 6vw, 5.25rem);
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.04em;
@@ -130,10 +128,13 @@ const e = t(Astro.props.lang).eye;
   }
   @media (min-width: 900px) {
     .heat {
+      right: -7%;
       width: auto;
       height: 100%;
     }
     .inner {
+      justify-content: space-between;
+      gap: 3rem;
       min-height: min(92svh, 54rem);
       padding-block: 1.75rem;
     }
