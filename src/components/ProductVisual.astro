@@ -16,7 +16,10 @@ const v = t(Astro.props.lang).visual;
 
   <!-- Dış sarmal imlece göre eğilir, içteki çizim kendi başına süzülür. -->
   <div class="tilt" data-tilt>
-    <Device uid="hero" class="device" label={v.alt} />
+    <div class="floaty">
+      <span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+      <Device uid="hero" class="device" label={v.alt} />
+    </div>
   </div>
 
   <figcaption>{v.caption}</figcaption>
@@ -39,17 +42,53 @@ const v = t(Astro.props.lang).visual;
     position: absolute;
     left: 50%;
     top: 50%;
-    width: clamp(12.5rem, 52%, 19rem);
+    width: clamp(13rem, 60%, 22rem);
     transform: translate(-50%, -50%) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
     will-change: transform;
   }
+  .floaty {
+    position: relative;
+    transform: rotate(-6deg);
+    animation: float 7s ease-in-out infinite;
+  }
   .device {
+    position: relative;
     display: block;
     width: 100%;
-    transform: rotate(-6deg);
     filter: drop-shadow(0 40px 42px rgb(0 0 0 / 0.62)) drop-shadow(0 10px 14px rgb(0 0 0 / 0.45));
-    animation: float 7s ease-in-out infinite;
+  }
+  /* Ultrasonik vericiden yayılan ses: cihazın arkasından çıkan halkalar. */
+  .pulse i {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 30%;
+    aspect-ratio: 1;
+    margin: -15% 0 0 -15%;
+    border: 1.5px solid var(--color-accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: pulse 4.5s linear infinite;
+  }
+  .pulse i:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+  .pulse i:nth-child(3) {
+    animation-delay: 3s;
+  }
+  @keyframes pulse {
+    0% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(4.6);
+      opacity: 0;
+    }
   }
   @keyframes float {
     50% {

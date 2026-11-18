@@ -53,18 +53,19 @@ const tones = ['a', 'b', 'c'] as const;
             <article class="why relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 110}ms`}>
               <FlutedGlass tone={tones[i]} flutes={30} />
               <svg class="picto" viewBox="0 0 120 120" aria-hidden="true">
-                {i === 0 && <path d="M16 100h88M30 100V24h44v76M74 24l22 12v76l-22-12" />}
+                {i === 0 && <path pathLength="1" d="M16 100h88M30 100V24h44v76M74 24l22 12v76l-22-12" />}
                 {i === 1 && (
                   <>
-                    <rect x="18" y="44" width="32" height="32" rx="9" />
-                    <path d="M64 46a20 20 0 0 1 0 28M76 36a34 34 0 0 1 0 48M88 26a48 48 0 0 1 0 68" />
+                    <rect pathLength="1" x="18" y="44" width="32" height="32" rx="9" />
+                    <path pathLength="1" d="M64 46a20 20 0 0 1 0 28M76 36a34 34 0 0 1 0 48M88 26a48 48 0 0 1 0 68" />
                   </>
                 )}
                 {i === 2 && (
                   <>
-                    <rect x="24" y="20" width="72" height="72" rx="22" />
-                    <circle cx="60" cy="56" r="18" />
-                    <path d="M34 106h52" />
+                    <rect pathLength="1" x="24" y="20" width="72" height="72" rx="22" />
+                    <rect pathLength="1" x="44" y="30" width="32" height="11" rx="5.5" />
+                    <circle pathLength="1" cx="60" cy="64" r="15" />
+                    <path pathLength="1" d="M34 106h52" />
                   </>
                 )}
               </svg>
@@ -251,7 +252,7 @@ const tones = ['a', 'b', 'c'] as const;
   /* Karşılaştırma tablosu: PawSense sütunu renkle ayrılır. */
   .compare th,
   .compare td {
-    padding: 1.05rem 1.25rem;
+    padding: 1.25rem 1.4rem;
     border-bottom: 1px solid var(--color-line);
   }
   .compare tbody tr:last-child th,
@@ -268,8 +269,12 @@ const tones = ['a', 'b', 'c'] as const;
     font-weight: 500;
   }
   .compare .ours {
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 9%, transparent);
     border-inline: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+  .compare thead .ours {
+    box-shadow: inset 0 3px 0 var(--color-accent);
+    font-size: 1.2rem;
   }
   .compare thead .ours {
     color: var(--color-accent);
@@ -280,22 +285,27 @@ const tones = ['a', 'b', 'c'] as const;
     gap: 0.5rem;
     color: var(--color-mute);
   }
+  /* İşaretler: evet = limon onay, hayır = boş halka ve çizgi, kısmen = yarım dolu. */
   .mark::before {
     content: '';
-    width: 0.6rem;
-    height: 0.6rem;
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
     border-radius: 999px;
-    border: 2px solid currentColor;
+    border: 1.5px solid rgb(255 255 255 / 0.3);
+    background: linear-gradient(currentColor, currentColor) center / 42% 1.5px no-repeat;
   }
   .mark[data-v='y'] {
     color: var(--color-ink);
+    font-weight: 500;
   }
   .mark[data-v='y']::before {
-    background: var(--color-accent);
     border-color: var(--color-accent);
+    background: var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%230b0b0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
   }
   .mark[data-v='p']::before {
-    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    border-color: var(--color-accent);
+    background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
   }
 
   /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama kehribar. */
@@ -444,6 +454,15 @@ const tones = ['a', 'b', 'c'] as const;
   }
   .why .picto {
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* Panel görününce çizgiler çizilerek belirir. */
+  :global(html.js) .why .picto * {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s;
+  }
+  :global(html.js) .why.is-in .picto * {
+    stroke-dashoffset: 0;
   }
   .why:hover .picto {
     transform: translateX(-50%) translateY(-6px);
