@@ -148,7 +148,10 @@
     "success": "You've joined the list. We'll write when PawSense launches.",
     "errEmail": "Enter a valid email address, for example name@example.com.",
     "errConsent": "Tick the consent box to join the list.",
-    "errServer": "We couldn't save your signup. Check your connection and try again."
+    "errServer": "We couldn't save your signup. Check your connection and try again.",
+    "share": "Share the link",
+    "copied": "Link copied",
+    "shareText": "Tell someone else who has a pet."
   },
   "footer": {
     "privacy": "Privacy notice",
@@ -201,5 +204,67 @@
         ]
       }
     ]
+  },
+  "compare": {
+    "title": "Side by side with the alternatives",
+    "cols": [
+      "PawSense",
+      "Closed door",
+      "Pet gate",
+      "Motion spray"
+    ],
+    "labels": {
+      "y": "Yes",
+      "n": "No",
+      "p": "Partly"
+    },
+    "rows": [
+      {
+        "name": "The door stays open",
+        "vals": [
+          "y",
+          "n",
+          "y",
+          "y"
+        ]
+      },
+      {
+        "name": "Doesn't block people",
+        "vals": [
+          "y",
+          "n",
+          "n",
+          "y"
+        ]
+      },
+      {
+        "name": "Needs no refills",
+        "vals": [
+          "y",
+          "y",
+          "y",
+          "n"
+        ]
+      },
+      {
+        "name": "Sprays nothing at your pet",
+        "vals": [
+          "y",
+          "y",
+          "y",
+          "n"
+        ]
+      },
+      {
+        "name": "Physically stops your pet",
+        "vals": [
+          "n",
+          "y",
+          "p",
+          "n"
+        ]
+      }
+    ],
+    "note": "PawSense is a deterrent, not a physical barrier. A pet gate stops most dogs; cats can jump over it."
   }
 }

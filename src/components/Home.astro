@@ -85,6 +85,37 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
     </section>
 
     <section class="shell py-14 lg:py-20">
+      <h2 class="h-section">{d.compare.title}</h2>
+      <div class="glass mt-10 overflow-x-auto rounded-[2rem]">
+        <table class="compare w-full min-w-[40rem] border-collapse text-left">
+          <thead>
+            <tr>
+              <td></td>
+              {d.compare.cols.map((col, i) => <th scope="col" class:list={{ ours: i === 0 }}>{col}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              d.compare.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  {row.vals.map((v, i) => (
+                    <td class:list={{ ours: i === 0 }}>
+                      <span class="mark" data-v={v}>
+                        {d.compare.labels[v as keyof typeof d.compare.labels]}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 max-w-[46rem] text-[0.95rem] text-mute">{d.compare.note}</p>
+    </section>
+
+    <section class="shell py-14 lg:py-20">
       <h2 class="h-section">{d.inside.title}</h2>
       <div class="mt-10 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {
@@ -163,6 +194,56 @@ const bars = [28, 52, 80, 44, 96, 64, 36, 72, 100, 58, 30, 66, 88, 46, 24];
       min-height: calc(100svh - 4.25rem);
     }
   }
+  /* Karşılaştırma tablosu: PawSense sütunu ışıkla ayrılır. */
+  .compare th,
+  .compare td {
+    padding: 1.05rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .compare tbody tr:last-child th,
+  .compare tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .compare thead th {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-mute);
+  }
+  .compare tbody th {
+    font-weight: 500;
+  }
+  .compare .ours {
+    background: rgb(255 178 77 / 0.08);
+    border-inline: 1px solid rgb(255 178 77 / 0.35);
+  }
+  .compare thead .ours {
+    color: var(--color-amber);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-mute);
+  }
+  .mark::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+  }
+  .mark[data-v='y'] {
+    color: var(--color-ink);
+  }
+  .mark[data-v='y']::before {
+    background: var(--color-ok);
+    border-color: var(--color-ok);
+  }
+  .mark[data-v='p']::before {
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+
   /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama ışıldar. */
   .stage-item {
     position: relative;

@@ -148,7 +148,10 @@
     "success": "Listeye katıldınız. PawSense çıktığında size yazacağız.",
     "errEmail": "Geçerli bir e-posta adresi yazın, örneğin ad@eposta.com.",
     "errConsent": "Listeye katılmak için onay kutusunu işaretleyin.",
-    "errServer": "Kaydınız alınamadı. Bağlantınızı kontrol edip yeniden deneyin."
+    "errServer": "Kaydınız alınamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+    "share": "Bağlantıyı paylaş",
+    "copied": "Bağlantı kopyalandı",
+    "shareText": "Evcil hayvanı olan birine de haber verin."
   },
   "footer": {
     "privacy": "Gizlilik ve aydınlatma metni",
@@ -201,5 +204,67 @@
         ]
       }
     ]
+  },
+  "compare": {
+    "title": "Diğer yöntemlerle yan yana",
+    "cols": [
+      "PawSense",
+      "Kapalı kapı",
+      "Bebek kapısı",
+      "Sensörlü sprey"
+    ],
+    "labels": {
+      "y": "Evet",
+      "n": "Hayır",
+      "p": "Kısmen"
+    },
+    "rows": [
+      {
+        "name": "Kapı açık kalır",
+        "vals": [
+          "y",
+          "n",
+          "y",
+          "y"
+        ]
+      },
+      {
+        "name": "İnsanların geçişini engellemez",
+        "vals": [
+          "y",
+          "n",
+          "n",
+          "y"
+        ]
+      },
+      {
+        "name": "Dolum gerektirmez",
+        "vals": [
+          "y",
+          "y",
+          "y",
+          "n"
+        ]
+      },
+      {
+        "name": "Hayvana bir şey püskürtmez",
+        "vals": [
+          "y",
+          "y",
+          "y",
+          "n"
+        ]
+      },
+      {
+        "name": "Hayvanı fiziksel olarak durdurur",
+        "vals": [
+          "n",
+          "y",
+          "p",
+          "n"
+        ]
+      }
+    ],
+    "note": "PawSense bir caydırıcıdır, fiziksel bir engel değildir. Bebek kapısı çoğu köpeği durdurur; kediler üzerinden atlayabilir."
   }
 }

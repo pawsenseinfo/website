@@ -41,5 +41,5 @@ geçen bir e-posta yazın.
 - [ ] Gizlilik metnindeki `[...]` alanlarını doldurun, metni bir hukukçuya okutun, "Taslak" uyarısını kaldırın.
 - [ ] `SITE_URL` değerini gerçek alan adıyla girin.
 - [ ] Gerçek Brevo anahtarıyla bir kayıt deneyin.
-- [ ] Sosyal paylaşım görseli (`og:image`) ekleyin.
+- [ ] Başlık değişirse sosyal paylaşım görselini yeniden üretin: `npm run og` (`scripts/og.mjs`, çıktı `public/og.png`).
 - [ ] Ürün görseli hazırsa `ProductVisual.astro` içeriğini değiştirin.

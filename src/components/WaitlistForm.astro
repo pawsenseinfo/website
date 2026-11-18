@@ -52,6 +52,14 @@ const f = t(lang).form;
   </div>
 
   <p id={`${id}-status`} data-status role="status" aria-live="polite" class="mt-3 min-h-6 px-2 text-[0.95rem] font-medium"></p>
+
+  <!-- Kayıttan sonra görünür: ziyaretçi bağlantıyı başkasına iletebilir. -->
+  <div data-after hidden class="mt-3 flex flex-wrap items-center gap-3 px-2 text-[0.95rem] text-mute">
+    <span>{f.shareText}</span>
+    <button type="button" data-share data-copied={f.copied} class="rounded-full border border-line px-4 py-2 font-medium text-ink hover:border-amber">
+      {f.share}
+    </button>
+  </div>
 </form>
 
 <style>
@@ -80,6 +88,22 @@ const f = t(lang).form;
     const website = form.elements.namedItem('website') as HTMLInputElement;
     const label = button.textContent ?? '';
     const msg = form.dataset;
+
+    const after = form.querySelector<HTMLElement>('[data-after]')!;
+    const share = form.querySelector<HTMLButtonElement>('[data-share]')!;
+    share.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          share.textContent = share.dataset.copied!;
+        }
+      } catch {
+        // Paylaşım penceresi kapatıldı ya da pano izni yok: sessizce geç.
+      }
+    });
 
     const show = (kind: 'error' | 'success', text: string) => {
       status.dataset.kind = kind;
@@ -116,6 +140,7 @@ const f = t(lang).form;
         if (!res.ok || !data.ok) throw new Error(data.error || 'request_failed');
         fields.hidden = true;
         show('success', msg.success!);
+        after.hidden = false;
       } catch {
         show('error', msg.errServer!);
       } finally {
