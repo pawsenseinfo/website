@@ -10,39 +10,87 @@ interface Props {
 }
 const v = t(Astro.props.lang).visual;
 
+// Hoparlör ızgarası: iki sıra küçük delik.
+const grille = [0, 1].flatMap((row) => Array.from({ length: 9 }, (_, i) => ({ x: 88 + i * 8, y: 180 + row * 9 })));
 ---
 
-<figure class="stage rise" style="--d: 200ms">
+<figure class="stage rise" style="--d: 200ms" data-stage>
   <FlutedGlass />
 
-  <svg class="device" viewBox="0 0 200 200" role="img" aria-label={v.alt}>
-    <defs>
-      <linearGradient id="pv-body" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stop-color="var(--color-body-a)"></stop>
-        <stop offset="0.5" stop-color="var(--color-body-b)"></stop>
-        <stop offset="1" stop-color="var(--color-body-c)"></stop>
-      </linearGradient>
-      <linearGradient id="pv-edge" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"></stop>
-        <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"></stop>
-      </linearGradient>
-    </defs>
-    <rect x="30" y="30" width="140" height="140" rx="42" fill="url(#pv-body)"></rect>
-    <rect x="30.75" y="30.75" width="138.5" height="138.5" rx="41.25" fill="none" stroke="url(#pv-edge)" stroke-width="1.5"></rect>
-    <circle cx="100" cy="100" r="40" fill="var(--color-night)"></circle>
-    <circle class="led" cx="100" cy="100" r="40" fill="none" stroke="var(--color-accent)" stroke-width="3"></circle>
-    <g fill="var(--color-ink)" opacity="0.3">
-      <circle cx="100" cy="100" r="2.4"></circle>
-      <circle cx="86" cy="100" r="2.4"></circle>
-      <circle cx="114" cy="100" r="2.4"></circle>
-      <circle cx="100" cy="86" r="2.4"></circle>
-      <circle cx="100" cy="114" r="2.4"></circle>
-      <circle cx="90" cy="90" r="2.4"></circle>
-      <circle cx="110" cy="90" r="2.4"></circle>
-      <circle cx="90" cy="110" r="2.4"></circle>
-      <circle cx="110" cy="110" r="2.4"></circle>
-    </g>
-  </svg>
+  <!-- Dış sarmal imlece göre eğilir, içteki çizim kendi başına süzülür. -->
+  <div class="tilt" data-tilt>
+    <svg class="device" viewBox="0 0 240 240" role="img" aria-label={v.alt}>
+      <defs>
+        <linearGradient id="pv-body" x1="0.1" y1="0" x2="0.7" y2="1">
+          <stop offset="0" stop-color="#4a4a52"></stop>
+          <stop offset="0.45" stop-color="#202024"></stop>
+          <stop offset="1" stop-color="#0c0c0e"></stop>
+        </linearGradient>
+        <linearGradient id="pv-edge" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.7"></stop>
+          <stop offset="0.45" stop-color="#fff" stop-opacity="0.08"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0.02"></stop>
+        </linearGradient>
+        <linearGradient id="pv-face" x1="0" y1="0" x2="0.5" y2="1">
+          <stop offset="0" stop-color="#17171a"></stop>
+          <stop offset="1" stop-color="#0a0a0b"></stop>
+        </linearGradient>
+        <linearGradient id="pv-metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8a8a94"></stop>
+          <stop offset="0.5" stop-color="#2a2a30"></stop>
+          <stop offset="1" stop-color="#6a6a74"></stop>
+        </linearGradient>
+        <radialGradient id="pv-lens" cx="0.38" cy="0.34" r="0.8">
+          <stop offset="0" stop-color="#2c4a14"></stop>
+          <stop offset="0.45" stop-color="#0d1a0a"></stop>
+          <stop offset="1" stop-color="#030304"></stop>
+        </radialGradient>
+        <linearGradient id="pv-sheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0.1" stop-color="#fff" stop-opacity="0.16"></stop>
+          <stop offset="0.42" stop-color="#fff" stop-opacity="0"></stop>
+        </linearGradient>
+        <clipPath id="pv-clip">
+          <rect x="30" y="26" width="180" height="180" rx="54"></rect>
+        </clipPath>
+      </defs>
+
+      <!-- kalınlık: gövdenin alt kenarı -->
+      <rect x="30" y="36" width="180" height="180" rx="54" fill="#050506"></rect>
+      <!-- gövde -->
+      <rect x="30" y="26" width="180" height="180" rx="54" fill="url(#pv-body)"></rect>
+      <rect x="30.75" y="26.75" width="178.5" height="178.5" rx="53.25" fill="none" stroke="url(#pv-edge)" stroke-width="1.5"></rect>
+      <!-- ön yüz: hafif içeri gömülü -->
+      <rect x="44" y="40" width="152" height="152" rx="42" fill="url(#pv-face)" stroke="#000" stroke-opacity="0.6"></rect>
+      <rect x="44.75" y="40.75" width="150.5" height="150.5" rx="41.25" fill="none" stroke="#fff" stroke-opacity="0.05"></rect>
+
+      <!-- kamera -->
+      <circle cx="120" cy="106" r="46" fill="#040405"></circle>
+      <circle cx="120" cy="106" r="45" fill="none" stroke="url(#pv-metal)" stroke-width="2"></circle>
+      <circle class="led" cx="120" cy="106" r="38" fill="none" stroke="var(--color-accent)" stroke-width="2.5"></circle>
+      <circle cx="120" cy="106" r="31" fill="url(#pv-lens)"></circle>
+      <circle cx="120" cy="106" r="31" fill="none" stroke="#000" stroke-width="2"></circle>
+      <circle cx="120" cy="106" r="15" fill="#050506" stroke="#2c2c33" stroke-width="1.5"></circle>
+      <circle cx="120" cy="106" r="6" fill="#000"></circle>
+      <!-- mercek yansımaları -->
+      <ellipse cx="108" cy="93" rx="9" ry="5" transform="rotate(-35 108 93)" fill="#fff" fill-opacity="0.55"></ellipse>
+      <circle cx="131" cy="118" r="2.5" fill="var(--color-accent)" fill-opacity="0.8"></circle>
+
+      <!-- hoparlör ızgarası -->
+      <g fill="#000">
+        {grille.map((dot) => <circle cx={dot.x} cy={dot.y - 12} r="2" />)}
+      </g>
+      <g fill="#fff" fill-opacity="0.08">
+        {grille.map((dot) => <circle cx={dot.x} cy={dot.y - 11.2} r="2" />)}
+      </g>
+
+      <!-- durum ışığı -->
+      <circle cx="170" cy="62" r="6" fill="var(--color-accent)" fill-opacity="0.18"></circle>
+      <circle class="led" cx="170" cy="62" r="2.6" fill="var(--color-accent)"></circle>
+
+      <!-- yüzeydeki çapraz parlama -->
+      <rect x="30" y="26" width="180" height="180" fill="url(#pv-sheen)" clip-path="url(#pv-clip)"></rect>
+    </svg>
+  </div>
 
   <figcaption>{v.caption}</figcaption>
 </figure>
@@ -57,19 +105,28 @@ const v = t(Astro.props.lang).visual;
     /* Camdan zemine sızan hafif ışık. */
     box-shadow: 0 0 140px -30px rgb(198 255 61 / 0.22);
   }
-  /* Cihaz camın önünde durur. */
-  .device {
+  /* Cihaz camın önünde durur ve imlece doğru hafifçe eğilir. */
+  .tilt {
+    --rx: 0deg;
+    --ry: 0deg;
     position: absolute;
     left: 50%;
     top: 50%;
-    width: clamp(11rem, 44%, 16rem);
-    transform: translate(-50%, -50%) rotate(-6deg);
-    filter: drop-shadow(0 38px 40px rgb(0 0 0 / 0.6)) drop-shadow(0 8px 12px rgb(0 0 0 / 0.4));
+    width: clamp(12.5rem, 52%, 19rem);
+    transform: translate(-50%, -50%) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+  }
+  .device {
+    display: block;
+    width: 100%;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 40px 42px rgb(0 0 0 / 0.62)) drop-shadow(0 10px 14px rgb(0 0 0 / 0.45));
     animation: float 7s ease-in-out infinite;
   }
   @keyframes float {
     50% {
-      transform: translate(-50%, calc(-50% - 12px)) rotate(-4.5deg);
+      transform: translateY(-12px) rotate(-4.5deg);
     }
   }
   figcaption {
@@ -94,3 +151,26 @@ const v = t(Astro.props.lang).visual;
     }
   }
 </style>
+
+<script>
+  // İmleç sahnenin üzerinde gezerken cihaz ona doğru birkaç derece eğilir.
+  // Dokunmatik ekranlarda ve hareket azaltma açıkken çalışmaz.
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const tilt = stage?.querySelector<HTMLElement>('[data-tilt]');
+  const allowed = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (stage && tilt && allowed) {
+    const MAX = 11;
+    stage.addEventListener('pointermove', (event) => {
+      const box = stage.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      tilt.style.setProperty('--ry', `${(x * 2 * MAX).toFixed(2)}deg`);
+      tilt.style.setProperty('--rx', `${(-y * 2 * MAX).toFixed(2)}deg`);
+    });
+    stage.addEventListener('pointerleave', () => {
+      tilt.style.setProperty('--rx', '0deg');
+      tilt.style.setProperty('--ry', '0deg');
+    });
+  }
+</script>
