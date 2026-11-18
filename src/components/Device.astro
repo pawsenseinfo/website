@@ -1,6 +1,8 @@
 ---
-// PawSense cihazının konsept çizimi. Ürün render'ı ya da fotoğrafı gelince
-// yalnızca bu bileşeni değiştirmek yeterli; kullanıldığı her yer güncellenir.
+// PawSense cihazının konsept çizimi: üstte küçük kamera, ortada T40 tipi
+// ultrasonik verici (file ızgaralı alüminyum kapsül), altta duyulur ses delikleri.
+// Ürün render'ı ya da fotoğrafı gelince yalnızca bu bileşeni değiştirmek yeterli;
+// kullanıldığı her yer güncellenir.
 interface Props {
   /** Sayfada birden çok kez kullanıldığında gradyan kimlikleri çakışmasın diye. */
   uid: string;
@@ -13,8 +15,8 @@ const { uid, label, class: className, ...rest } = Astro.props;
 const id = (name: string) => `dv-${uid}-${name}`;
 const ref = (name: string) => `url(#${id(name)})`;
 
-// Hoparlör ızgarası: iki sıra küçük delik.
-const grille = [0, 1].flatMap((row) => Array.from({ length: 9 }, (_, i) => ({ x: 88 + i * 8, y: 168 + row * 9 })));
+// Duyulur ses için tek sıra küçük delik.
+const holes = Array.from({ length: 7 }, (_, i) => 96 + i * 8);
 ---
 
 <svg class={className} viewBox="0 0 240 240" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} {...rest}>
@@ -33,16 +35,36 @@ const grille = [0, 1].flatMap((row) => Array.from({ length: 9 }, (_, i) => ({ x:
       <stop offset="0" stop-color="#17171a"></stop>
       <stop offset="1" stop-color="#0a0a0b"></stop>
     </linearGradient>
+    <linearGradient id={id('bar')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101012"></stop>
+      <stop offset="1" stop-color="#020203"></stop>
+    </linearGradient>
     <linearGradient id={id('metal')} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#8a8a94"></stop>
       <stop offset="0.5" stop-color="#2a2a30"></stop>
       <stop offset="1" stop-color="#6a6a74"></stop>
+    </linearGradient>
+    <!-- T40 kapsülünün alüminyum kenarı -->
+    <linearGradient id={id('alu')} x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f4f4f7"></stop>
+      <stop offset="0.35" stop-color="#a9a9b2"></stop>
+      <stop offset="0.6" stop-color="#dcdce2"></stop>
+      <stop offset="1" stop-color="#75757e"></stop>
     </linearGradient>
     <radialGradient id={id('lens')} cx="0.38" cy="0.34" r="0.8">
       <stop offset="0" stop-color="#2c4a14"></stop>
       <stop offset="0.45" stop-color="#0d1a0a"></stop>
       <stop offset="1" stop-color="#030304"></stop>
     </radialGradient>
+    <!-- file ızgaranın arkasındaki derinlik -->
+    <radialGradient id={id('well')} cx="0.42" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#3a3a40"></stop>
+      <stop offset="0.6" stop-color="#17171a"></stop>
+      <stop offset="1" stop-color="#060607"></stop>
+    </radialGradient>
+    <pattern id={id('mesh')} width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45 120 132)">
+      <path d="M0 0H3.4M0 0V3.4" stroke="#c9c9d1" stroke-width="0.85" stroke-opacity="0.75"></path>
+    </pattern>
     <linearGradient id={id('sheen')} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0.1" stop-color="#fff" stop-opacity="0.16"></stop>
       <stop offset="0.42" stop-color="#fff" stop-opacity="0"></stop>
@@ -61,29 +83,35 @@ const grille = [0, 1].flatMap((row) => Array.from({ length: 9 }, (_, i) => ({ x:
   <rect x="44" y="40" width="152" height="152" rx="42" fill={ref('face')} stroke="#000" stroke-opacity="0.6"></rect>
   <rect x="44.75" y="40.75" width="150.5" height="150.5" rx="41.25" fill="none" stroke="#fff" stroke-opacity="0.05"></rect>
 
-  <!-- kamera -->
-  <circle cx="120" cy="106" r="46" fill="#040405"></circle>
-  <circle cx="120" cy="106" r="45" fill="none" stroke={ref('metal')} stroke-width="2"></circle>
-  <circle class="led" cx="120" cy="106" r="38" fill="none" stroke="#c6ff3d" stroke-width="2.5"></circle>
-  <circle cx="120" cy="106" r="31" fill={ref('lens')}></circle>
-  <circle cx="120" cy="106" r="31" fill="none" stroke="#000" stroke-width="2"></circle>
-  <circle cx="120" cy="106" r="15" fill="#050506" stroke="#2c2c33" stroke-width="1.5"></circle>
-  <circle cx="120" cy="106" r="6" fill="#000"></circle>
-  <!-- mercek yansımaları -->
-  <ellipse cx="108" cy="93" rx="9" ry="5" transform="rotate(-35 108 93)" fill="#fff" fill-opacity="0.55"></ellipse>
-  <circle cx="131" cy="118" r="2.5" fill="#c6ff3d" fill-opacity="0.8"></circle>
+  <!-- kamera penceresi: parlak siyah şerit, içinde küçük mercek ve durum ışığı -->
+  <rect x="80" y="51" width="80" height="27" rx="13.5" fill={ref('bar')} stroke="#fff" stroke-opacity="0.09"></rect>
+  <path d="M92 55.5H148" stroke="#fff" stroke-opacity="0.14" stroke-linecap="round"></path>
+  <circle cx="103" cy="64.5" r="9.5" fill="#030304" stroke={ref('metal')} stroke-width="1.6"></circle>
+  <circle cx="103" cy="64.5" r="6.4" fill={ref('lens')}></circle>
+  <circle cx="103" cy="64.5" r="2.6" fill="#000" stroke="#2c2c33" stroke-width="0.8"></circle>
+  <ellipse cx="100.4" cy="61.8" rx="2.4" ry="1.3" transform="rotate(-35 100.4 61.8)" fill="#fff" fill-opacity="0.6"></ellipse>
+  <circle cx="142" cy="64.5" r="5" fill="#c6ff3d" fill-opacity="0.16"></circle>
+  <circle class="led" cx="142" cy="64.5" r="2.2" fill="#c6ff3d"></circle>
 
-  <!-- hoparlör ızgarası -->
+  <!-- T40 ultrasonik verici: yuva, ışık halkası, alüminyum kapsül, file ızgara -->
+  <circle cx="120" cy="132" r="41" fill="#030304"></circle>
+  <circle class="led" cx="120" cy="132" r="38.5" fill="none" stroke="#c6ff3d" stroke-width="1.8"></circle>
+  <circle cx="120" cy="132" r="34" fill={ref('alu')}></circle>
+  <circle cx="120" cy="132" r="34" fill="none" stroke="#000" stroke-opacity="0.45"></circle>
+  <circle cx="120" cy="132" r="28.5" fill="#55555d"></circle>
+  <circle cx="120" cy="132" r="27" fill={ref('well')}></circle>
+  <circle cx="120" cy="132" r="27" fill={ref('mesh')}></circle>
+  <circle cx="120" cy="132" r="27" fill="none" stroke="#000" stroke-opacity="0.6" stroke-width="1.6"></circle>
+  <!-- kapsül kenarındaki parlama -->
+  <path d="M93 116A31.5 31.5 0 0 1 127 101.3" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round"></path>
+
+  <!-- duyulur ses delikleri -->
   <g fill="#000">
-    {grille.map((dot) => <circle cx={dot.x} cy={dot.y} r="2" />)}
+    {holes.map((x) => <circle cx={x} cy="181.5" r="1.9" />)}
   </g>
   <g fill="#fff" fill-opacity="0.08">
-    {grille.map((dot) => <circle cx={dot.x} cy={dot.y + 0.8} r="2" />)}
+    {holes.map((x) => <circle cx={x} cy="182.3" r="1.9" />)}
   </g>
-
-  <!-- durum ışığı -->
-  <circle cx="170" cy="62" r="6" fill="#c6ff3d" fill-opacity="0.18"></circle>
-  <circle class="led" cx="170" cy="62" r="2.6" fill="#c6ff3d"></circle>
 
   <!-- yüzeydeki çapraz parlama -->
   <rect x="30" y="26" width="180" height="180" fill={ref('sheen')} clip-path={ref('clip')}></rect>

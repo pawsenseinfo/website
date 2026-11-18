@@ -15,7 +15,7 @@
     "more": "See how it works"
   },
   "visual": {
-    "alt": "Concept drawing: the PawSense device in front of a panel of fluted glass.",
+    "alt": "Concept drawing: the PawSense device in front of a panel of fluted glass, with a small camera at the top and a mesh-covered ultrasonic transducer in the middle.",
     "caption": "Concept drawing. The product design is in progress.",
     "badge": "Coming soon. The waitlist is open.",
     "room": "Bedroom",
@@ -80,10 +80,10 @@
       },
       {
         "name": "Audible and ultrasonic sound",
-        "text": "It can warn with two kinds of sound. We're testing which one should play when."
+        "text": "A T40-type transducer produces the ultrasonic sound. We're testing when to use it and when to use the audible one."
       }
     ],
-    "figAlt": "Schematic drawing: from top to bottom, the camera, the XIAO ESP32-S3 board, the custom circuit board and the speaker.",
+    "figAlt": "Schematic drawing: from top to bottom, the camera, the XIAO ESP32-S3 board, the custom circuit board and the T40 ultrasonic transducer.",
     "figNote": "Schematic only; the real layout may differ."
   },
   "road": {

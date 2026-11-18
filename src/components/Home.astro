@@ -121,14 +121,15 @@ const tones = ['a', 'b', 'c'] as const;
           <svg class="exploded" viewBox="0 0 420 560" role="img" aria-label={d.inside.figAlt}>
             <path d="M190 40V530" stroke="#fff" stroke-opacity="0.45" stroke-dasharray="3 7" />
 
-            <!-- 4: hoparlör -->
+            <!-- 4: T40 ultrasonik verici -->
             <path d="M60 450L190 512V526L60 464Z" fill="#0d0d0f" />
             <path d="M320 450L190 512V526L320 464Z" fill="#151518" />
             <path d="M190 388L320 450L190 512L60 450Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
-            <g fill="none" stroke="#fff" stroke-opacity="0.8">
-              <ellipse cx="190" cy="450" rx="70" ry="33" />
-              <ellipse cx="190" cy="450" rx="48" ry="23" />
-              <ellipse cx="190" cy="450" rx="26" ry="12" />
+            <path d="M148 434V450A42 20 0 0 0 232 450V434Z" fill="#8a8a93" stroke="#000" stroke-opacity="0.4" />
+            <ellipse cx="190" cy="434" rx="42" ry="20" fill="#dcdce2" stroke="#000" stroke-opacity="0.35" />
+            <ellipse cx="190" cy="434" rx="34" ry="16" fill="#17171a" stroke="#6a6a72" />
+            <g stroke="#c9c9d1" stroke-opacity="0.6" stroke-width="1">
+              <path d="M158 434H222M162 426H218M162 442H218M174 421V447M190 418V450M206 421V447" />
             </g>
 
             <!-- 3: özel devre kartı -->
@@ -150,8 +151,8 @@ const tones = ['a', 'b', 'c'] as const;
             <path d="M60 90L190 152V166L60 104Z" fill="#0d0d0f" />
             <path d="M320 90L190 152V166L320 104Z" fill="#151518" />
             <path d="M190 28L320 90L190 152L60 90Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
-            <ellipse cx="190" cy="90" rx="36" ry="17" fill="#0b0b0c" stroke="var(--color-accent)" stroke-width="2.5" />
-            <ellipse cx="190" cy="90" rx="13" ry="6" fill="var(--color-accent)" fill-opacity="0.55" />
+            <ellipse cx="190" cy="90" rx="24" ry="11.5" fill="#0b0b0c" stroke="var(--color-accent)" stroke-width="2.5" />
+            <ellipse cx="190" cy="90" rx="8.5" ry="4" fill="var(--color-accent)" fill-opacity="0.55" />
 
             <!-- numaralar -->
             <path d="M320 90H368M250 210H368M320 330H368M320 450H368" stroke="#fff" stroke-opacity="0.6" />

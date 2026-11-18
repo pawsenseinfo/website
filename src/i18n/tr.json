@@ -15,7 +15,7 @@
     "more": "Nasıl çalıştığını gör"
   },
   "visual": {
-    "alt": "Konsept çizim: oluklu cam bir panelin önünde duran PawSense cihazı.",
+    "alt": "Konsept çizim: oluklu cam bir panelin önünde duran PawSense cihazı; üstünde küçük bir kamera, ortasında file ızgaralı ultrasonik verici var.",
     "caption": "Konsept çizim. Ürün tasarımı sürüyor.",
     "badge": "Yakında. Bekleme listesi açık.",
     "room": "Yatak odası",
@@ -80,10 +80,10 @@
       },
       {
         "name": "Duyulur ve ultrasonik ses",
-        "text": "Uyarı için iki tür ses kullanabiliyor. Hangisinin ne zaman çalacağını testlerle belirliyoruz."
+        "text": "Ultrasonik ses için T40 tipi bir verici kullanıyoruz. Duyulur sesle hangisinin ne zaman çalacağını testlerle belirliyoruz."
       }
     ],
-    "figAlt": "Şematik çizim: üstten alta kamera, XIAO ESP32-S3 kartı, özel devre kartı ve hoparlör katmanları.",
+    "figAlt": "Şematik çizim: üstten alta kamera, XIAO ESP32-S3 kartı, özel devre kartı ve T40 ultrasonik verici katmanları.",
     "figNote": "Şematik gösterim; gerçek yerleşim farklı olabilir."
   },
   "road": {
