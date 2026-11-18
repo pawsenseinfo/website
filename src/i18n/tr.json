@@ -82,7 +82,9 @@
         "name": "Duyulur ve ultrasonik ses",
         "text": "Uyarı için iki tür ses kullanabiliyor. Hangisinin ne zaman çalacağını testlerle belirliyoruz."
       }
-    ]
+    ],
+    "figAlt": "Şematik çizim: üstten alta kamera, XIAO ESP32-S3 kartı, özel devre kartı ve hoparlör katmanları.",
+    "figNote": "Şematik gösterim; gerçek yerleşim farklı olabilir."
   },
   "road": {
     "title": "Şu an neredeyiz",

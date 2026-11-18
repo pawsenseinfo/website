@@ -2,15 +2,23 @@
 // Oluklu (yivli) cam panel: sitenin ana görsel motifi.
 // İçine konduğu öğeyi tamamen kaplar; o öğe `position: relative` olmalı.
 // Her oluk 24px. Işık katmanı panelden geniştir ki kenardaki oluklar da dolsun.
+interface Props {
+  /** Işığın yerleşimi: a = üstte limon (varsayılan), b = ortada yeşil, c = altta limon. */
+  tone?: 'a' | 'b' | 'c';
+  /** Oluk sayısı; panelin en geniş hali / 24 kadar olmalı. */
+  flutes?: number;
+}
+const { tone = 'a', flutes = 52 } = Astro.props;
+
 const FLUTE = 24;
 const PAD = 200;
-const flutes = Array.from({ length: 52 }, (_, i) => i);
+const list = Array.from({ length: flutes }, (_, i) => i);
 ---
 
-<div class="pane" aria-hidden="true">
+<div class:list={['pane', `tone-${tone}`]} aria-hidden="true">
   <div class="flutes">
     {
-      flutes.map((i) => (
+      list.map((i) => (
         <span class="flute">
           <span class="light" style={`left:${-(PAD + i * FLUTE)}px;transform-origin:${PAD + i * FLUTE + FLUTE / 2}px 0`} />
         </span>
@@ -60,6 +68,21 @@ const flutes = Array.from({ length: 52 }, (_, i) => i);
       radial-gradient(360px 60% at 1000px 62%, #c6ff3d 0%, rgb(198 255 61 / 0.45) 40%, rgb(198 255 61 / 0) 74%),
       radial-gradient(380px 60% at 1280px 24%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
       linear-gradient(160deg, #10210f, #07140c);
+  }
+  .tone-b .light {
+    background:
+      radial-gradient(360px 52% at 420px 52%, #22e06a 0%, rgb(34 224 106 / 0.5) 40%, rgb(34 224 106 / 0) 74%),
+      radial-gradient(240px 34% at 300px 16%, #c6ff3d 0%, rgb(198 255 61 / 0) 70%),
+      radial-gradient(340px 46% at 760px 80%, #0fa958 0%, rgb(15 169 88 / 0) 72%),
+      radial-gradient(320px 50% at 980px 30%, #c6ff3d 0%, rgb(198 255 61 / 0) 72%),
+      linear-gradient(200deg, #10210f, #07140c);
+  }
+  .tone-c .light {
+    background:
+      radial-gradient(340px 46% at 440px 78%, #d4ff4f 0%, rgb(198 255 61 / 0.5) 40%, rgb(198 255 61 / 0) 72%),
+      radial-gradient(320px 44% at 300px 26%, #0fa958 0%, rgb(15 169 88 / 0) 72%),
+      radial-gradient(340px 50% at 760px 34%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
+      linear-gradient(140deg, #0c1a0d, #07140c);
   }
   /* Oluk kenarlarındaki parlama ve gölge. */
   .ribs {

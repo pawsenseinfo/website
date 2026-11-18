@@ -82,7 +82,9 @@
         "name": "Audible and ultrasonic sound",
         "text": "It can warn with two kinds of sound. We're testing which one should play when."
       }
-    ]
+    ],
+    "figAlt": "Schematic drawing: from top to bottom, the camera, the XIAO ESP32-S3 board, the custom circuit board and the speaker.",
+    "figNote": "Schematic only; the real layout may differ."
   },
   "road": {
     "title": "Where we are",
