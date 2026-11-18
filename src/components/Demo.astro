@@ -1,0 +1,418 @@
+---
+// "Nasıl çalışır" bölümü: kendi kendine oynayan, imleçle de yönetilebilen
+// canlı gösterim. Üç adım, sahnede olan şeye göre sırayla yanar.
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const h = t(Astro.props.lang).how;
+---
+
+<section class="shell py-14 lg:py-20" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
+  <h2 class="h-section">{h.title}</h2>
+
+  <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
+    <ol class="order-2 grid content-start gap-3 lg:order-1">
+      {
+        h.steps.map((step, i) => (
+          <li class="step glass rounded-3xl p-6" data-step={i + 1}>
+            <div class="flex items-baseline gap-4">
+              <span class="num text-4xl font-semibold tracking-tighter" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="text-2xl">{step.name}</h3>
+            </div>
+            <p class="mt-3 text-mute">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="scene glass order-1 lg:order-2">
+      <svg viewBox="0 0 640 440" role="img" aria-label={h.demoAlt} data-scene>
+        <defs>
+          <linearGradient id="d-grad" gradientUnits="userSpaceOnUse" x1="150" y1="170" x2="490" y2="340">
+            <stop offset="0" stop-color="#ffb24d"></stop>
+            <stop offset="1" stop-color="#ff7d5c"></stop>
+          </linearGradient>
+          <g id="d-paw">
+            <ellipse cx="0" cy="4" rx="6" ry="5"></ellipse>
+            <circle cx="-7.2" cy="-2.6" r="2.6"></circle>
+            <circle cx="-2.6" cy="-7.6" r="2.8"></circle>
+            <circle cx="2.6" cy="-7.6" r="2.8"></circle>
+            <circle cx="7.2" cy="-2.6" r="2.6"></circle>
+          </g>
+        </defs>
+
+        <!-- korunan oda -->
+        <rect x="0" y="0" width="640" height="170" fill="#fff" opacity="0.03"></rect>
+
+        <!-- algılama ve uyarı alanları -->
+        <path class="zone zone-sense" d="M150 170A170 170 0 0 0 490 170Z"></path>
+        <path class="zone zone-warn" d="M215 170A105 105 0 0 0 425 170Z"></path>
+
+        <!-- ses dalgaları -->
+        <g class="waves" data-waves fill="none" stroke="url(#d-grad)" stroke-width="3">
+          <circle class="wave" cx="399" cy="191" r="150"></circle>
+          <circle class="wave" cx="399" cy="191" r="150"></circle>
+          <circle class="wave" cx="399" cy="191" r="150"></circle>
+        </g>
+
+        <!-- duvar ve kapı -->
+        <path d="M0 170H260M380 170H640" stroke="#f3f5f8" stroke-width="8" stroke-linecap="round" opacity="0.6"></path>
+        <path d="M260 70A100 100 0 0 1 360 170" fill="none" stroke="#f3f5f8" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.4"></path>
+        <path d="M260 168V70" stroke="url(#d-grad)" stroke-width="5" stroke-linecap="round"></path>
+
+        <g data-trail fill="#f3f5f8">
+          {Array.from({ length: 12 }).map(() => <use href="#d-paw" opacity="0" />)}
+        </g>
+
+        <!-- cihaz -->
+        <rect x="386" y="178" width="26" height="26" rx="8" fill="#1c2332" stroke="#fff" stroke-opacity="0.35"></rect>
+        <circle class="led" data-led cx="399" cy="191" r="5" fill="#ffb24d"></circle>
+
+        <g class="labels">
+          <text x="24" y="38">{h.room}</text>
+          <text x="24" y="418">{h.hall}</text>
+          <text x="422" y="196" class="strong">PawSense</text>
+        </g>
+
+        <!-- evcil hayvan -->
+        <g data-pet transform="translate(80 400)">
+          <circle r="17" fill="#f3f5f8"></circle>
+          <use href="#d-paw" fill="#0a0d13" transform="translate(0 1) scale(1.05)"></use>
+        </g>
+      </svg>
+
+      <div class="bar">
+        <p>{h.hint}</p>
+        <button type="button" data-sound aria-pressed="false" title={h.note}>{h.soundOn}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .step {
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+  .step .num {
+    color: var(--color-mute);
+    transition: color 0.25s ease;
+  }
+  .step.is-active {
+    border-color: var(--color-amber);
+    background-color: rgb(255 178 77 / 0.08);
+    transform: translateX(4px);
+  }
+  .step.is-active .num {
+    color: var(--color-amber);
+  }
+
+  .scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2rem;
+    background: var(--color-surface);
+  }
+  .scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .labels text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    fill: var(--color-mute);
+  }
+  .labels .strong {
+    fill: var(--color-ink);
+    font-weight: 600;
+  }
+  .zone {
+    transition:
+      fill-opacity 0.3s ease,
+      stroke-opacity 0.3s ease;
+  }
+  .zone-sense {
+    fill: var(--color-amber);
+    fill-opacity: 0.03;
+    stroke: var(--color-amber);
+    stroke-opacity: 0.25;
+    stroke-dasharray: 4 8;
+  }
+  .zone-warn {
+    fill: var(--color-coral);
+    fill-opacity: 0.05;
+  }
+  .scene[data-level='1'] .zone-sense,
+  .scene[data-level='2'] .zone-sense {
+    fill-opacity: 0.09;
+    stroke-opacity: 0.7;
+  }
+  .scene[data-level='2'] .zone-warn {
+    fill-opacity: 0.22;
+  }
+  .wave {
+    opacity: 0;
+    transform-origin: 399px 191px;
+  }
+  .waves.fire .wave {
+    animation: d-wave 1s ease-out;
+  }
+  .waves.fire .wave:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .waves.fire .wave:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  @keyframes d-wave {
+    from {
+      transform: scale(0.08);
+      opacity: 0.95;
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem 1.1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.9rem;
+    color: var(--color-mute);
+  }
+  .bar button {
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    color: var(--color-ink);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .bar button[aria-pressed='true'] {
+    border-color: var(--color-amber);
+    color: var(--color-amber);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-demo]');
+  if (root) {
+    const svg = root.querySelector<SVGSVGElement>('[data-scene]')!;
+    const scene = svg.parentElement!;
+    const pet = root.querySelector<SVGGElement>('[data-pet]')!;
+    const waves = root.querySelector<SVGGElement>('[data-waves]')!;
+    const trail = [...root.querySelectorAll<SVGUseElement>('[data-trail] use')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const soundBtn = root.querySelector<HTMLButtonElement>('[data-sound]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Sahne ölçüleri (viewBox birimi)
+    const DOOR = { x: 320, y: 170 };
+    const SENSE = 170;
+    const WARN = 105;
+    const MIN_Y = 194;
+    const STARTS = [
+      { x: 60, y: 410 },
+      { x: 590, y: 415 },
+    ];
+
+    type Phase = 'approach' | 'warn' | 'retreat' | 'rest';
+    const pos = { x: STARTS[0].x, y: STARTS[0].y };
+    let target = { x: DOOR.x, y: DOOR.y + 30 };
+    let phase: Phase = 'approach';
+    let phaseT = 0;
+    let round = 0;
+    let user = false;
+    let userIdleAt = 0;
+    let lastFire = -10;
+    let leftWarnAt = -10;
+    let now = 0;
+
+    // ---- ses (isteğe bağlı, örnek) ----
+    let audio: AudioContext | null = null;
+    let soundOn = false;
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      if (soundOn && !audio) audio = new AudioContext();
+      if (soundOn) audio?.resume();
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundBtn.textContent = soundOn ? root.dataset.soundOff! : root.dataset.soundOn!;
+      if (soundOn) chirp();
+    });
+    function chirp() {
+      if (!audio || !soundOn) return;
+      for (const offset of [0, 0.17]) {
+        const t0 = audio.currentTime + offset;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(2200, t0);
+        osc.frequency.exponentialRampToValueAtTime(3100, t0 + 0.11);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.14);
+      }
+    }
+
+    function fire() {
+      lastFire = now;
+      waves.classList.remove('fire');
+      void waves.getBoundingClientRect();
+      waves.classList.add('fire');
+      chirp();
+    }
+
+    function setStep(n: number) {
+      steps.forEach((el, i) => el.classList.toggle('is-active', i + 1 === n));
+    }
+
+    // ---- pati izleri ----
+    const drops = trail.map(() => ({ born: -100 }));
+    let dropIndex = 0;
+    let lastDrop = { x: pos.x, y: pos.y };
+    let side = 1;
+    function dropPaw(angle: number) {
+      const el = trail[dropIndex];
+      const rad = (angle * Math.PI) / 180;
+      const ox = Math.cos(rad) * 7 * side;
+      const oy = Math.sin(rad) * 7 * side;
+      el.setAttribute('transform', `translate(${(lastDrop.x + ox).toFixed(1)} ${(lastDrop.y + oy).toFixed(1)}) rotate(${angle.toFixed(0)})`);
+      drops[dropIndex].born = now;
+      dropIndex = (dropIndex + 1) % trail.length;
+      side = -side;
+    }
+    function clearTrail() {
+      drops.forEach((d) => (d.born = -100));
+    }
+
+    function moveTowards(tx: number, ty: number, maxStep: number) {
+      const dx = tx - pos.x;
+      const dy = ty - pos.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 0.5) return true;
+      const step = Math.min(dist, maxStep);
+      pos.x += (dx / dist) * step;
+      pos.y += (dy / dist) * step;
+      if (Math.hypot(pos.x - lastDrop.x, pos.y - lastDrop.y) >= 26) {
+        const angle = (Math.atan2(pos.x - lastDrop.x, -(pos.y - lastDrop.y)) * 180) / Math.PI;
+        dropPaw(angle);
+        lastDrop = { x: pos.x, y: pos.y };
+      }
+      return dist <= maxStep;
+    }
+
+    function setPhase(next: Phase) {
+      phase = next;
+      phaseT = 0;
+    }
+
+    function tick(dt: number) {
+      const dist = Math.hypot(pos.x - DOOR.x, pos.y - DOOR.y);
+      const inWarn = dist <= WARN;
+      const inSense = dist <= SENSE;
+
+      if (user) {
+        moveTowards(target.x, target.y, 520 * dt);
+        if (inWarn) {
+          if (now - lastFire > 1.25) fire();
+          leftWarnAt = now;
+          setStep(2);
+        } else if (now - leftWarnAt < 1.8) {
+          setStep(3);
+        } else {
+          setStep(inSense ? 1 : 0);
+        }
+        if (now > userIdleAt && !reduced) {
+          user = false;
+          setPhase(inWarn ? 'retreat' : 'approach');
+          target = inWarn ? STARTS[(round + 1) % 2] : { x: DOOR.x, y: DOOR.y + 30 };
+        }
+      } else if (!reduced) {
+        phaseT += dt;
+        if (phase === 'approach') {
+          moveTowards(DOOR.x, DOOR.y + 30, 95 * dt);
+          setStep(inSense ? 1 : 0);
+          if (inWarn) {
+            fire();
+            setPhase('warn');
+          }
+        } else if (phase === 'warn') {
+          setStep(2);
+          if (phaseT > 0.75 && now - lastFire > 0.74) fire();
+          if (phaseT > 1.5) {
+            target = STARTS[(round + 1) % 2];
+            setPhase('retreat');
+          }
+        } else if (phase === 'retreat') {
+          setStep(3);
+          if (moveTowards(target.x, target.y, 150 * dt)) setPhase('rest');
+        } else if (phaseT > 1.1) {
+          round += 1;
+          clearTrail();
+          lastDrop = { x: pos.x, y: pos.y };
+          setPhase('approach');
+        }
+      }
+
+      scene.dataset.level = inWarn ? '2' : inSense ? '1' : '0';
+      pet.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`);
+      trail.forEach((el, i) => {
+        const age = now - drops[i].born;
+        el.setAttribute('opacity', Math.max(0, 0.55 - age * 0.14).toFixed(2));
+      });
+    }
+
+    // ---- imleç / dokunma ----
+    function toScene(event: PointerEvent) {
+      const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+      return { x: Math.min(620, Math.max(20, p.x)), y: Math.min(420, Math.max(MIN_Y, p.y)) };
+    }
+    function onPointer(event: PointerEvent) {
+      user = true;
+      userIdleAt = now + (event.pointerType === 'mouse' ? 1.6 : 2.5);
+      target = toScene(event);
+    }
+    svg.addEventListener('pointermove', onPointer);
+    svg.addEventListener('pointerdown', onPointer);
+
+    // ---- döngü: yalnızca sahne görünürken çalışır ----
+    let raf = 0;
+    let last = 0;
+    function frame(time: number) {
+      const dt = Math.min(0.05, (time - last) / 1000 || 0);
+      last = time;
+      now += dt;
+      tick(dt);
+      raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    }).observe(svg);
+
+    if (reduced) {
+      pos.x = 215;
+      pos.y = 315;
+      lastDrop = { x: pos.x, y: pos.y };
+    }
+  }
+</script>

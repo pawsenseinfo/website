@@ -23,6 +23,13 @@
   },
   "how": {
     "title": "Nasıl çalışır",
+    "hint": "İmleci ya da parmağınızı kapıya yaklaştırın: evcil hayvan sizsiniz.",
+    "soundOn": "Örnek sesi aç",
+    "soundOff": "Sesi kapat",
+    "note": "Gösterimdeki ses örnektir, cihazın gerçek sesi değildir.",
+    "demoAlt": "Canlı gösterim: pati izleri koridordan kapıya yaklaşır, PawSense ses verir, izler geri döner.",
+    "room": "Korunan oda",
+    "hall": "Koridor",
     "steps": [
       {
         "name": "Algılar",
@@ -53,6 +60,33 @@
         "name": "Odaya yakışır",
         "text": "Bir elektronik cihaz gibi değil, bir ev eşyası gibi görünsün diye tasarlıyoruz. Kutu tasarımı sürüyor; ilk görselleri listedekilerle paylaşacağız."
       }
+    ]
+  },
+  "inside": {
+    "title": "Kutunun içinde",
+    "items": [
+      {
+        "name": "XIAO ESP32-S3",
+        "text": "Başparmak büyüklüğünde, Wi-Fi ve Bluetooth'lu bir işlemci kartı. Küçük olması kutuyu da küçük tutuyor."
+      },
+      {
+        "name": "Özel tasarım devre kartı",
+        "text": "Hazır modülleri kablolarla birleştirmek yerine PawSense için kendi kartımızı tasarladık."
+      },
+      {
+        "name": "Duyulur ve ultrasonik ses",
+        "text": "Uyarı için iki tür ses kullanabiliyor. Hangisinin ne zaman çalacağını testlerle belirliyoruz."
+      }
+    ]
+  },
+  "road": {
+    "title": "Şu an neredeyiz",
+    "states": { "done": "Tamamlandı", "now": "Sürüyor", "next": "Sırada" },
+    "stages": [
+      { "state": "done", "name": "Elektronik tasarım", "text": "XIAO ESP32-S3 çevresinde özel devre kartı tasarlandı." },
+      { "state": "now", "name": "Kutu tasarımı", "text": "Odada eşya gibi duracak dış kutu üzerinde çalışıyoruz." },
+      { "state": "next", "name": "Ev içi testler", "text": "Hangi sesin hangi hayvanda işe yaradığını gerçek evlerde deneyeceğiz." },
+      { "state": "next", "name": "Lansman", "text": "Tarih ve fiyat önce bekleme listesine duyurulacak." }
     ]
   },
   "faq": {

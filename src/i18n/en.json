@@ -23,6 +23,13 @@
   },
   "how": {
     "title": "How it works",
+    "hint": "Move your cursor or finger towards the door: you're the pet.",
+    "soundOn": "Turn on sample sound",
+    "soundOff": "Turn sound off",
+    "note": "The sound in this demo is a sample, not the device's real sound.",
+    "demoAlt": "Live demo: paw prints approach the door from the hallway, PawSense makes a sound, and the prints turn back.",
+    "room": "Protected room",
+    "hall": "Hallway",
     "steps": [
       {
         "name": "It notices",
@@ -53,6 +60,33 @@
         "name": "It suits the room",
         "text": "We're designing it to look like something you'd choose for your home, not a gadget. The enclosure is still in progress; the list sees the first images."
       }
+    ]
+  },
+  "inside": {
+    "title": "Inside the box",
+    "items": [
+      {
+        "name": "XIAO ESP32-S3",
+        "text": "A thumb-sized processor board with Wi-Fi and Bluetooth. Its small size keeps the enclosure small too."
+      },
+      {
+        "name": "Custom circuit board",
+        "text": "Instead of wiring off-the-shelf modules together, we designed our own board for PawSense."
+      },
+      {
+        "name": "Audible and ultrasonic sound",
+        "text": "It can warn with two kinds of sound. We're testing which one should play when."
+      }
+    ]
+  },
+  "road": {
+    "title": "Where we are",
+    "states": { "done": "Done", "now": "In progress", "next": "Up next" },
+    "stages": [
+      { "state": "done", "name": "Electronics", "text": "A custom circuit board designed around the XIAO ESP32-S3." },
+      { "state": "now", "name": "Enclosure", "text": "We're working on a case that sits in a room like a household object." },
+      { "state": "next", "name": "Home trials", "text": "We'll test in real homes which sound works for which pet." },
+      { "state": "next", "name": "Launch", "text": "The waitlist hears the date and the price first." }
     ]
   },
   "faq": {
