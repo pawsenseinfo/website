@@ -166,7 +166,12 @@
   },
   "closing": {
     "title": "Hear about it first.",
-    "text": "Join the list and get the date, the price and the first images before anyone else."
+    "text": "People on the list hear these first:",
+    "perks": [
+      "The launch date",
+      "The price",
+      "The first product images"
+    ]
   },
   "form": {
     "emailLabel": "Your email address",
@@ -295,7 +300,8 @@
         ]
       }
     ],
-    "note": "PawSense is a deterrent, not a physical barrier. A pet gate stops most dogs; cats can jump over it."
+    "note": "PawSense is a deterrent, not a physical barrier. A pet gate stops most dogs; cats can jump over it.",
+    "swipe": "Swipe the table sideways to see the other options."
   },
   "eye": {
     "title": "Through PawSense's eyes",

@@ -47,6 +47,22 @@ geçen bir e-posta yazın.
 - **Menüdeki bölüm bağlantıları** `nav.links` içindedir; her biri `Home.astro` içindeki bir
   bölümün `id` değerine gider.
 
+## Tasarım kuralları
+
+Bu kurallar araştırmaya dayanıyor; yeni bölüm eklerken de uyun.
+
+- **Kaydırınca beliren içerik hızlıdır ve azdır.** Belirme 0,4 saniye sürer, sıralı öğelerde
+  en çok 0,1 saniye gecikme olur. Başlıklar ve metin listeleri hiç gizlenmez, telefonda
+  belirme tamamen kapalıdır. Kullanıcı testlerinde 0,5 saniyeyi aşan belirmede insanlar
+  içeriği görmeden kaydırıp geçiyor
+  ([NN/g, Scroll Fading 101](https://www.nngroup.com/articles/scroll-fading-101/)).
+- **Karşılaştırma tablosu telefonda yana kayar;** satır adları ve PawSense sütunu yerinde
+  kalır ([NN/g, Mobile Tables](https://www.nngroup.com/articles/mobile-tables/)).
+- **Dokunulan her öğe en az 44 piksel yüksekliğindedir**
+  ([WCAG 2.2, hedef boyutu](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+- **Yazı saf beyaz değildir** (`--color-ink`); koyu zeminde saf beyaz gözü yorar.
+- **Paragraf satırları 75 karakteri geçmez;** uzun metinlere `max-w-[38rem]` verin.
+
 ## Yayın (Cloudflare Pages)
 
 1. Depoyu GitHub'a gönderin, Cloudflare Pages'te yeni proje açıp depoyu bağlayın.

@@ -166,7 +166,12 @@
   },
   "closing": {
     "title": "Çıktığında ilk siz duyun.",
-    "text": "Listeye katılın; tarih, fiyat ve ilk görseller önce size gelsin."
+    "text": "Listedekiler şunları herkesten önce öğrenir:",
+    "perks": [
+      "Çıkış tarihi",
+      "Fiyat",
+      "İlk ürün görselleri"
+    ]
   },
   "form": {
     "emailLabel": "E-posta adresiniz",
@@ -295,7 +300,8 @@
         ]
       }
     ],
-    "note": "PawSense bir caydırıcıdır, fiziksel bir engel değildir. Bebek kapısı çoğu köpeği durdurur; kediler üzerinden atlayabilir."
+    "note": "PawSense bir caydırıcıdır, fiziksel bir engel değildir. Bebek kapısı çoğu köpeği durdurur; kediler üzerinden atlayabilir.",
+    "swipe": "Diğer yöntemleri görmek için tabloyu yana kaydırın."
   },
   "eye": {
     "title": "PawSense'in gözünden",

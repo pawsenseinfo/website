@@ -31,12 +31,12 @@ const calloutY = [90, 210, 330, 450];
         <h1 class="rise" style={`--fit: ${d.hero.fit}`}>
           {d.hero.titleLines.map((line) => <span>{line} </span>)}
         </h1>
-        <p class="rise mt-6 max-w-[34rem] text-lg leading-relaxed text-mute" style="--d: 90ms">{d.hero.lead}</p>
-        <p class="rise mt-3 font-medium" style="--d: 160ms">{d.hero.status}</p>
-        <div class="rise mt-7" style="--d: 240ms">
+        <p class="rise mt-6 max-w-[34rem] text-lg leading-relaxed text-mute" style="--d: 60ms">{d.hero.lead}</p>
+        <p class="rise mt-3 font-medium" style="--d: 110ms">{d.hero.status}</p>
+        <div class="rise mt-7" style="--d: 160ms">
           <WaitlistForm lang={lang} id="ust" />
         </div>
-        <p class="rise mt-2" style="--d: 320ms">
+        <p class="rise mt-2" style="--d: 210ms">
           <a href="#nasil" class="btn-ghost">{d.hero.more}</a>
         </p>
       </div>
@@ -47,15 +47,13 @@ const calloutY = [90, 210, 330, 450];
   <main id="icerik">
     <Demo lang={lang} />
 
-    <HeatScene lang={lang} />
-
     <!-- Neden PawSense: üç cam panel. -->
-    <section id="neden" class="shell py-16 lg:py-28">
-      <h2 class="h-section" data-reveal>{d.why.title}</h2>
+    <section id="neden" class="shell py-16 lg:py-24">
+      <h2 class="h-section">{d.why.title}</h2>
       <div class="mt-10 grid gap-4 lg:grid-cols-3">
         {
           d.why.items.map((item, i) => (
-            <article class="why relative flex overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 110}ms`}>
+            <article class="why relative flex overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 50}ms`}>
               <FlutedGlass tone={tones[i]} flutes={40} />
               <svg class="picto" viewBox="0 0 120 120" aria-hidden="true">
                 {i === 0 && <path pathLength="1" d="M16 100h88M30 100V24h44v76M74 24l22 12v76l-22-12" />}
@@ -84,47 +82,57 @@ const calloutY = [90, 210, 330, 450];
       </div>
     </section>
 
+    <HeatScene lang={lang} />
+
     <GraphiteScene lang={lang} />
 
     <!-- Karşılaştırma tablosu. -->
-    <section id="karsilastirma" class="shell py-16 lg:py-28">
-      <h2 class="h-section" data-reveal>{d.compare.title}</h2>
-      <div class="glass mt-10 overflow-x-auto rounded-[1.25rem]" data-reveal style="--d: 100ms">
-        <table class="compare w-full min-w-[40rem] border-collapse text-left">
-          <thead>
-            <tr>
-              <td></td>
-              {d.compare.cols.map((col, i) => <th scope="col" class:list={{ ours: i === 0 }}>{col}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {
-              d.compare.rows.map((row) => (
-                <tr>
-                  <th scope="row">{row.name}</th>
-                  {row.vals.map((v, i) => (
-                    <td class:list={{ ours: i === 0 }}>
-                      <span class="mark" data-v={v}>
-                        {d.compare.labels[v as keyof typeof d.compare.labels]}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+    <section id="karsilastirma" class="shell py-16 lg:py-24">
+      <h2 class="h-section">{d.compare.title}</h2>
+      <div class="compare-wrap relative mt-10">
+        <div class="glass overflow-x-auto rounded-[1.25rem]">
+          <table class="compare w-full min-w-[40rem] text-left">
+            <thead>
+              <tr>
+                <td></td>
+                {d.compare.cols.map((col, i) => <th scope="col" class:list={{ ours: i === 0 }}>{col}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                d.compare.rows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.name}</th>
+                    {row.vals.map((v, i) => (
+                      <td class:list={{ ours: i === 0 }}>
+                        <span class="mark" data-v={v}>
+                          {d.compare.labels[v as keyof typeof d.compare.labels]}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
-      <p class="mt-4 max-w-[46rem] text-[0.95rem] text-mute">{d.compare.note}</p>
+      <p class="swipe-hint mt-3 items-center gap-2 text-[0.85rem] text-mute">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h12M10.5 4.5 15 9l-4.5 4.5" />
+        </svg>
+        {d.compare.swipe}
+      </p>
+      <p class="mt-4 max-w-[38rem] text-[0.95rem] text-mute">{d.compare.note}</p>
     </section>
 
     <RoomScene lang={lang} />
 
     <!-- Kutunun içinde: cam önünde açılan katman çizimi ve numaralı liste. -->
-    <section id="icinde" class="shell py-16 lg:py-28">
-      <h2 class="h-section" data-reveal>{d.inside.title}</h2>
+    <section id="icinde" class="shell py-16 lg:py-24">
+      <h2 class="h-section">{d.inside.title}</h2>
       <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-        <figure class="inside-fig relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]" data-reveal style="--d: 100ms">
+        <figure class="inside-fig relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]" data-reveal>
           <FlutedGlass tone="b" flutes={44} />
           <svg class="exploded" viewBox="0 0 420 560" role="img" aria-label={d.inside.figAlt}>
             <path class="axis" d="M190 40V530" stroke="#fff" stroke-opacity="0.45" stroke-dasharray="3 7" />
@@ -189,7 +197,7 @@ const calloutY = [90, 210, 330, 450];
         <ol class="self-center border-t border-line">
           {
             d.inside.items.map((item, i) => (
-              <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-6" data-reveal style={`--d: ${150 + i * 90}ms`}>
+              <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-6">
                 <span class="part-num" aria-hidden="true">
                   {i + 1}
                 </span>
@@ -205,17 +213,17 @@ const calloutY = [90, 210, 330, 450];
     </section>
 
     <!-- Yol haritası: ilerlemeyi gösteren cam bant ve dört aşama. -->
-    <section id="yol" class="shell py-16 lg:py-28">
-      <h2 class="h-section" data-reveal>{d.road.title}</h2>
-      <div class="road-band relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true" data-reveal style="--d: 100ms">
+    <section id="yol" class="shell py-16 lg:py-24">
+      <h2 class="h-section">{d.road.title}</h2>
+      <div class="road-band relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true" data-reveal>
         <FlutedGlass />
         <div class="progress-dim"></div>
         <div class="progress-cover"></div>
       </div>
       <ol class="mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
         {
-          d.road.stages.map((stage, i) => (
-            <li class="stage-item" data-state={stage.state} data-reveal style={`--d: ${200 + i * 90}ms`}>
+          d.road.stages.map((stage) => (
+            <li class="stage-item" data-state={stage.state}>
               <span class="dot" aria-hidden="true" />
               <p class="state">{d.road.states[stage.state as keyof typeof d.road.states]}</p>
               <h3 class="mt-2 text-2xl md:text-xl lg:text-2xl">{stage.name}</h3>
@@ -227,10 +235,10 @@ const calloutY = [90, 210, 330, 450];
     </section>
 
     <!-- Sık sorulanlar. -->
-    <section id="sss" class="shell py-16 lg:py-28">
+    <section id="sss" class="shell py-16 lg:py-24">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
-        <h2 class="h-section" data-reveal>{d.faq.title}</h2>
-        <div class="border-t border-line" data-reveal style="--d: 100ms">
+        <h2 class="h-section">{d.faq.title}</h2>
+        <div class="border-t border-line">
           {
             d.faq.items.map((item) => (
               <details class="faq border-b border-line py-5">
@@ -247,12 +255,15 @@ const calloutY = [90, 210, 330, 450];
     </section>
 
     <!-- Kapanış: cam panelin önünde ikinci kayıt formu. -->
-    <section id="liste" class="shell py-16 lg:py-28">
+    <section id="liste" class="shell py-16 lg:py-24">
       <div data-reveal class="relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
         <FlutedGlass />
         <div class="plate relative w-full max-w-[36rem] rounded-[1.25rem] bg-night p-7 md:p-10">
           <h2 class="max-w-[12ch] text-[clamp(2.4rem,5.5vw,4.25rem)]">{d.closing.title}</h2>
-          <p class="mb-8 mt-5 max-w-[30rem] text-lg text-mute">{d.closing.text}</p>
+          <p class="mt-5 max-w-[30rem] text-lg text-mute">{d.closing.text}</p>
+          <ul class="perks mb-8 mt-4 grid gap-2.5">
+            {d.closing.perks.map((perk) => <li>{perk}</li>)}
+          </ul>
           <WaitlistForm lang={lang} id="alt" />
         </div>
       </div>
@@ -325,7 +336,7 @@ const calloutY = [90, 210, 330, 450];
   :global(html.js) .why .picto * {
     stroke-dasharray: 1 2;
     stroke-dashoffset: 1.05;
-    transition: stroke-dashoffset 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s;
   }
   :global(html.js) .why.is-in .picto * {
     stroke-dashoffset: 0;
@@ -363,6 +374,11 @@ const calloutY = [90, 210, 330, 450];
   }
 
   /* ---------- Karşılaştırma tablosu: PawSense sütunu renkle ayrılır ---------- */
+  .compare {
+    /* Yapışkan hücrelerin çizgileri yerinde kalsın diye "collapse" kullanılmaz. */
+    border-collapse: separate;
+    border-spacing: 0;
+  }
   .compare th,
   .compare td {
     padding: 1.25rem 1.4rem;
@@ -424,6 +440,69 @@ const calloutY = [90, 210, 330, 450];
     border-color: var(--color-accent);
     background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
   }
+  .swipe-hint {
+    display: none;
+  }
+  /*
+    Telefonda tablo yana kayar. Satır adları ve PawSense sütunu yerinde kalır,
+    böylece her seçenek PawSense ile yan yana görülür ve satırın ne olduğu
+    kaybolmaz (NN/g, Mobile Tables). Yarım görünen sütun ve alttaki not,
+    tablonun kaydığını belli eder.
+  */
+  @media (max-width: 719.98px) {
+    .compare {
+      --label-w: 8.25rem;
+    }
+    .compare th,
+    .compare td {
+      padding: 1rem 0.9rem;
+    }
+    .compare tr > :first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: var(--label-w);
+      min-width: var(--label-w);
+      max-width: var(--label-w);
+      padding-left: 1rem;
+      background: var(--color-surface);
+    }
+    .compare .ours {
+      position: sticky;
+      left: var(--label-w);
+      z-index: 1;
+      min-width: 6.5rem;
+      background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface));
+    }
+    .compare-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 1px 1px 1px auto;
+      width: 2.25rem;
+      border-radius: 0 1.25rem 1.25rem 0;
+      background: linear-gradient(90deg, rgb(20 20 22 / 0), var(--color-surface));
+      pointer-events: none;
+    }
+    .swipe-hint {
+      display: flex;
+    }
+  }
+
+  /* ---------- Kapanış: listeye katılanın ilk öğrendikleri ---------- */
+  .perks li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 500;
+  }
+  .perks li::before {
+    content: '';
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%230b0b0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  }
 
   /* ---------- Kutunun içinde: patlatılmış görünüm ---------- */
   .exploded {
@@ -447,12 +526,12 @@ const calloutY = [90, 210, 330, 450];
   /* Çizim görününce katmanlar üst üste dururken birbirinden ayrılır, sonra numaralar belirir. */
   :global(html.js) .exploded .layer {
     transform: translateY(var(--from));
-    transition: transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
   }
   :global(html.js) .exploded .callouts,
   :global(html.js) .exploded .axis {
     opacity: 0;
-    transition: opacity 0.6s ease 1.35s;
+    transition: opacity 0.3s ease 0.7s;
   }
   :global(html.js) .inside-fig.is-in .layer {
     transform: none;
@@ -498,7 +577,7 @@ const calloutY = [90, 210, 330, 450];
     inset: 0;
     background: rgb(11 11 12 / 0.92);
     transform-origin: 100% 50%;
-    transition: transform 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.4s;
+    transition: transform 0.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.1s;
   }
   :global(html.js) .road-band.is-in .progress-cover {
     transform: scaleX(0);

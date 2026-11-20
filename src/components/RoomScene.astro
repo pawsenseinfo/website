@@ -21,15 +21,15 @@ const r = d.room;
     <div class="grid">
       <div class="copy">
         <h2 id="room-title" class="title">
-          {r.lines.map((line, i) => <span data-reveal style={`--d: ${i * 110}ms`}>{line} </span>)}
+          {r.lines.map((line, i) => <span data-reveal style={`--d: ${i * 40}ms`}>{line} </span>)}
         </h2>
-        <p class="text" data-reveal style="--d: 240ms">{r.text}</p>
-        <p data-reveal style="--d: 320ms">
+        <p class="text" data-reveal style="--d: 80ms">{r.text}</p>
+        <p data-reveal style="--d: 100ms">
           <a href="#liste" class="block-btn">{r.cta}</a>
         </p>
       </div>
 
-      <div class="object" data-reveal style="--d: 150ms">
+      <div class="object">
         <Device uid="room" class="device" />
         <span class="shadow" aria-hidden="true"></span>
       </div>

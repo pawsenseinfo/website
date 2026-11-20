@@ -69,9 +69,9 @@ const e = t(Astro.props.lang).eye;
     <div>
       <h2 id="eye-title" class="sr-only">{e.title}</h2>
       <ul class="rooms">
-        {e.rooms.map((room, i) => <li data-reveal style={`--d: ${i * 80}ms`}>{room}</li>)}
+        {e.rooms.map((room, i) => <li data-reveal style={`--d: ${i * 25}ms`}>{room}</li>)}
       </ul>
-      <p class="line" data-reveal style="--d: 420ms">{e.line}</p>
+      <p class="line" data-reveal style="--d: 100ms">{e.line}</p>
     </div>
 
     <p class="note">{e.note}</p>

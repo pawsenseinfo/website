@@ -27,12 +27,12 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
     }
 
     <div class="flex items-center gap-2">
-      <a href={paths[other][page]} hreflang={other} lang={other} class="px-3 py-2 text-[0.92rem] text-mute hover:text-ink">
+      <a href={paths[other][page]} hreflang={other} lang={other} class="inline-flex min-h-11 items-center px-3 text-[0.92rem] text-mute hover:text-ink">
         {langNames[other]}
       </a>
       {
         nav && (
-          <a href="#liste" class="rounded-full border border-line px-5 py-2 text-[0.92rem] font-medium hover:border-accent hover:text-accent">
+          <a href="#liste" class="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-[0.92rem] font-medium hover:border-accent hover:text-accent">
             {d.nav.cta}
           </a>
         )
