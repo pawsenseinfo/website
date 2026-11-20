@@ -4,26 +4,108 @@ import { langNames, paths, t, type Lang, type PageKey } from '../i18n';
 interface Props {
   lang: Lang;
   page: PageKey;
+  /** Bölüm bağlantıları ve "Listeye katıl" düğmesi; yalnızca ana sayfada. */
+  nav?: boolean;
 }
-const { lang, page } = Astro.props;
+const { lang, page, nav = page === 'home' } = Astro.props;
 const d = t(lang);
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-night/75 backdrop-blur-xl">
-  <div class="shell flex h-16 items-center justify-between gap-4">
+  <div class="shell flex h-16 items-center justify-between gap-6">
     <a href={paths[lang].home} class="font-display text-xl font-semibold tracking-tight">PawSense</a>
-    <nav class="flex items-center gap-2" aria-label={d.nav.langLabel}>
+
+    {
+      nav && (
+        <nav class="sections hidden xl:flex" aria-label={d.nav.sectionsLabel} data-sections>
+          {d.nav.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="flex items-center gap-2">
       <a href={paths[other][page]} hreflang={other} lang={other} class="px-3 py-2 text-[0.92rem] text-mute hover:text-ink">
         {langNames[other]}
       </a>
       {
-        page === 'home' && (
-          <a href="#liste" class="rounded-full border border-line px-5 py-2 text-[0.92rem] font-medium hover:-accent hover:-accent">
+        nav && (
+          <a href="#liste" class="rounded-full border border-line px-5 py-2 text-[0.92rem] font-medium hover:border-accent hover:text-accent">
             {d.nav.cta}
           </a>
         )
       }
-    </nav>
+    </div>
   </div>
+  <!-- Sayfada ne kadar ilerlendiğini gösteren ince çizgi. -->
+  <div class="progress" aria-hidden="true"></div>
 </header>
+
+<style>
+  .sections {
+    gap: 0.15rem;
+  }
+  .sections a {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--color-mute);
+  }
+  .sections a:hover {
+    color: var(--color-ink);
+  }
+  /* Ekranda olan bölüm. */
+  .sections a[aria-current='true'] {
+    background: rgb(255 255 255 / 0.09);
+    color: var(--color-ink);
+  }
+  .progress {
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+</style>
+
+<script>
+  // Menüde, ekranın ortasında duran bölümün bağlantısını işaretler.
+  const nav = document.querySelector<HTMLElement>('[data-sections]');
+  if (nav && 'IntersectionObserver' in window) {
+    const links = new Map<Element, HTMLAnchorElement>();
+    nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) links.set(target, link);
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const link = links.get(entry.target);
+          if (!link) continue;
+          if (entry.isIntersecting) {
+            links.forEach((other) => other.removeAttribute('aria-current'));
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    links.forEach((_, target) => io.observe(target));
+  }
+</script>

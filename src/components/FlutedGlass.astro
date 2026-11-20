@@ -5,10 +5,10 @@
 interface Props {
   /** Işığın yerleşimi: a = üstte limon (varsayılan), b = ortada yeşil, c = altta limon. */
   tone?: 'a' | 'b' | 'c';
-  /** Oluk sayısı; panelin en geniş hali / 24 kadar olmalı. */
+  /** Oluk sayısı; panelin en geniş hali / 24 kadar olmalı (en çok 60). */
   flutes?: number;
 }
-const { tone = 'a', flutes = 52 } = Astro.props;
+const { tone = 'a', flutes = 60 } = Astro.props;
 
 const FLUTE = 24;
 const PAD = 200;
@@ -61,7 +61,7 @@ const list = Array.from({ length: flutes }, (_, i) => i);
   .light {
     position: absolute;
     top: 0;
-    width: 1648px;
+    width: 1840px;
     height: 100%;
     transform: scaleX(-0.5);
     background:
@@ -70,6 +70,7 @@ const list = Array.from({ length: flutes }, (_, i) => i);
       radial-gradient(340px 44% at 660px 84%, #0fa958 0%, rgb(15 169 88 / 0) 70%),
       radial-gradient(360px 60% at 1000px 62%, #c6ff3d 0%, rgb(198 255 61 / 0.45) 40%, rgb(198 255 61 / 0) 74%),
       radial-gradient(380px 60% at 1280px 24%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
+      radial-gradient(360px 56% at 1540px 60%, #c6ff3d 0%, rgb(198 255 61 / 0.45) 40%, rgb(198 255 61 / 0) 74%),
       linear-gradient(160deg, #10210f, #07140c);
   }
   .tone-b .light {
@@ -78,6 +79,8 @@ const list = Array.from({ length: flutes }, (_, i) => i);
       radial-gradient(240px 34% at 300px 16%, #c6ff3d 0%, rgb(198 255 61 / 0) 70%),
       radial-gradient(340px 46% at 760px 80%, #0fa958 0%, rgb(15 169 88 / 0) 72%),
       radial-gradient(320px 50% at 980px 30%, #c6ff3d 0%, rgb(198 255 61 / 0) 72%),
+      radial-gradient(360px 52% at 1280px 64%, #22e06a 0%, rgb(34 224 106 / 0.45) 40%, rgb(34 224 106 / 0) 74%),
+      radial-gradient(300px 46% at 1560px 28%, #c6ff3d 0%, rgb(198 255 61 / 0) 72%),
       linear-gradient(200deg, #10210f, #07140c);
   }
   .tone-c .light {
@@ -85,6 +88,8 @@ const list = Array.from({ length: flutes }, (_, i) => i);
       radial-gradient(340px 46% at 440px 78%, #d4ff4f 0%, rgb(198 255 61 / 0.5) 40%, rgb(198 255 61 / 0) 72%),
       radial-gradient(320px 44% at 300px 26%, #0fa958 0%, rgb(15 169 88 / 0) 72%),
       radial-gradient(340px 50% at 760px 34%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
+      radial-gradient(340px 46% at 1100px 74%, #c6ff3d 0%, rgb(198 255 61 / 0.4) 40%, rgb(198 255 61 / 0) 72%),
+      radial-gradient(340px 50% at 1450px 30%, #22e06a 0%, rgb(34 224 106 / 0) 72%),
       linear-gradient(140deg, #0c1a0d, #07140c);
   }
   /* Camın üzerinden ağır ağır geçen ışık: tek katman, yalnızca transform. */

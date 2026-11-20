@@ -1,4 +1,5 @@
-// Sosyal paylaşım görselini (public/og.png, 1200x630) üretir.
+// Sosyal paylaşım görselini (public/og.png, 1200x630) ve telefon simgesini
+// (public/apple-touch-icon.png) üretir.
 // Çalıştırma: npm run og
 // Sitedeki görünümü taklit eder: siyah zemin, sağda oluklu cam panel ve cihaz.
 // Cihaz çizimi src/components/Device.astro ile aynı; orası değişirse burayı da güncelleyin.
@@ -113,3 +114,20 @@ const svg = `
 
 await sharp(Buffer.from(svg)).png().toFile('public/og.png');
 console.log('public/og.png yazıldı');
+
+// Telefonun ana ekranına eklendiğinde görünen simge (180x180).
+// favicon.svg ile aynı pati; köşeleri iOS kendisi yuvarlar, bu yüzden zemin tam kare.
+const touchIcon = `
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#0b0b0c"/>
+  <g fill="#c6ff3d" transform="translate(16 16) scale(0.82) translate(-16 -15)">
+    <ellipse cx="16" cy="20" rx="6.5" ry="5.5"/>
+    <circle cx="7.5" cy="13.5" r="2.8"/>
+    <circle cx="12.8" cy="8.5" r="3"/>
+    <circle cx="19.2" cy="8.5" r="3"/>
+    <circle cx="24.5" cy="13.5" r="2.8"/>
+  </g>
+</svg>`;
+
+await sharp(Buffer.from(touchIcon), { density: 400 }).resize(180, 180).png().toFile('public/apple-touch-icon.png');
+console.log('public/apple-touch-icon.png yazıldı');

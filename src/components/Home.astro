@@ -17,16 +17,20 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const tones = ['a', 'b', 'c'] as const;
+// Patlatılmış görünümde numaraların durduğu yükseklikler (üstten alta 1–4).
+const calloutY = [90, 210, 330, 450];
 ---
 
 <Base lang={lang} page="home" title={d.meta.title} description={d.meta.description}>
   <Header lang={lang} page="home" />
 
-  <!-- İlk ekran: solda başlık ve form, sağda oluklu cam panel ve cihaz. -->
+  <!-- İlk ekran: solda iki satırlık başlık ve form, sağda oluklu cam panel ve cihaz. -->
   <section class="hero shell flex flex-col pb-10 pt-6">
-    <div class="grid flex-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-      <div class="flex flex-col justify-center py-6 lg:py-10">
-        <h1 class="rise max-w-[12ch] text-[clamp(2.9rem,min(6.2vw,11svh),5.5rem)]">{d.hero.title}</h1>
+    <div class="grid flex-1 gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+      <div class="hero-copy flex flex-col justify-center py-6 lg:py-10">
+        <h1 class="rise" style={`--fit: ${d.hero.fit}`}>
+          {d.hero.titleLines.map((line) => <span>{line} </span>)}
+        </h1>
         <p class="rise mt-6 max-w-[34rem] text-lg leading-relaxed text-mute" style="--d: 90ms">{d.hero.lead}</p>
         <p class="rise mt-3 font-medium" style="--d: 160ms">{d.hero.status}</p>
         <div class="rise mt-7" style="--d: 240ms">
@@ -45,13 +49,14 @@ const tones = ['a', 'b', 'c'] as const;
 
     <HeatScene lang={lang} />
 
-    <section class="shell py-16 lg:py-28">
+    <!-- Neden PawSense: üç cam panel. -->
+    <section id="neden" class="shell py-16 lg:py-28">
       <h2 class="h-section" data-reveal>{d.why.title}</h2>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
         {
           d.why.items.map((item, i) => (
-            <article class="why relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 110}ms`}>
-              <FlutedGlass tone={tones[i]} flutes={30} />
+            <article class="why relative flex overflow-hidden rounded-[1.75rem] p-3" data-reveal style={`--d: ${i * 110}ms`}>
+              <FlutedGlass tone={tones[i]} flutes={40} />
               <svg class="picto" viewBox="0 0 120 120" aria-hidden="true">
                 {i === 0 && <path pathLength="1" d="M16 100h88M30 100V24h44v76M74 24l22 12v76l-22-12" />}
                 {i === 1 && (
@@ -69,7 +74,7 @@ const tones = ['a', 'b', 'c'] as const;
                   </>
                 )}
               </svg>
-              <div class="plate relative min-h-[12.25rem] rounded-[1.1rem] bg-night p-6">
+              <div class="plate relative rounded-[1.1rem] bg-night p-6">
                 <h3 class="text-2xl">{item.name}</h3>
                 <p class="mt-2 text-mute">{item.text}</p>
               </div>
@@ -81,7 +86,8 @@ const tones = ['a', 'b', 'c'] as const;
 
     <GraphiteScene lang={lang} />
 
-    <section class="shell py-16 lg:py-28">
+    <!-- Karşılaştırma tablosu. -->
+    <section id="karsilastirma" class="shell py-16 lg:py-28">
       <h2 class="h-section" data-reveal>{d.compare.title}</h2>
       <div class="glass mt-10 overflow-x-auto rounded-[1.25rem]" data-reveal style="--d: 100ms">
         <table class="compare w-full min-w-[40rem] border-collapse text-left">
@@ -114,59 +120,68 @@ const tones = ['a', 'b', 'c'] as const;
 
     <RoomScene lang={lang} />
 
-    <section class="shell py-16 lg:py-28">
+    <!-- Kutunun içinde: cam önünde açılan katman çizimi ve numaralı liste. -->
+    <section id="icinde" class="shell py-16 lg:py-28">
       <h2 class="h-section" data-reveal>{d.inside.title}</h2>
       <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-        <figure class="relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]" data-reveal style="--d: 100ms">
-          <FlutedGlass tone="b" flutes={42} />
+        <figure class="inside-fig relative min-h-[26rem] overflow-hidden rounded-[1.75rem] lg:min-h-[34rem]" data-reveal style="--d: 100ms">
+          <FlutedGlass tone="b" flutes={44} />
           <svg class="exploded" viewBox="0 0 420 560" role="img" aria-label={d.inside.figAlt}>
-            <path d="M190 40V530" stroke="#fff" stroke-opacity="0.45" stroke-dasharray="3 7" />
+            <path class="axis" d="M190 40V530" stroke="#fff" stroke-opacity="0.45" stroke-dasharray="3 7" />
 
             <!-- 4: T40 ultrasonik verici -->
-            <path d="M60 450L190 512V526L60 464Z" fill="#0d0d0f" />
-            <path d="M320 450L190 512V526L320 464Z" fill="#151518" />
-            <path d="M190 388L320 450L190 512L60 450Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
-            <path d="M148 434V450A42 20 0 0 0 232 450V434Z" fill="#8a8a93" stroke="#000" stroke-opacity="0.4" />
-            <ellipse cx="190" cy="434" rx="42" ry="20" fill="#dcdce2" stroke="#000" stroke-opacity="0.35" />
-            <ellipse cx="190" cy="434" rx="34" ry="16" fill="#17171a" stroke="#6a6a72" />
-            <g stroke="#c9c9d1" stroke-opacity="0.6" stroke-width="1">
-              <path d="M158 434H222M162 426H218M162 442H218M174 421V447M190 418V450M206 421V447" />
+            <g class="layer" style="--from: -100px">
+              <path d="M60 450L190 512V526L60 464Z" fill="#0d0d0f" />
+              <path d="M320 450L190 512V526L320 464Z" fill="#151518" />
+              <path d="M190 388L320 450L190 512L60 450Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
+              <path d="M148 434V450A42 20 0 0 0 232 450V434Z" fill="#8a8a93" stroke="#000" stroke-opacity="0.4" />
+              <ellipse cx="190" cy="434" rx="42" ry="20" fill="#dcdce2" stroke="#000" stroke-opacity="0.35" />
+              <ellipse cx="190" cy="434" rx="34" ry="16" fill="#17171a" stroke="#6a6a72" />
+              <path d="M158 434H222M162 426H218M162 442H218M174 421V447M190 418V450M206 421V447" stroke="#c9c9d1" stroke-opacity="0.6" stroke-width="1" />
             </g>
 
             <!-- 3: özel devre kartı -->
-            <path d="M60 330L190 392V404L60 342Z" fill="#081a0e" />
-            <path d="M320 330L190 392V404L320 342Z" fill="#0c2414" />
-            <path d="M190 268L320 330L190 392L60 330Z" fill="#0f2f1a" stroke="var(--color-accent)" />
-            <g fill="none" stroke="var(--color-accent)" stroke-opacity="0.65">
-              <path d="M100 330L160 359M120 316L205 357M225 300L290 331M210 372L270 343" />
-              <path d="M190 301L250 330L190 359L130 330Z" stroke-dasharray="4 5" />
+            <g class="layer" style="--from: -35px">
+              <path d="M60 330L190 392V404L60 342Z" fill="#081a0e" />
+              <path d="M320 330L190 392V404L320 342Z" fill="#0c2414" />
+              <path d="M190 268L320 330L190 392L60 330Z" fill="#0f2f1a" stroke="var(--color-accent)" />
+              <g fill="none" stroke="var(--color-accent)" stroke-opacity="0.65">
+                <path d="M100 330L160 359M120 316L205 357M225 300L290 331M210 372L270 343" />
+                <path d="M190 301L250 330L190 359L130 330Z" stroke-dasharray="4 5" />
+              </g>
             </g>
 
             <!-- 2: XIAO ESP32-S3 -->
-            <path d="M130 210L190 239V248L130 219Z" fill="#0d0d0f" />
-            <path d="M250 210L190 239V248L250 219Z" fill="#151518" />
-            <path d="M190 181L250 210L190 239L130 210Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.8" />
-            <path d="M190 199L213 210L190 221L167 210Z" fill="#fff" fill-opacity="0.3" />
+            <g class="layer" style="--from: 35px">
+              <path d="M130 210L190 239V248L130 219Z" fill="#0d0d0f" />
+              <path d="M250 210L190 239V248L250 219Z" fill="#151518" />
+              <path d="M190 181L250 210L190 239L130 210Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.8" />
+              <path d="M190 199L213 210L190 221L167 210Z" fill="#fff" fill-opacity="0.3" />
+            </g>
 
             <!-- 1: kamera -->
-            <path d="M60 90L190 152V166L60 104Z" fill="#0d0d0f" />
-            <path d="M320 90L190 152V166L320 104Z" fill="#151518" />
-            <path d="M190 28L320 90L190 152L60 90Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
-            <ellipse cx="190" cy="90" rx="24" ry="11.5" fill="#0b0b0c" stroke="var(--color-accent)" stroke-width="2.5" />
-            <ellipse cx="190" cy="90" rx="8.5" ry="4" fill="var(--color-accent)" fill-opacity="0.55" />
+            <g class="layer" style="--from: 100px">
+              <path d="M60 90L190 152V166L60 104Z" fill="#0d0d0f" />
+              <path d="M320 90L190 152V166L320 104Z" fill="#151518" />
+              <path d="M190 28L320 90L190 152L60 90Z" fill="#1e1e22" stroke="#fff" stroke-opacity="0.55" />
+              <ellipse cx="190" cy="90" rx="24" ry="11.5" fill="#0b0b0c" stroke="var(--color-accent)" stroke-width="2.5" />
+              <ellipse cx="190" cy="90" rx="8.5" ry="4" fill="var(--color-accent)" fill-opacity="0.55" />
+            </g>
 
             <!-- numaralar -->
-            <path d="M320 90H368M250 210H368M320 330H368M320 450H368" stroke="#fff" stroke-opacity="0.6" />
-            {
-              [90, 210, 330, 450].map((y, i) => (
-                <>
-                  <circle cx="386" cy={y} r="16" fill="#0b0b0c" stroke="var(--color-accent)" />
-                  <text x="386" y={y + 5} text-anchor="middle">
-                    {i + 1}
-                  </text>
-                </>
-              ))
-            }
+            <g class="callouts">
+              <path d="M320 90H368M250 210H368M320 330H368M320 450H368" stroke="#fff" stroke-opacity="0.6" />
+              {
+                calloutY.map((y, i) => (
+                  <>
+                    <circle cx="386" cy={y} r="16" fill="#0b0b0c" stroke="var(--color-accent)" />
+                    <text x="386" y={y + 5} text-anchor="middle">
+                      {i + 1}
+                    </text>
+                  </>
+                ))
+              }
+            </g>
           </svg>
           <figcaption class="fig-note">{d.inside.figNote}</figcaption>
         </figure>
@@ -189,19 +204,21 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
     </section>
 
-    <section class="shell py-16 lg:py-28">
+    <!-- Yol haritası: ilerlemeyi gösteren cam bant ve dört aşama. -->
+    <section id="yol" class="shell py-16 lg:py-28">
       <h2 class="h-section" data-reveal>{d.road.title}</h2>
-      <div class="relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true" data-reveal style="--d: 100ms">
+      <div class="road-band relative mt-10 h-28 overflow-hidden rounded-[1.25rem] md:h-32" aria-hidden="true" data-reveal style="--d: 100ms">
         <FlutedGlass />
         <div class="progress-dim"></div>
+        <div class="progress-cover"></div>
       </div>
-      <ol class="road mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
+      <ol class="mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
         {
           d.road.stages.map((stage, i) => (
             <li class="stage-item" data-state={stage.state} data-reveal style={`--d: ${200 + i * 90}ms`}>
               <span class="dot" aria-hidden="true" />
               <p class="state">{d.road.states[stage.state as keyof typeof d.road.states]}</p>
-              <h3 class="mt-2 text-2xl">{stage.name}</h3>
+              <h3 class="mt-2 text-2xl md:text-xl lg:text-2xl">{stage.name}</h3>
               <p class="mt-2 text-mute">{stage.text}</p>
             </li>
           ))
@@ -209,7 +226,8 @@ const tones = ['a', 'b', 'c'] as const;
       </ol>
     </section>
 
-    <section class="shell py-16 lg:py-28">
+    <!-- Sık sorulanlar. -->
+    <section id="sss" class="shell py-16 lg:py-28">
       <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
         <h2 class="h-section" data-reveal>{d.faq.title}</h2>
         <div class="border-t border-line" data-reveal style="--d: 100ms">
@@ -228,8 +246,9 @@ const tones = ['a', 'b', 'c'] as const;
       </div>
     </section>
 
-    <section id="liste" class="shell scroll-mt-24 py-16 lg:py-28">
-      <div data-reveal class="closing relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
+    <!-- Kapanış: cam panelin önünde ikinci kayıt formu. -->
+    <section id="liste" class="shell py-16 lg:py-28">
+      <div data-reveal class="relative flex items-center overflow-hidden rounded-[1.75rem] p-4 pb-36 md:p-8 lg:min-h-[32rem] lg:p-12">
         <FlutedGlass />
         <div class="plate relative w-full max-w-[36rem] rounded-[1.25rem] bg-night p-7 md:p-10">
           <h2 class="max-w-[12ch] text-[clamp(2.4rem,5.5vw,4.25rem)]">{d.closing.title}</h2>
@@ -244,12 +263,106 @@ const tones = ['a', 'b', 'c'] as const;
 </Base>
 
 <style>
+  /* ---------- Üst bölüm ---------- */
   @media (min-width: 768px) {
     .hero {
       min-height: calc(100svh - 4rem);
     }
   }
-  /* Karşılaştırma tablosu: PawSense sütunu renkle ayrılır. */
+  /*
+    Başlık iki satır ve her satır sütununa tam sığar: yazı boyutu sütun
+    genişliğine (cqi) bağlıdır, oranı dile göre --fit belirler.
+  */
+  .hero-copy {
+    container-type: inline-size;
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 7vw, 4.5rem);
+  }
+  .hero h1 span {
+    display: block;
+  }
+  @supports (font-size: 1cqi) {
+    .hero h1 {
+      font-size: clamp(2rem, calc(var(--fit) * 1cqi), 6.25rem);
+    }
+    .hero h1 span {
+      white-space: nowrap;
+    }
+    /* Tek sütunlu düzende (tablet) başlık sütunu doldurmaz; fazla büyümesin. */
+    @media (min-width: 640px) and (max-width: 1023.98px) {
+      .hero h1 {
+        font-size: clamp(2rem, calc(var(--fit) * 1cqi), 5rem);
+      }
+    }
+  }
+
+  /* ---------- Neden PawSense ---------- */
+  .why {
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 25rem;
+  }
+  /* Cam panellerin önünde duran çizgi resimler. */
+  .picto {
+    position: absolute;
+    left: 50%;
+    top: 2.75rem;
+    width: 8.5rem;
+    transform: translateX(-50%);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .why:hover .picto {
+    transform: translateX(-50%) translateY(-6px);
+  }
+  /* Panel görününce çizgiler çizilerek belirir. */
+  :global(html.js) .why .picto * {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s;
+  }
+  :global(html.js) .why.is-in .picto * {
+    stroke-dashoffset: 0;
+  }
+  /* Tablet genişliğinde paneller yatay: solda resim, sağda metin. */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .why {
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: stretch;
+      min-height: 15rem;
+    }
+    .why .plate {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 58%;
+    }
+    .picto {
+      left: 21%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .why:hover .picto {
+      transform: translate(-50%, calc(-50% - 6px));
+    }
+  }
+  @media (min-width: 1024px) {
+    .why {
+      min-height: 27rem;
+    }
+    .why .plate {
+      min-height: 12.25rem;
+    }
+  }
+
+  /* ---------- Karşılaştırma tablosu: PawSense sütunu renkle ayrılır ---------- */
   .compare th,
   .compare td {
     padding: 1.25rem 1.4rem;
@@ -268,6 +381,12 @@ const tones = ['a', 'b', 'c'] as const;
   .compare tbody th {
     font-weight: 500;
   }
+  .compare tbody tr {
+    transition: background-color 0.2s ease;
+  }
+  .compare tbody tr:hover {
+    background: rgb(255 255 255 / 0.03);
+  }
   .compare .ours {
     background: color-mix(in srgb, var(--color-accent) 9%, transparent);
     border-inline: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
@@ -275,8 +394,6 @@ const tones = ['a', 'b', 'c'] as const;
   .compare thead .ours {
     box-shadow: inset 0 3px 0 var(--color-accent);
     font-size: 1.2rem;
-  }
-  .compare thead .ours {
     color: var(--color-accent);
   }
   .mark {
@@ -308,7 +425,85 @@ const tones = ['a', 'b', 'c'] as const;
     background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
   }
 
-  /* Yol haritası: noktalar bir çizgiyle bağlanır; süren aşama kehribar. */
+  /* ---------- Kutunun içinde: patlatılmış görünüm ---------- */
+  .exploded {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 90%;
+    max-width: 92%;
+    transform: translate(-50%, -50%);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.6));
+  }
+  .exploded text {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    fill: #fff;
+    stroke: none;
+  }
+  /* Çizim görününce katmanlar üst üste dururken birbirinden ayrılır, sonra numaralar belirir. */
+  :global(html.js) .exploded .layer {
+    transform: translateY(var(--from));
+    transition: transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+  }
+  :global(html.js) .exploded .callouts,
+  :global(html.js) .exploded .axis {
+    opacity: 0;
+    transition: opacity 0.6s ease 1.35s;
+  }
+  :global(html.js) .inside-fig.is-in .layer {
+    transform: none;
+  }
+  :global(html.js) .inside-fig.is-in .callouts,
+  :global(html.js) .inside-fig.is-in .axis {
+    opacity: 1;
+  }
+  .fig-note {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.85;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+  }
+  .part-num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Yol haritası ---------- */
+  /* Bant: yalnızca tamamlanan ve süren kısım ışıklı. */
+  .progress-dim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(11 11 12 / 0) 28%, rgb(11 11 12 / 0.9) 44%);
+  }
+  /* Bant görününce ışık soldan sağa açılır. */
+  .progress-cover {
+    display: none;
+  }
+  :global(html.js) .progress-cover {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgb(11 11 12 / 0.92);
+    transform-origin: 100% 50%;
+    transition: transform 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.4s;
+  }
+  :global(html.js) .road-band.is-in .progress-cover {
+    transform: scaleX(0);
+  }
+  /* Aşamalar: noktalar bir çizgiyle bağlanır; süren aşama limon rengi. */
   .stage-item {
     position: relative;
     padding-left: 2.25rem;
@@ -371,70 +566,8 @@ const tones = ['a', 'b', 'c'] as const;
       top: 0;
     }
   }
-  /* Cam panellerin önünde duran çizgi resimler. */
-  .picto {
-    position: absolute;
-    left: 50%;
-    top: 2.75rem;
-    width: 8.5rem;
-    transform: translateX(-50%);
-    fill: none;
-    stroke: #fff;
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
-  }
-  /* Kutunun içinde: patlatılmış görünüm. */
-  .exploded {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    height: 90%;
-    max-width: 92%;
-    transform: translate(-50%, -50%);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.6));
-  }
-  .exploded text {
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    fill: #fff;
-    stroke: none;
-  }
-  .fig-note {
-    position: absolute;
-    left: 1.25rem;
-    bottom: 1rem;
-    font-size: 0.8rem;
-    opacity: 0.85;
-    text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
-  }
-  .part-num {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    margin-top: 0.1rem;
-    border: 1px solid var(--color-accent);
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  /* Yol haritası bandı: yalnızca tamamlanan ve süren kısım ışıklı. */
-  .progress-dim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(11 11 12 / 0) 28%, rgb(11 11 12 / 0.9) 44%);
-  }
-  /* Kapanış: cam panelin önünde duran koyu levha. */
-  .plate {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.07),
-      0 50px 90px -30px rgb(0 0 0 / 0.8);
-  }
+
+  /* ---------- Sık sorulanlar ---------- */
   /* Yanıtlar yumuşakça açılır (destekleyen tarayıcılarda). */
   .faq {
     interpolate-size: allow-keywords;
@@ -452,32 +585,11 @@ const tones = ['a', 'b', 'c'] as const;
     block-size: auto;
     opacity: 1;
   }
-  .why .picto {
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  /* Panel görününce çizgiler çizilerek belirir. */
-  :global(html.js) .why .picto * {
-    stroke-dasharray: 1 2;
-    stroke-dashoffset: 1.05;
-    transition: stroke-dashoffset 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s;
-  }
-  :global(html.js) .why.is-in .picto * {
-    stroke-dashoffset: 0;
-  }
-  .why:hover .picto {
-    transform: translateX(-50%) translateY(-6px);
-  }
   .faq summary {
     transition: color 0.2s ease;
   }
   .faq summary:hover {
     color: var(--color-accent);
-  }
-  .compare tbody tr {
-    transition: background-color 0.2s ease;
-  }
-  .compare tbody tr:hover {
-    background: rgb(255 255 255 / 0.03);
   }
   .faq summary::-webkit-details-marker {
     display: none;

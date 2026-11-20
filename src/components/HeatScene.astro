@@ -126,6 +126,14 @@ const e = t(Astro.props.lang).eye;
     font-size: 0.8rem;
     opacity: 0.85;
   }
+  @media (min-width: 600px) {
+    .heat {
+      width: 120%;
+    }
+    .inner {
+      padding-bottom: calc(48vw + 1rem);
+    }
+  }
   @media (min-width: 900px) {
     .heat {
       right: -7%;
@@ -135,7 +143,7 @@ const e = t(Astro.props.lang).eye;
     .inner {
       justify-content: space-between;
       gap: 3rem;
-      min-height: min(92svh, 54rem);
+      min-height: min(calc(100svh - 4rem), 54rem);
       padding-block: 1.75rem;
     }
     .note {

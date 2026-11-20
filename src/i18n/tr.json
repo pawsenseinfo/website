@@ -1,26 +1,53 @@
 {
   "meta": {
     "title": "PawSense: kapı açık kalsın, patiler dışarıda",
-    "description": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Henüz satışta değil; çıktığında haber almak için listeye katılın."
+    "description": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Henüz satışta değil; çıktığında haber almak için listeye katılın.",
+    "ogAlt": "Siyah zemin üzerinde “Kapı açık kalsın, patiler dışarıda.” yazısı ve oluklu cam bir panelin önünde duran PawSense cihazı."
   },
   "nav": {
     "cta": "Listeye katıl",
-    "langLabel": "Dil",
-    "skip": "İçeriğe geç"
+    "skip": "İçeriğe geç",
+    "sectionsLabel": "Bölümler",
+    "links": [
+      {
+        "href": "#nasil",
+        "label": "Nasıl çalışır"
+      },
+      {
+        "href": "#neden",
+        "label": "Neden"
+      },
+      {
+        "href": "#karsilastirma",
+        "label": "Karşılaştırma"
+      },
+      {
+        "href": "#icinde",
+        "label": "İçinde"
+      },
+      {
+        "href": "#yol",
+        "label": "Yol haritası"
+      },
+      {
+        "href": "#sss",
+        "label": "Sorular"
+      }
+    ]
   },
   "hero": {
-    "title": "Kapı açık kalsın, patiler dışarıda.",
     "lead": "PawSense, kedi ya da köpeğiniz girmesini istemediğiniz odaya yaklaştığında onu kamerasıyla fark eder ve sesle uyarır. Kapıyı kapatmanıza, bariyer kurmanıza gerek kalmaz.",
     "status": "Henüz satışta değil. Çıktığında listedekilere haber vereceğiz.",
-    "more": "Nasıl çalıştığını gör"
+    "more": "Nasıl çalıştığını gör",
+    "titleLines": [
+      "Kapı açık kalsın,",
+      "patiler dışarıda."
+    ],
+    "fit": 13.4
   },
   "visual": {
     "alt": "Konsept çizim: oluklu cam bir panelin önünde duran PawSense cihazı; üstünde küçük bir kamera, ortasında file ızgaralı ultrasonik verici var.",
-    "caption": "Konsept çizim. Ürün tasarımı sürüyor.",
-    "badge": "Yakında. Bekleme listesi açık.",
-    "room": "Yatak odası",
-    "hall": "Koridor",
-    "device": "PawSense"
+    "caption": "Konsept çizim. Ürün tasarımı sürüyor."
   },
   "how": {
     "title": "Nasıl çalışır",
@@ -143,7 +170,6 @@
   },
   "form": {
     "emailLabel": "E-posta adresiniz",
-    "emailPlaceholder": "ornek@eposta.com",
     "submit": "Listeye katıl",
     "sending": "Gönderiliyor…",
     "consentBefore": "E-posta adresimin PawSense duyuruları için işlenmesini ve bu amaçla yurt dışındaki e-posta hizmetine aktarılmasını kabul ediyorum.",
@@ -158,7 +184,8 @@
   },
   "footer": {
     "privacy": "Gizlilik ve aydınlatma metni",
-    "note": "PawSense geliştirme aşamasındadır."
+    "note": "PawSense geliştirme aşamasındadır.",
+    "top": "Başa dön"
   },
   "privacy": {
     "title": "Gizlilik ve aydınlatma metni",
@@ -176,7 +203,7 @@
         "h": "Hangi verileri topluyoruz",
         "p": [
           "Bekleme listesi formunda yalnızca e-posta adresinizi ve sayfayı hangi dilde görüntülediğinizi (Türkçe ya da İngilizce) alıyoruz.",
-          "Site çerez kullanmaz. Ziyaret sayılarını, kişisel veri saklamayan ve çerez bırakmayan bir ölçüm aracıyla izleriz."
+          "Site çerez kullanmaz ve ziyaretçileri izleyen bir ölçüm aracı içermez."
         ]
       },
       {
@@ -303,5 +330,10 @@
     ],
     "text": "Cihaz gibi değil, ev eşyası gibi dursun diye tasarlıyoruz.",
     "cta": "Listeye katıl"
+  },
+  "notFound": {
+    "title": "Bu kapı kapalı.",
+    "text": "Aradığınız sayfayı bulamadık.",
+    "home": "Ana sayfaya dön"
   }
 }

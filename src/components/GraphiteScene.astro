@@ -28,7 +28,7 @@ const z = t(lang).zero;
 
     <div class="bottom">
       <h2 id="zero-title" class="lines">
-        {z.lines.map((line, i) => <span data-reveal style={`--d: ${i * 110}ms`}>{line}</span>)}
+        {z.lines.map((line, i) => <span data-reveal style={`--d: ${i * 110}ms`}>{line} </span>)}
       </h2>
       <a href="#liste" class="outline-btn" data-reveal style="--d: 380ms">{z.cta}</a>
     </div>
@@ -65,9 +65,9 @@ const z = t(lang).zero;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 3rem;
-    min-height: min(94svh, 56rem);
-    padding-block: 1.75rem 3rem;
+    gap: 2.5rem;
+    min-height: min(calc(100svh - 4rem), 56rem);
+    padding-block: 1.75rem 2.5rem;
   }
   .meta {
     display: flex;
@@ -87,7 +87,7 @@ const z = t(lang).zero;
   }
   .figure {
     font-family: var(--font-display);
-    font-size: clamp(7rem, 15vw, 12.5rem);
+    font-size: clamp(7rem, min(15vw, 21svh), 12.5rem);
     font-weight: 800;
     line-height: 0.8;
     letter-spacing: -0.04em;
@@ -106,7 +106,7 @@ const z = t(lang).zero;
   }
   .lines {
     display: grid;
-    font-size: clamp(3rem, 9.2vw, 8.75rem);
+    font-size: clamp(3rem, min(9.2vw, 12.5svh), 8.75rem);
     font-weight: 700;
     line-height: 0.92;
     letter-spacing: -0.03em;

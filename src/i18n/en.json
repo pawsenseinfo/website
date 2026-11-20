@@ -1,26 +1,53 @@
 {
   "meta": {
     "title": "PawSense: leave the door open, keep paws out",
-    "description": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. Not on sale yet; join the list to hear when it launches."
+    "description": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. Not on sale yet; join the list to hear when it launches.",
+    "ogAlt": "The words “Kapı açık kalsın, patiler dışarıda.” on a black background, next to the PawSense device in front of a panel of fluted glass."
   },
   "nav": {
     "cta": "Join the list",
-    "langLabel": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "sectionsLabel": "Sections",
+    "links": [
+      {
+        "href": "#nasil",
+        "label": "How it works"
+      },
+      {
+        "href": "#neden",
+        "label": "Why"
+      },
+      {
+        "href": "#karsilastirma",
+        "label": "Compare"
+      },
+      {
+        "href": "#icinde",
+        "label": "Inside"
+      },
+      {
+        "href": "#yol",
+        "label": "Roadmap"
+      },
+      {
+        "href": "#sss",
+        "label": "FAQ"
+      }
+    ]
   },
   "hero": {
-    "title": "Leave the door open. Paws stay out.",
     "lead": "PawSense spots your cat or dog with its camera when they approach a room you'd rather they stayed out of, and warns them with sound. No closed doors, no gates.",
     "status": "Not on sale yet. We'll tell the list when it launches.",
-    "more": "See how it works"
+    "more": "See how it works",
+    "titleLines": [
+      "Leave the door open.",
+      "Paws stay out."
+    ],
+    "fit": 10.3
   },
   "visual": {
     "alt": "Concept drawing: the PawSense device in front of a panel of fluted glass, with a small camera at the top and a mesh-covered ultrasonic transducer in the middle.",
-    "caption": "Concept drawing. The product design is in progress.",
-    "badge": "Coming soon. The waitlist is open.",
-    "room": "Bedroom",
-    "hall": "Hallway",
-    "device": "PawSense"
+    "caption": "Concept drawing. The product design is in progress."
   },
   "how": {
     "title": "How it works",
@@ -143,7 +170,6 @@
   },
   "form": {
     "emailLabel": "Your email address",
-    "emailPlaceholder": "you@example.com",
     "submit": "Join the list",
     "sending": "Sending…",
     "consentBefore": "I agree to my email address being processed for PawSense announcements and stored with an email service for that purpose.",
@@ -158,7 +184,8 @@
   },
   "footer": {
     "privacy": "Privacy notice",
-    "note": "PawSense is in development."
+    "note": "PawSense is in development.",
+    "top": "Back to top"
   },
   "privacy": {
     "title": "Privacy notice",
@@ -176,7 +203,7 @@
         "h": "What we collect",
         "p": [
           "The waitlist form collects only your email address and the language you viewed the page in (Turkish or English).",
-          "The site sets no cookies. We count visits with a measurement tool that stores no personal data and sets no cookies."
+          "The site sets no cookies and runs no analytics or visitor tracking."
         ]
       },
       {
@@ -303,5 +330,10 @@
     ],
     "text": "Designed to sit in a room like furniture, not like a gadget.",
     "cta": "Join the list"
+  },
+  "notFound": {
+    "title": "This door is closed.",
+    "text": "We couldn't find the page you were looking for.",
+    "home": "Back to the home page"
   }
 }

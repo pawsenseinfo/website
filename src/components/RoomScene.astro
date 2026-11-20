@@ -21,7 +21,7 @@ const r = d.room;
     <div class="grid">
       <div class="copy">
         <h2 id="room-title" class="title">
-          {r.lines.map((line, i) => <span data-reveal style={`--d: ${i * 110}ms`}>{line}</span>)}
+          {r.lines.map((line, i) => <span data-reveal style={`--d: ${i * 110}ms`}>{line} </span>)}
         </h2>
         <p class="text" data-reveal style="--d: 240ms">{r.text}</p>
         <p data-reveal style="--d: 320ms">
@@ -48,7 +48,7 @@ const r = d.room;
   .inner {
     display: flex;
     flex-direction: column;
-    min-height: min(92svh, 54rem);
+    min-height: min(calc(100svh - 4rem), 54rem);
     padding-block: 1.5rem 3.5rem;
   }
   /* Üstte ince çizgiyle ayrılan sade satır. */
@@ -75,7 +75,7 @@ const r = d.room;
   }
   .title {
     display: grid;
-    font-size: clamp(3.4rem, 9.4vw, 8.25rem);
+    font-size: clamp(3.4rem, min(9.4vw, 17svh), 8.25rem);
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.035em;
@@ -112,6 +112,19 @@ const r = d.room;
     width: 100%;
     transform: rotate(-8deg);
     filter: drop-shadow(0 34px 30px rgb(0 0 0 / 0.2)) drop-shadow(0 6px 8px rgb(0 0 0 / 0.16));
+    animation: room-float 8s ease-in-out infinite;
+  }
+  /* Cihaz yükselirken gölgesi küçülür ve açılır. */
+  @keyframes room-float {
+    50% {
+      transform: rotate(-7deg) translateY(-12px);
+    }
+  }
+  @keyframes room-shadow {
+    50% {
+      transform: scale(0.88);
+      opacity: 0.7;
+    }
   }
   .shadow {
     position: absolute;
@@ -122,6 +135,7 @@ const r = d.room;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0));
     filter: blur(6px);
+    animation: room-shadow 8s ease-in-out infinite;
   }
   @media (min-width: 900px) {
     .grid {

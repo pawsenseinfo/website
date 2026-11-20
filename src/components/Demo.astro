@@ -10,7 +10,7 @@ interface Props {
 const h = t(Astro.props.lang).how;
 ---
 
-<section id="nasil" class="shell scroll-mt-20 py-16 lg:py-28" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
+<section id="nasil" class="shell py-16 lg:py-28" data-demo data-sound-on={h.soundOn} data-sound-off={h.soundOff}>
   <h2 class="h-section" data-reveal>{h.title}</h2>
 
   <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]" data-reveal style="--d: 100ms">
@@ -70,7 +70,7 @@ const h = t(Astro.props.lang).how;
         </g>
 
         <!-- cihaz -->
-        <rect x="386" y="178" width="26" height="26" rx="8" fill="var(--color-body-b)" stroke="#fff" stroke-opacity="0.35"></rect>
+        <rect x="386" y="178" width="26" height="26" rx="8" fill="#1e1e22" stroke="#fff" stroke-opacity="0.35"></rect>
         <circle class="led" data-led cx="399" cy="191" r="5" fill="var(--color-accent)"></circle>
 
         <g class="labels">
@@ -201,8 +201,8 @@ const h = t(Astro.props.lang).how;
   }
   .bar button {
     border: 1px solid var(--color-line);
-    border-radius: 0.6rem;
-    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
     color: var(--color-ink);
     font-weight: 500;
     cursor: pointer;

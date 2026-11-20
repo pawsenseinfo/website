@@ -1,17 +1,23 @@
 ---
-import { paths, t, type Lang } from '../i18n';
+import { langNames, paths, t, type Lang, type PageKey } from '../i18n';
 
 interface Props {
   lang: Lang;
+  page?: PageKey;
 }
-const { lang } = Astro.props;
+const { lang, page = 'home' } = Astro.props;
 const d = t(lang);
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
 ---
 
 <footer class="shell overflow-hidden">
-  <div class="flex flex-col gap-3 border-t border-line py-8 text-[0.9rem] text-mute sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex flex-col gap-4 border-t border-line py-8 text-[0.9rem] text-mute sm:flex-row sm:items-center sm:justify-between">
     <p>© {new Date().getFullYear()} PawSense. {d.footer.note}</p>
-    <a href={paths[lang].privacy} class="hover:text-ink">{d.footer.privacy}</a>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a href={paths[other][page]} hreflang={other} lang={other} class="hover:text-ink">{langNames[other]}</a>
+      <a href={paths[lang].privacy} class="hover:text-ink">{d.footer.privacy}</a>
+      <a href="#" class="hover:text-ink">{d.footer.top}</a>
+    </div>
   </div>
   <p class="wordmark" aria-hidden="true">PawSense</p>
 </footer>
