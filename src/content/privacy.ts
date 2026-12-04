@@ -1,0 +1,36 @@
+export const privacy = {
+  tr: {
+    title: 'Gizlilik ve kişisel veriler',
+    intro: 'Bu sayfa, PawSense haber listesine katıldığınızda veya ekibe yazdığınızda paylaştığınız bilgilerle ilgilidir.',
+    operator: 'Formları kim yönetiyor?',
+    identity: 'PawSense bu projeyi geliştiren ekibin adıdır. Site formlarına ilişkin sorularınız için bize yazabilirsiniz.',
+    controller: 'Veri sorumlusu',
+    sections: [
+      { heading: 'Çıkış haberleri', body: 'Forma girdiğiniz e-posta adresi, tercih ettiğiniz dil, onayınızın tarihi ve onay metninin sürümü kaydedilir. Bu bilgileri, verdiğiniz izinle PawSense’in çıkışı hakkında size yazmak için kullanırız. Kaydın ardından oda seçerseniz bu yanıtı da kullanım ihtiyaçlarını anlamak için saklarız. Oda sorusunu atlayabilirsiniz.' },
+      { heading: 'İletişim talepleri', body: 'Bize bir formdan yazdığınızda e-posta adresiniz, mesajınız, talebinizin konusu, dili ve gönderim tarihi ekibin erişebildiği başvuru listesine kaydedilir. Bunları size yanıt vermek ve talebinizi takip etmek için kullanırız. Haber listesine ayrıca kaydolabilirsiniz.' },
+      { heading: 'Erişim ve saklama', body: 'Form kayıtları sitenin herkese açık dosyalarından ayrı tutulur. Haber listesi kaydınızı talebiniz üzerine kaldırırız. Mesajları, yazışmayı takip etmek için gerektiği sürece tutarız. Doğrudan e-postayla yazmayı seçerseniz ileti Google’ın Gmail hizmeti üzerinden iletilir.' },
+    ],
+    location: 'Canlı sürümde form hizmetinin barındırma sağlayıcısı Hetzner’dir.',
+    preview: 'Bu yerel önizlemede formlar, siteyi çalıştıran bilgisayarda saklanır.',
+    rights: 'Kaydıma nasıl ulaşırım?',
+    rightsBody: 'Hangi bilgilerinizin işlendiğini öğrenmek, bilgilerinizi düzeltmek, silinmesini istemek veya haber listesinden çıkmak için kayıtlı adresinizden yazabilir ya da aşağıdaki formu kullanabilirsiniz. Kaydınızda değişiklik yapmadan önce talebin size ait olduğunu doğrularız.',
+    contact: 'Kayıt ve gizlilik talebi',
+  },
+  en: {
+    title: 'Privacy and personal data',
+    intro: 'This page explains what happens to the information you share when you sign up for launch news or write to the PawSense team.',
+    operator: 'Who manages the forms?',
+    identity: 'PawSense is the name of the team developing this project. You can write to us about the website forms.',
+    controller: 'Data controller',
+    sections: [
+      { heading: 'Launch updates', body: 'We record the email address you enter, your language, the date of your consent and the version of the consent text. With your permission we use this information to contact you about the PawSense launch. If you choose a room after signing up, we keep that answer to understand where people would use PawSense. You can skip the question.' },
+      { heading: 'Contact requests', body: 'When you send a form, your email, message, request topic, language and submission date are stored in the team’s private inbox. We use them to respond and follow up on your request. Signing up for launch updates is a separate choice.' },
+      { heading: 'Access and retention', body: 'Form records are kept separately from the public website files. We remove your launch subscription on request. Messages are kept for as long as needed to handle the correspondence. If you email us directly, the message is delivered through Google’s Gmail service.' },
+    ],
+    location: 'Hetzner hosts the forms service for the public site.',
+    preview: 'In this local preview, submissions are stored on the computer running the site.',
+    rights: 'How can I manage my details?',
+    rightsBody: 'To ask what data we process, correct it, request deletion or leave the launch list, write from the address you used or use the form below. We will verify your request before changing your record.',
+    contact: 'Data and privacy requests',
+  },
+} as const;

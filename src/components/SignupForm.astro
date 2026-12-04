@@ -1,0 +1,41 @@
+---
+import type { Locale } from '../content/site';
+import { forms } from '../content/forms';
+import '../styles/lead-forms.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = forms[locale];
+---
+<div class="lead-panel" data-lead-panel={locale}>
+  <form method="post" action="/api/subscribe" class="lead-form" data-kind="subscribe" aria-labelledby="availability-heading">
+    <input type="hidden" name="lang" value={locale} />
+    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+    <label for="signup-email">{copy.email}</label>
+    <input id="signup-email" name="email" type="email" required autocomplete="email" maxlength="254" />
+    <label class="lead-check">
+      <input name="consent" type="checkbox" value="true" required />
+      <span>{copy.consent}</span>
+    </label>
+    <div class="lead-actions">
+      <button class="lead-button" type="submit">{copy.subscribe}</button>
+      <a class="lead-privacy" href={locale === 'tr' ? '/gizlilik/' : '/en/privacy/'}>{copy.privacy}</a>
+    </div>
+  </form>
+  <p class="lead-status" data-lead-status role="status" aria-atomic="true" tabindex="-1"></p>
+  <form method="post" action="/api/subscribe/room" class="lead-form lead-followup" data-kind="room" hidden aria-labelledby="signup-room-label">
+    <input type="hidden" name="lang" value={locale} />
+    <input type="hidden" name="receipt" />
+    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+    <label id="signup-room-label" for="signup-room">{copy.room} <small>({copy.optional})</small></label>
+    <select id="signup-room" name="room" required>
+      <option value="" selected disabled>{copy.select}</option>
+      {Object.entries(copy.rooms).map(([value, label]) => <option value={value}>{label}</option>)}
+    </select>
+    <div class="lead-actions">
+      <button class="lead-button" type="submit">{copy.saveRoom}</button>
+      <button class="lead-skip" type="button" data-skip-room>{copy.skip}</button>
+    </div>
+  </form>
+</div>
+

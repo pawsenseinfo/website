@@ -1,0 +1,96 @@
+---
+import ConceptLayout from '../layouts/ConceptLayout.astro';
+import InquiryForm from './InquiryForm.astro';
+import { investors } from '../content/investors';
+import type { Locale } from '../content/site';
+import { mediaUrl } from '../content/media';
+import { projectEmail } from '../content/site-contact';
+import { formsEnabled } from '../content/release';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = investors[locale];
+---
+<ConceptLayout locale={locale} page="investors" title={text.title} description={text.description}>
+  <div class="brief">
+    <div class="intro">
+      <div class="intro-copy">
+        <h1>{text.heading}</h1>
+        <p>{text.intro}</p>
+        <a class="contact-jump" href={'#' + text.contactId}>{text.contactLink}<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src={mediaUrl('reference-case/studio.webp')} alt={text.photoAlt}
+          width="1600" height="1120" fetchpriority="high" decoding="async" />
+        <figcaption>{text.photoCaption}</figcaption>
+      </figure>
+    </div>
+    <div class="project">
+      {text.project.map(item => (
+        <section>
+          <h2>{item.heading}</h2>
+          <p>{item.body}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+  <section class="testing" aria-labelledby="test-plan">
+    <div class="test-inner">
+      <h2 id="test-plan">{text.testHeading}</h2>
+      <dl>
+        {text.tests.map(item => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="contact-section" id={text.contactId} data-alternate-id={locale === 'tr' ? 'contact' : 'iletisim'} aria-labelledby="inquiry-heading">
+    <div class="inquiry-copy">
+      <h2 id="inquiry-heading">{text.contactHeading}</h2>
+      <p>{text.contactBody}</p>
+      <a class="direct-email" href={`mailto:${projectEmail}`}>{projectEmail}</a>
+    </div>
+    {formsEnabled && <InquiryForm {locale} />}
+  </section>
+</ConceptLayout>
+
+<style>
+  .brief,.test-inner,.contact-section { width:min(1320px,89%); margin-inline:auto; }
+  .intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:center; gap:clamp(2.25rem,6vw,7rem); padding:clamp(2.5rem,6vw,6rem) 0; }
+  h1,h2,dt { margin:0; font-weight:530; }
+  h1 { max-width:13ch; font-size:clamp(3.15rem,5.5vw,6.3rem); line-height:1.02; letter-spacing:-.064em; text-wrap:balance; }
+  h2 { font-size:clamp(1.75rem,2.7vw,3rem); line-height:1.1; letter-spacing:-.052em; text-wrap:balance; }
+  p,dd { max-width:56ch; margin:1rem 0 0; color:#40584d; font-size:clamp(.99rem,1.16vw,1.13rem); line-height:1.6; }
+  .intro-copy p { margin-top:1.45rem; }
+  .contact-jump { display:inline-flex; gap:1rem; align-items:center; min-height:46px; margin-top:1.7rem; padding:10px 19px; border-radius:99px; background:var(--pine); color:#fff; font-size:.93rem; font-weight:560; }
+  .contact-jump:hover { background:#305346; }
+  .direct-email { display:inline-flex; align-items:center; min-height:44px; margin-top:.5rem; font-weight:550; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+  figure { margin:0; }
+  figure img { display:block; width:100%; height:auto; border-radius:4px; }
+  figcaption { margin-top:.55rem; color:#52665a; font-size:.8rem; }
+  .project { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(2rem,7vw,8rem); border-top:1px solid #bfccbf; padding-block:clamp(2.4rem,5.3vw,5.8rem); }
+  .testing { background:var(--pine); color:var(--paper); }
+  .test-inner,.contact-section { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(2rem,8vw,9rem); padding-block:clamp(3rem,6vw,6rem); align-items:start; }
+  .test-inner h2 { max-width:14ch; }
+  dl { margin:0; }
+  dl div { border-top:1px solid #598072; padding-block:1.1rem 1.4rem; }
+  dl div:last-child { padding-bottom:0; }
+  dt { font-size:clamp(1.2rem,1.6vw,1.7rem); line-height:1.2; letter-spacing:-.025em; }
+  dd { margin-top:.45rem; color:#d5dfd6; }
+  @media(max-width:860px) {
+    .intro { gap:1.8rem; }
+    h1 { font-size:clamp(2.8rem,6.5vw,3.8rem); }
+    .test-inner,.contact-section { column-gap:2.1rem; }
+  }
+  @media(max-width:680px) {
+    .intro,.project,.test-inner,.contact-section { grid-template-columns:1fr; }
+    .brief,.test-inner,.contact-section { width:min(100% - 40px,560px); }
+    .intro { padding-top:2rem; }
+    h1 { font-size:clamp(2.8rem,10vw,3.8rem); max-width:100%; }
+    .project { row-gap:2.1rem; }
+    .test-inner h2 { max-width:18ch; }
+  }
+</style>

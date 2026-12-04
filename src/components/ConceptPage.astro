@@ -1,0 +1,13 @@
+---
+import ConceptLayout from '../layouts/ConceptLayout.astro';
+import Hero from './Hero.astro';
+import ProductStory from './ProductStory.astro';
+import { site, type Locale } from '../content/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { title, description } = site[locale];
+---
+<ConceptLayout {locale} page="home" {title} {description}>
+  <Hero {locale} />
+  <ProductStory {locale} />
+</ConceptLayout>

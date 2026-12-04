@@ -1,0 +1,250 @@
+---
+import { story } from '../content/story';
+import { mediaUrl } from '../content/media';
+import { formsEnabled, promotion } from '../content/release';
+import { projectEmail } from '../content/site-contact';
+import PlacementGuide from './PlacementGuide.astro';
+import ProductDetailsExplorer from './ProductDetailsExplorer.astro';
+import SignupForm from './SignupForm.astro';
+
+interface Props { locale: keyof typeof story }
+const { locale } = Astro.props;
+const { how, design, faq, availability } = story[locale];
+const release = promotion[locale];
+const studioMedia = (file: string) => mediaUrl(`reference-case/${file}`);
+const studioPoster = studioMedia(design.views[0].file + '.webp');
+---
+
+<div class="product-story">
+  <section id="nasil" class="story-panel" aria-label={how.label}>
+    <div class="story-wrap editorial-grid">
+      <h2>{how.title}</h2>
+      <div class="steps">
+        {how.steps.map((step, index) => (
+          <details class="step" name="pawsense-step" open={index === 0}>
+            <summary>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span>{step.title}</span><span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <p>{step.description} {step.details && <a class="story-link" href="#cihaz-detaylari">{how.detailsLink}</a>}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PlacementGuide locale={locale} />
+
+  <section id="tasarim" class="design-panel" aria-label={design.label}>
+    <div class="story-wrap product-grid" data-product-design>
+      <div class="design-copy">
+        <h2>{design.title}</h2>
+        <p class="design-description">{design.description}</p>
+        <dl class="specs">
+          {design.specs.map(({ term, value }) => <div><dt>{term}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </div>
+      <figure class="product-figure">
+        <div class="device-stage">
+          <img data-device-image id="product-angle" src={studioPoster} alt={design.views[0].alt}
+            width="1600" height="1120" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <div class="angle-picker" role="group" aria-label={design.viewsLabel}>
+            {design.views.map((view, index) => (
+              <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}
+                aria-controls="product-angle" data-angle data-image={studioMedia(view.file + '.webp')}
+                data-preview-label={view.alt}>{view.name}</button>
+            ))}
+          </div>
+          <button type="button" data-open-film aria-haspopup="dialog" aria-controls="product-film">
+            <span aria-hidden="true">▷</span> {design.film}
+          </button>
+        </figcaption>
+      </figure>
+      <dialog id="product-film" aria-label={design.film}>
+        <button type="button" class="close-film" data-close-film>{design.close}</button>
+        <video controls playsinline preload="none" poster={studioPoster}>
+          <source src={studioMedia('orbit.mp4')} type="video/mp4" />
+        </video>
+      </dialog>
+    </div>
+    <ProductDetailsExplorer locale={locale} />
+  </section>
+
+  <section id="sorular" class="faq-panel" aria-label={faq.label}>
+    <div class="story-wrap editorial-grid">
+      <h2>{faq.title}</h2>
+      <div class="questions">
+        {faq.items.map(({ question, answer, placement }) => (
+          <details class="faq-item" name="pawsense-faq">
+            <summary>{question}<span class="disclosure" aria-hidden="true"></span></summary>
+            <p>{answer} {placement && <a class="story-link" href="#yerlesim">{faq.placementLink}</a>}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id={formsEnabled ? 'kayit' : 'durum'} class="availability" aria-labelledby="availability-heading">
+    <div class="story-wrap availability-inner">
+      <div class="availability-copy">
+        <h2 id="availability-heading">{formsEnabled ? availability.title : release.statusHeading}</h2>
+        <p>{formsEnabled ? availability.text : release.statusBody}</p>
+      </div>
+      {formsEnabled ? <SignupForm {locale} /> : (
+        <div class="release-contact">
+          <p>{release.contact}</p>
+          <a class="story-link" href={'mailto:' + projectEmail}>{projectEmail}</a>
+        </div>
+      )}
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  for (const picker of document.querySelectorAll('[data-product-design]')) {
+    const graphic = picker.querySelector('[data-device-image]');
+    const options = picker.querySelectorAll('[data-angle]');
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        for (const sibling of options) sibling.setAttribute('aria-pressed', String(sibling === option));
+        graphic.src = option.dataset.image;
+        graphic.alt = option.dataset.previewLabel;
+      });
+    }
+    const dialog = picker.querySelector('dialog');
+    const film = dialog.querySelector('video');
+    picker.querySelector('[data-open-film]').addEventListener('click', () => {
+      dialog.showModal();
+      film.play().catch(() => {});
+    });
+    dialog.querySelector('[data-close-film]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      film.pause();
+      film.currentTime = 0;
+    });
+  }
+</script>
+
+<style>
+  .product-story { color: #193b30; background: #f6f4ec; }
+  .product-story :is(h2, p, dl, dd, figure) { margin: 0; }
+  .product-story section { scroll-margin-top: 5rem; }
+  .story-wrap { width: min(1320px, 89%); margin-inline: auto; }
+  .story-panel, .faq-panel { padding-block: clamp(4.5rem, 8vw, 8.5rem); }
+  .editorial-grid, .product-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 9rem);
+    align-items: start;
+  }
+  .product-story h2 {
+    font-family: inherit;
+    font-size: clamp(2.5rem, 5vw, 5.3rem);
+    font-weight: 500;
+    line-height: 1.025;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .step, .faq-item { border-top: 1px solid #b8bcb0; }
+  .step:last-child, .faq-item:last-child { border-bottom: 1px solid #b8bcb0; }
+  summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 550;
+    line-height: 1.25;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .step summary { font-size: clamp(1.15rem, 2.05vw, 2.05rem); letter-spacing: -.045em; }
+  .step-number { color: #526959; font-size: .77rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .disclosure {
+    position: relative;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 1.1rem;
+    margin-left: auto;
+  }
+  .disclosure::before, .disclosure::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.4px;
+    background: currentColor;
+  }
+  .disclosure::after { transform: rotate(90deg); }
+  [open] > summary .disclosure::after { transform: rotate(0); }
+  .step p, .faq-item p, .availability p, .design-description {
+    max-width: 48ch;
+    font-size: clamp(1rem, 1.1vw, 1.16rem);
+    line-height: 1.6;
+  }
+  .step p { padding: 0 1.8rem 1.75rem 2.2rem; color: #42584c; }
+  .product-story :is(summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .design-panel { color: #f6f4ec; background: #193b30; padding-block: clamp(3.75rem, 7vw, 7.5rem); }
+  .product-grid { align-items: center; }
+  .design-description { margin-top: 1.6rem !important; color: #d4dbcd; }
+  .specs { display: grid; margin-top: 2.5rem !important; }
+  .specs div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding-block: .65rem; border-top: 1px solid #587164; font-size: .92rem;
+  }
+  .specs dt { color: #c6d0c1; }
+  .specs dd { text-align: right; color: #f6f4ec; }
+  .device-stage {
+    overflow: hidden; border-radius: 3px;
+    background: #dedad1;
+  }
+  .device-stage img { width: 100%; height: auto; display: block; }
+  figcaption {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    margin-top: .3rem; color: #c5d1c1; font-size: .78rem;
+  }
+  figcaption button, .close-film {
+    min-height: 44px; padding: .3rem 0; border: none; background: transparent;
+    color: #e4f2b5; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  figcaption button span { margin-right: .25rem; }
+  .angle-picker { display: inline-flex; gap: .25rem; align-items: center; }
+  .angle-picker button { padding: .3rem .9rem; border: 1px solid transparent; border-radius: 999px; color: #e5eadf; }
+  .angle-picker button[aria-pressed="true"] { border-color: #91a795; background: #304d3d; }
+  dialog {
+    position: fixed; inset: 0; margin: auto; width: min(850px, 92vw);
+    height: fit-content; max-height: 92vh; padding: 0; background: #16221b;
+    color: #f6f4ec; border: 1px solid #577164; border-radius: 4px;
+  }
+  dialog::backdrop { background: rgba(10,21,16,.8); }
+  dialog video { display: block; width: 100%; max-height: 75vh; }
+  .close-film { display: block; margin-left: auto; padding-inline: 1.2rem; }
+  .faq-item summary { font-size: clamp(1.06rem, 1.45vw, 1.55rem); letter-spacing: -.035em; }
+  .faq-item p { padding: 0 1.65rem 1.5rem 0; color: #42584c; }
+  .story-link { color: #214d3c; text-decoration: underline; text-underline-offset: .19em; }
+  .availability { background: #d9ed9b; color: #193b30; }
+  .availability-inner {
+    padding-block: clamp(3.25rem, 5.1vw, 5.5rem);
+    display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: start;
+    gap: clamp(2rem, 7vw, 7rem);
+  }
+  .availability h2 { font-size: clamp(2.2rem, 3.8vw, 4.25rem); }
+  .availability-copy p { max-width: 45ch; margin-top: 1rem; }
+  .release-contact { align-self: center; }
+  .release-contact p { margin: 0 0 .3rem; }
+  .release-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 730px) {
+    .story-wrap { width: 88%; }
+    .editorial-grid, .product-grid, .availability-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .design-copy { display: contents; }
+    .design-copy h2 { grid-row: 1; }
+    .design-description { grid-row: 2; margin-top: -1rem !important; }
+    .product-figure { grid-row: 3; }
+    .specs { grid-row: 4; margin-top: 0 !important; }
+    .availability-inner { gap: 1.2rem; }
+  }
+</style>

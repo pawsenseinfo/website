@@ -1,0 +1,116 @@
+---
+import { lighting, placement, rooms } from '../content/placement';
+import { mediaUrl } from '../content/media';
+import type { Locale } from '../content/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = placement[locale];
+---
+<section id="yerlesim" class="placement-guide" aria-labelledby="placement-title">
+  <div class="placement-wrap">
+    <header class="placement-head">
+      <h2 id="placement-title">{text.title}</h2>
+      <fieldset class="room-picker">
+        <legend class="sr-only">{text.chooseRoom}</legend>
+        {rooms.map((room, i) => (
+          <label>
+            <input type="radio" name="placement-room" value={room} checked={i === 0} />
+            <span>{text.rooms[room].name}</span>
+          </label>
+        ))}
+      </fieldset>
+    </header>
+    <div class="placement-body">
+      <figure class="room-photograph">
+        <div class="room-images">
+          {rooms.map(room => (
+            <div class="room-visual" data-room={room}>
+              {lighting.map(light => (
+                <img data-light={light} src={mediaUrl(`placement/${room}-${light}.webp`)}
+                  alt={text[light] + '. ' + text.rooms[room].alt}
+                  width="1440" height="900" loading="lazy" decoding="async" />
+              ))}
+            </div>
+          ))}
+        </div>
+      </figure>
+      <aside class="room-notes" aria-labelledby="placement-title">
+        <div class="room-tips" aria-live="polite" aria-atomic="true">
+          {rooms.map(room => (
+            <div class="room-tip" data-room={room}>
+              <h3>{text.rooms[room].heading}</h3>
+              <p>{text.rooms[room].tip}</p>
+            </div>
+          ))}
+        </div>
+        <fieldset class="light-picker">
+          <legend>{text.chooseLight}</legend>
+          <div class="light-options">
+            {lighting.map((light, i) => (
+              <label>
+                <input type="radio" name="placement-light" value={light} checked={i === 0} />
+                <span><i class={'light-icon ' + light} aria-hidden="true"></i>{text[light]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="light-description" aria-live="polite">
+          <p class="night-note">{text.lowLight}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .placement-guide { background: #eeede2; color: var(--pine); }
+  .placement-wrap { width: min(1320px, 89%); margin-inline: auto; padding-block: clamp(3.5rem, 6.3vw, 6.5rem); }
+  .placement-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; }
+  .placement-head h2 { max-width: 13ch; margin: 0; font-size: clamp(2.5rem, 5vw, 5.3rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.025; text-wrap: balance; }
+  .placement-guide fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+  .sr-only, .placement-guide input { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; margin: 0; }
+  .room-picker, .light-options { display: inline-flex; align-items: stretch; }
+  .placement-guide label { position: relative; cursor: pointer; }
+  .room-picker label > span { display: grid; place-items: center; height: 100%; min-height: 44px; padding: .6rem clamp(.45rem, 1.5vw, 1.4rem); border-bottom: 1px solid #a8b3a3; color: #415a4c; font-size: clamp(.86rem, 1.2vw, 1.05rem); font-weight: 520; }
+  .room-picker input:checked + span { color: var(--pine); border-bottom: 3px solid; padding-bottom: calc(.6rem - 2px); font-weight: 680; }
+  .room-picker label:hover > span { background: #e1e5d7; }
+  .placement-guide input:focus-visible + span { outline: 3px solid #3976a2; outline-offset: 3px; }
+  .placement-body { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(15rem, .85fr); align-items: center; gap: clamp(2rem, 5.2vw, 6rem); margin-top: clamp(1.6rem, 3vw, 3.2rem); }
+  .room-photograph { margin: 0; }
+  .room-images { overflow: hidden; background: #e4dfcd; border-radius: 4px; aspect-ratio: 8 / 5; }
+  .room-visual img { display: block; width: 100%; height: auto; }
+  .room-notes { align-self: center; padding-bottom: 1.6rem; }
+  .room-tip h3 { margin: 0; font-size: clamp(1.7rem, 2.55vw, 2.8rem); font-weight: 540; letter-spacing: -.055em; line-height: 1.13; text-wrap: balance; }
+  .room-tip p, .night-note { margin: .95rem 0 0; max-width: 38ch; color: #40564a; line-height: 1.55; }
+  .placement-guide .light-picker { margin-top: 1.75rem; }
+  .light-picker legend { padding: 0; margin-bottom: .4rem; color: #44594b; font-size: .84rem; }
+  .light-options { padding: 3px; border: 1px solid #a5b2a1; border-radius: 30px; }
+  .light-options label > span { min-height: 41px; padding: .5rem .95rem; display: flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 22px; font-size: .88rem; font-weight: 560; }
+  .light-options input:checked + span { background: var(--pine); color: #fffbed; }
+  .light-icon { display: inline-block; flex: 0 0 auto; width: .8rem; height: .8rem; border: 1.4px solid currentColor; border-radius: 50%; }
+  .light-icon.day { background: currentColor; transform: scale(.8); outline: 1px dotted currentColor; outline-offset: 3px; }
+  .light-icon.night { border: 0; box-shadow: inset 4px -2px currentColor; }
+  .night-note { font-size: .87rem; }
+  .room-visual, .room-tip, .room-visual img[data-light="night"], .night-note { display: none; }
+  .placement-guide:has([value="bedroom"]:checked) [data-room="bedroom"],
+  .placement-guide:has([value="study"]:checked) [data-room="study"],
+  .placement-guide:has([value="kitchen"]:checked) [data-room="kitchen"],
+  .placement-guide:has([value="night"]:checked) img[data-light="night"],
+  .placement-guide:has([value="night"]:checked) .night-note { display: block; }
+  .placement-guide:has([value="night"]:checked) img[data-light="day"] { display: none; }
+  @media (max-width: 760px) {
+    .placement-wrap { width: 88%; }
+    .placement-body { grid-template-columns: 1fr; gap: 1.45rem; margin-top: 1.15rem; }
+    .placement-head { display: grid; gap: 1.2rem; }
+    .room-picker label { flex: 1; }
+    .room-picker label > span { white-space: nowrap; }
+    .room-notes { display: flex; flex-direction: column; padding-bottom: 0; }
+    .placement-guide .light-picker { order: -2; margin: 0; }
+    .light-description { order: -1; }
+    .room-tips { margin-top: 1.3rem; }
+  }
+  @media (forced-colors: active) {
+    .light-options input:checked + span { outline: 2px solid Highlight; }
+  }
+</style>

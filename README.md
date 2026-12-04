@@ -1,84 +1,86 @@
-# PawSense sitesi
+# PawSense tanıtım sitesi
 
-Tanıtım + bekleme listesi sitesi. Astro (statik) + Tailwind, Türkçe (`/`) ve İngilizce (`/en/`).
+[pawsense.net](https://pawsense.net/) için Türkçe ve İngilizce tanıtım sitesini bu proje üretir. Site Astro ile derlenir; ana sayfa, yatırımcı sayfası ve gizlilik sayfası iki dilde yayınlanır.
+
+## Klasörler
+
+| Klasör | İçerik |
+| --- | --- |
+| `src/` | Sitenin kaynağı: sayfalar, bileşenler, metinler, stiller |
+| `public/` | Olduğu gibi yayınlanan dosyalar: simgeler, videolar, ürün ve oda görselleri |
+| `server/` | Yerel önizleme sunucusu ve form hizmeti (Python) |
+| `production/` | Görsellerin, tanıtım filminin ve afişin üretim kaynakları (Blender, Python) |
+| `hardware/` | Kasa tasarımı: CAD, belgeler, referans fotoğraflar |
+| `archive/` | Önceki site sürümleri ve eski görseller |
+| `output/` | Üretilen teslim dosyaları: reklam seti, yayın paketi, ekran görüntüleri |
+| `dist/` | `npm run build` çıktısı (yerel önizleme) |
+| `yayin/` | `npm run build:public` çıktısı (yayınlanan site) |
+
+`dist/`, `yayin/` ve `output/` komutlarla yeniden üretilir ve git'e girmez.
 
 ## Yerelde çalıştırma
 
-```
-npm install
+Proje Node.js 24 ve npm ile doğrulandı. Önizleme sunucusu ve üretim betikleri için Python gerekir.
+
+```sh
+npm ci
 npm run dev
 ```
 
-http://localhost:4321 adresinde açılır. Yerelde form gerçek kayıt yapmaz: `astro.config.mjs`
-içindeki sahte uç nokta "tamam" yanıtı verir. Hata durumunu görmek için içinde `fail`
-geçen bir e-posta yazın.
+Site `http://localhost:4322/` adresinde açılır. İngilizce sayfa `/en/`, yatırımcı sayfası `/yatirimci/` ve `/en/investors/`, gizlilik sayfası `/gizlilik/` ve `/en/privacy/` altındadır.
 
-## Nerede ne var
+Geliştirme sunucusunda formları denemek için form hizmetini ikinci terminalde `python -B server/service.py serve --port 4323` ile çalıştırın. `/api` istekleri bu hizmete gider.
 
-| Ne | Nerede |
-|---|---|
-| Tüm metinler | `src/i18n/tr.json`, `src/i18n/en.json` |
-| Renkler, yazı tipleri, ortak stiller | `src/styles/global.css` |
-| Ana sayfa (bölümlerin sırası burada) | `src/components/Home.astro` |
-| Cihaz çizimi (render gelince değişecek) | `src/components/Device.astro` |
-| Oluklu cam panel | `src/components/FlutedGlass.astro` |
-| Üst bölümdeki sahne | `src/components/ProductVisual.astro` |
-| "Nasıl çalışır" canlı gösterimi | `src/components/Demo.astro` |
-| Tam genişlik sahneler | `HeatScene.astro`, `GraphiteScene.astro`, `RoomScene.astro` |
-| Menü ve alt bilgi | `Header.astro`, `Footer.astro` |
-| Form ve doğrulama | `src/components/WaitlistForm.astro` |
-| Kayıt API'si (Brevo) | `functions/api/subscribe.ts` |
-| Gizlilik sayfası | `src/components/Privacy.astro`; metni i18n dosyalarındaki `privacy` anahtarında |
-| Bulunamayan sayfa | `src/pages/404.astro` |
-| Paylaşım görseli ve telefon simgesi | `scripts/og.mjs` → `public/og.png`, `public/apple-touch-icon.png` |
+## Değişikliği nerede yapmalıyım?
 
-## Bir şeyi değiştirirken
+| Değişiklik | Kaynak |
+| --- | --- |
+| Sayfa adresleri | `src/pages/` |
+| Ortak belge yapısı, üst ve alt menü | `src/layouts/ConceptLayout.astro`, `src/components/Header.astro`, `src/components/Footer.astro` |
+| Ana sayfa | `src/components/ConceptPage.astro` ve çağırdığı bileşenler |
+| Yatırımcı ve gizlilik sayfaları | `src/components/InvestorPage.astro`, `src/components/PrivacyPage.astro` |
+| Türkçe ve İngilizce metinler | `src/content/` |
+| Ekibin kamuya açık e-posta adresi | `src/content/site-contact.ts` |
+| Oda rehberi | `src/components/PlacementGuide.astro`, `src/content/placement.ts` |
+| Yakın plan ürün incelemesi | `src/components/ProductDetailsExplorer.astro`, `src/content/product-details.ts` |
+| Stiller | `src/styles/` |
+| Yazı tipleri ve lisansları | `src/assets/fonts/` |
+| Videolar ve görseller | `public/media/` |
 
-- **Üst başlık** iki satır olarak tutulur (`hero.titleLines`). Yazı boyutu, en uzun satır
-  sütuna tam sığacak şekilde `hero.fit` sayısıyla ayarlanır. Satırları değiştirirseniz
-  sayfaya bakın: başlık sütundan taşıyorsa `hero.fit` değerini küçültün, sağında boşluk
-  kalıyorsa büyütün.
-- **Yol haritası** aşamaları `road.stages` içindedir. Işıklı cam bant, ilk iki aşamayı
-  kaplayacak şekilde ayarlıdır; ilerleme değişirse `Home.astro` içindeki `.progress-dim`
-  yüzdelerini de güncelleyin.
-- **Cihaz çizimi** `Device.astro` içindedir ve iki yerde kullanılır. Paylaşım görselindeki
-  cihaz bunun elle kopyasıdır; çizim değişirse `scripts/og.mjs` dosyasını da güncelleyip
-  `npm run og` çalıştırın.
-- **Menüdeki bölüm bağlantıları** `nav.links` içindedir; her biri `Home.astro` içindeki bir
-  bölümün `id` değerine gider.
+## Derleme ve yayın
 
-## Tasarım kuralları
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run build` | Formları açık yerel önizlemeyi `dist/` altında üretir |
+| `npm run preview` | `dist/` klasörünü ve form hizmetini `http://127.0.0.1:4322/` adresinde açar |
+| `npm run build:public` | Herkese açık siteyi `yayin/` altında üretir |
+| `npm test` | Form hizmetinin testlerini çalıştırır |
 
-Bu kurallar araştırmaya dayanıyor; yeni bölüm eklerken de uyun.
+Herkese açık sürüm kanonik alan adını, dil bağlantılarını ve paylaşım görselini içerir; ziyaretçiler ekibe e-posta ile ulaşır. Haber listesi ve iletişim formları yalnız yerel önizlemede açıktır. Arama motorlarına verilen `noindex` yönergesi de yerel önizlemeye özgüdür.
 
-- **Kaydırınca beliren içerik hızlıdır ve azdır.** Belirme 0,4 saniye sürer, sıralı öğelerde
-  en çok 0,1 saniye gecikme olur. Başlıklar ve metin listeleri hiç gizlenmez, telefonda
-  belirme tamamen kapalıdır. Kullanıcı testlerinde 0,5 saniyeyi aşan belirmede insanlar
-  içeriği görmeden kaydırıp geçiyor
-  ([NN/g, Scroll Fading 101](https://www.nngroup.com/articles/scroll-fading-101/)).
-- **Karşılaştırma tablosu telefonda yana kayar;** satır adları ve PawSense sütunu yerinde
-  kalır ([NN/g, Mobile Tables](https://www.nngroup.com/articles/mobile-tables/)).
-- **Dokunulan her öğe en az 44 piksel yüksekliğindedir**
-  ([WCAG 2.2, hedef boyutu](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
-- **Yazı saf beyaz değildir** (`--color-ink`); koyu zeminde saf beyaz gözü yorar.
-- **Paragraf satırları 75 karakteri geçmez;** uzun metinlere `max-w-[38rem]` verin.
+Hetzner üzerindeki site güncelleneceği zaman `yayin/` klasörünün içeriği dağıtılır. Komutlar yalnızca yerel çıktıyı oluşturur.
 
-## Yayın (Cloudflare Pages)
+İleride canlı formlar açılacaksa form hizmetini yapılandırın ve derleme ortamında `PUBLIC_PAWSENSE_FORMS=enabled` ayarlayın. Formlar için veri sorumlusunun kamuya açıklanacak kimliği `PUBLIC_PAWSENSE_DATA_CONTROLLER` ile belirtilir. [Form hizmetinin kılavuzu](server/README.md)
 
-1. Depoyu GitHub'a gönderin, Cloudflare Pages'te yeni proje açıp depoyu bağlayın.
-2. Build command: `npm run build`, output directory: `dist`.
-   `functions/` klasörü kendiliğinden Pages Function olarak yayınlanır.
-3. Settings > Environment variables altına `.env.example` içindeki değerleri girin:
-   - `BREVO_API_KEY`, `BREVO_LIST_ID`: zorunlu. Yoksa form "kaydınız alınamadı" der.
-   - `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL`: çift onay için, isteğe bağlı.
-   - `SITE_URL`: gerçek alan adı (canonical, hreflang ve paylaşım görseli adresi için).
-4. Brevo'da kişilere `LANGUAGE` ve `CONSENT_AT` adında iki metin özelliği (attribute) ekleyin.
+## Görsellerin ve filmin üretimi
 
-## Yayından önce
+Sitedeki oynatıcı `public/media/pawsense-threshold.mp4` dosyasını ve aynı adlı `.webp` kapak görselini kullanır. Tanıtım videosunun kaynak sahneleri ve kurgusu `production/introduction/` klasöründedir.
 
-- [ ] Gizlilik metnindeki `[...]` alanlarını doldurun, metni bir hukukçuya okutun, "Taslak" uyarısını kaldırın.
-- [ ] Siteye bir ölçüm (analitik) aracı eklerseniz gizlilik metnindeki "ölçüm aracı içermez" cümlesini güncelleyin.
-- [ ] `SITE_URL` değerini gerçek alan adıyla girin.
-- [ ] Gerçek Brevo anahtarıyla bir kayıt deneyin.
-- [ ] Başlık ya da cihaz çizimi değiştiyse paylaşım görselini yeniden üretin: `npm run og`.
-- [ ] Ürün render'ı hazırsa `Device.astro` içeriğini değiştirin ve "Konsept çizim" notlarını kaldırın (`visual.caption`, `inside.figNote`).
+Onaylanan fildişi kasanın ana görseli, çapraz ve önden görünüşleri, detay fotoğrafları ve dönüş videosu `public/media/reference-case/` klasöründedir.
+
+Stüdyo fotoğrafları ve reklam filmindeki ürün çekimleri aynı Blender dosyasını kullanır. `production/device/reference/approved-case.blend` içindeki pati ve yazı kullanıcının seçtiği üst görünüşe göre hizalanmıştır. Fotoğrafların kadrajı ve ışıkları `production/device/approved_studio.py`, reklamın ürün çekimleri `production/introduction/approved_shots.py` içindedir.
+
+Masaüstü ve mobil açılış karelerinin tam çözünürlüklü kaynakları `production/device/photography/` altında tutulur. Bu kareler için onaylı kasanın Blender görüntüleri ImageGen'e referans olarak verildi. Beş stüdyo ve detay görseli ile dönüş videosu doğrudan aynı 3B sahneden alınır. Doku ve ışık kaynakları `production/materials/README.md`, dik yerleşimli açılış ve oda karelerinin üretim girdileri `production/campaign/dik-yerlesim.md` içindedir.
+
+Üç odanın gündüz ve akşam görüntülerinin tam boy kaynakları `production/placement/photography/`, web sürümleri `public/media/placement/` altındadır.
+
+Türkçe afişin düzeni `production/campaign/afis.html` dosyasındadır. Python Playwright ve Chromium yüklüyken `python production/campaign/export_poster.py` komutu dikey görselden 1080 × 1350 piksellik afişi üretir. `python production/campaign/pack_campaign.py` afişi, iki videoyu, yedi ürün görselini ve altı oda görselini `output/campaign/dik-yerlesim/PawSense-reklam-seti.zip` altında toplar. Tam çözünürlüklü Blender karelerinden paket üretmek için `--masters` ile PNG klasörünü verin.
+
+## Arşiv
+
+| Klasör | İçerik |
+| --- | --- |
+| `archive/illustrated-site/` | SVG çizimli önceki tanıtım sitesi. Klasörün içinde `npm run dev` ile açılır; bağımlılıkları proje kökündeki `node_modules/` klasöründen kullanır. |
+| `archive/astro-prototype/` | İlk Astro prototipi, kendi bağımlılık listesi ve çalıştırma talimatlarıyla |
+| `archive/original-design/` | Arkadaşınızın gönderdiği özgün HTML |
+| `archive/concept-media/` | Önceki kasa ve renk çalışmalarının sunum dosyaları |

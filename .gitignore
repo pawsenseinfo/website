@@ -1,6 +1,14 @@
 node_modules/
 dist/
+yayin/
+output/
 .astro/
+__pycache__/
 .env
 .dev.vars
 .wrangler/
+
+# Yalnızca bu bilgisayarda tutulur; site deposuna girmez
+production/
+hardware/
+archive/

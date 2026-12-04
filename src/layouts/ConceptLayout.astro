@@ -1,0 +1,77 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { routes, type Page } from '../content/routes';
+import { site, type Locale } from '../content/site';
+import { projectEmail } from '../content/site-contact';
+import '../styles/site.css';
+
+interface Props { locale: Locale; page: Page; title: string; description: string }
+const { locale, page, title, description } = Astro.props;
+const publicBuild = import.meta.env.MODE === 'launch';
+const origin = Astro.site!;
+const canonical = new URL(routes[page][locale], origin);
+const cover = new URL('/media/pawsense-paylasim.jpg', origin);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', origin).href,
+      url: origin.href,
+      name: 'PawSense',
+      inLanguage: ['tr', 'en'],
+      publisher: { '@id': new URL('/#organization', origin).href },
+    },
+    {
+      '@type': 'Organization',
+      '@id': new URL('/#organization', origin).href,
+      name: 'PawSense',
+      url: origin.href,
+      email: projectEmail,
+      logo: new URL('/apple-touch-icon.png', origin).href,
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!publicBuild && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="theme-color" content="#f6f4ec" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/pati.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(['tr','en'] as const).map(lang => <link rel="alternate" hreflang={lang} href={new URL(routes[page][lang], origin)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(routes[page].tr, origin)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PawSense" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:image" content={cover.href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site[locale].alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {publicBuild && page === 'home' && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    )}
+  </head>
+  <body>
+    <Header {locale} {page} />
+    <main><slot /></main>
+    <Footer {locale} />
+    <script>
+      import { formsEnabled } from '../content/release';
+      if (formsEnabled) void import('../scripts/lead-forms');
+    </script>
+  </body>
+</html>

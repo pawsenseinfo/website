@@ -1,0 +1,48 @@
+---
+import ConceptLayout from '../layouts/ConceptLayout.astro';
+import InquiryForm from './InquiryForm.astro';
+import { privacy } from '../content/privacy';
+import { projectEmail } from '../content/site-contact';
+import { formsEnabled, promotion } from '../content/release';
+import type { Locale } from '../content/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = privacy[locale];
+const release = promotion[locale];
+const title = formsEnabled ? t.title : release.privacyTitle;
+const intro = formsEnabled ? t.intro : release.privacyIntro;
+const controller = import.meta.env.PUBLIC_PAWSENSE_DATA_CONTROLLER?.trim();
+---
+<ConceptLayout {locale} page="privacy" title={title + ' · PawSense'} description={intro}>
+  <article class="privacy-page">
+    <header><h1>{title}</h1><p>{intro}</p></header>
+    {formsEnabled ? <Fragment>
+    <section><h2>{t.operator}</h2><p>{t.identity}</p>
+      {controller && <p><strong>{t.controller}</strong> {controller}</p>}
+      <a href={'mailto:' + projectEmail}>{projectEmail}</a>
+    </section>
+    {t.sections.map((item,i) => <section>
+      <h2>{item.heading}</h2><p>{item.body}</p>
+      {i === 2 && <p>{import.meta.env.MODE === 'launch' ? t.location : t.preview}</p>}
+    </section>)}
+    <section><h2>{t.rights}</h2><p>{t.rightsBody}</p></section>
+    <section id="basvuru"><h2>{t.contact}</h2><InquiryForm {locale} purpose="privacy" /></section>
+    </Fragment> : (
+      <section>
+        <h2>{release.emailHeading}</h2>
+        <p>{release.emailBody}</p>
+        <a href={'mailto:' + projectEmail}>{projectEmail}</a>
+      </section>
+    )}
+  </article>
+</ConceptLayout>
+<style>
+  .privacy-page { width:min(89%,740px); margin:clamp(3rem,8vw,8rem) auto; }
+  header { margin-bottom:clamp(2.5rem,5vw,4.5rem); }
+  h1 { font-size:clamp(2.6rem,6vw,5.4rem); line-height:1.01; letter-spacing:-.065em; font-weight:560; margin:0 0 1.3rem; }
+  header p { font-size:clamp(1.1rem,2vw,1.35rem); }
+  section { border-top:1px solid #cbd1c6; padding:1.55rem 0; }
+  h2 { font-size:clamp(1.3rem,2.4vw,1.7rem); line-height:1.2; letter-spacing:-.045em; margin:0 0 .75rem; }
+  p { margin:0 0 .75rem; color:#42584a; line-height:1.65; }
+  a { text-decoration:underline; text-underline-offset:.2em; }
+</style>

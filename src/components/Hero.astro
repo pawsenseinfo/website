@@ -1,0 +1,97 @@
+---
+import { site, type Locale } from '../content/site';
+import { mediaUrl } from '../content/media';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = site[locale];
+const videoSrc = mediaUrl('pawsense-threshold.mp4');
+---
+<section class="opening" aria-labelledby="opening-title">
+  <picture class="room">
+    <source media="(max-width: 600px)" srcset={mediaUrl('reference-case/portrait.webp')} width="1122" height="1402" />
+    <img src={mediaUrl('reference-case/hero.webp')} width="1672" height="941" alt={text.alt} fetchpriority="high" />
+  </picture>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="message">
+    <h1 id="opening-title">{text.headline.map(line => <span>{line}</span>)}</h1>
+    <p>{text.intro}</p>
+    <div class="hero-actions">
+      <a class="discover" href="#nasil">{text.explore}</a>
+      <a class="play" href={videoSrc} data-open-room-film aria-haspopup="dialog" aria-controls="room-film"><span class="disc" aria-hidden="true"><i></i></span><span class="film-label">{text.film}<small>{text.filmLabel}</small></span></a>
+    </div>
+  </div>
+</section>
+<dialog id="room-film" aria-labelledby="film-title">
+  <div class="film-head">
+    <h2 id="film-title">{text.filmTitle}</h2>
+    <form method="dialog"><button aria-label={text.dismiss} autofocus>×</button></form>
+  </div>
+  <video controls playsinline preload="none" poster={mediaUrl('pawsense-threshold.webp')} aria-label={text.filmAlt} aria-describedby="film-note">
+    <source src={videoSrc} type="video/mp4" />
+  </video>
+  <p class="film-note" id="film-note">{text.filmNote}</p>
+</dialog>
+
+<script>
+  const film = document.querySelector<HTMLDialogElement>('#room-film');
+  const player = film?.querySelector('video');
+  document.querySelector('[data-open-room-film]')?.addEventListener('click', event => {
+    if (!film || !player || !film.showModal) return;
+    event.preventDefault();
+    film.showModal();
+    player.play().catch(() => {});
+  });
+  film?.addEventListener('close', () => {
+    if (player) { player.pause(); player.currentTime = 0; }
+  });
+  film?.addEventListener('click', event => { if (event.target === film) film.close(); });
+</script>
+
+<style>
+  .opening { isolation:isolate; position:relative; min-height:550px; height:min(78svh,790px); max-width:1800px; margin:0 auto; overflow:hidden; display:flex; align-items:flex-end; color:#fffdf3; background:#39463b; }
+  .room,.shade { position:absolute; inset:0; width:100%; height:100%; }
+  .room { display:block; z-index:-2; }
+  .room img { display:block; width:100%; height:100%; object-fit:cover; object-position:72% 55%; }
+  .shade { z-index:-1; background:linear-gradient(90deg,rgba(16,23,18,.49),rgba(16,23,18,.30) 32%,transparent 64%); }
+  .message { width:min(100% - 48px,1580px); margin:0 auto; padding:40px clamp(0px,3.6vw,64px) clamp(55px,8vh,108px); }
+  h1 { margin:0 0 22px; font:560 clamp(4.15rem,6.8vw,8rem)/.98 Inter,Arial,sans-serif; letter-spacing:-.072em; }
+  h1 span { display:block; }
+  @media(min-width:901px) {
+    :global(html[lang="en"]) h1 span { max-width:46vw; text-wrap:balance; }
+  }
+  p { max-width:39ch; margin:0; color:#fafbf4; font-size:clamp(1rem,1.2vw,1.22rem); line-height:1.53; font-weight:450; }
+  .hero-actions { margin-top:27px; display:flex; flex-wrap:wrap; align-items:center; gap:23px; }
+  .discover,.play { display:inline-flex; align-items:center; justify-content:center; font-size:.92rem; line-height:1.2; font-weight:590; }
+  .discover { min-height:47px; border-radius:99px; padding:14px 22px; color:#172e22; background:var(--leaf); }
+  .discover:hover { background:#eef6c6; }
+  .play { gap:10px; min-height:46px; color:inherit; }
+  .film-label { display:grid; gap:3px; }
+  .film-label small { font-weight:430; font-size:.77rem; }
+  .film-note { color:#e2eadc; max-width:none; margin:0; font-size:.88rem; padding:12px 20px 15px; }
+  .disc { width:33px; height:33px; border-radius:50%; border:1px solid #ffffffa6; display:grid; place-items:center; }
+  .play:hover .disc { background:#ffffff30; }
+  .disc i { display:block; width:0; height:0; margin-left:3px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid currentColor; }
+  dialog { border:0; padding:0; width:min(100% - 28px,960px); max-height:90svh; background:#17291f; color:white; border-radius:14px; box-shadow:0 28px 90px #0006; }
+  dialog::backdrop { background:#101a15bd; }
+  .film-head { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:10px 13px 10px 20px; }
+  .film-head h2 { font:550 1.03rem/1.3 Inter,Arial,sans-serif; margin:0; }
+  .film-head button { border:1px solid #adb9ae7a; color:white; background:none; border-radius:50%; width:36px; height:36px; cursor:pointer; font-size:1.4rem; line-height:1; }
+  video { display:block; width:100%; max-height:72svh; object-fit:contain; }
+  @media(max-width:900px) {
+    .opening { display:block; height:auto; min-height:0; color:var(--pine); background:var(--paper); }
+    .room { position:relative; height:clamp(210px,66vw,380px); }
+    .room img { object-position:76% 58%; }
+    .shade { display:none; }
+    .message { width:100%; padding:25px 22px 32px; }
+    h1 { font-size:clamp(3.05rem,11.3vw,5rem); margin-bottom:14px; }
+    p { color:#3b5245; font-size:1rem; }
+    .hero-actions { gap:18px; margin-top:18px; }
+    .disc { border-color:#6e8273; }
+    .play:hover .disc { background:#d4dfc8; }
+  }
+  @media(max-width:600px) {
+    .room { height:clamp(255px,84vw,455px); }
+    .room img { object-position:50% 73%; }
+  }
+  @media(max-width:359px) { .message { padding-inline:15px; } .hero-actions { gap:10px; } }
+</style>

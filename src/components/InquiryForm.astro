@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../content/site';
+import { forms } from '../content/forms';
+import '../styles/lead-forms.css';
+
+interface Props { locale: Locale; purpose?: 'privacy' | 'partnership' }
+const { locale, purpose = 'partnership' } = Astro.props;
+const copy = forms[locale];
+---
+<div class="lead-panel" data-lead-panel={locale}>
+  <form method="post" action="/api/contact" class="lead-form" data-kind="contact" aria-label={copy.sendMessage}>
+    <input type="hidden" name="lang" value={locale} />
+    <input type="hidden" name="purpose" value={purpose} />
+    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
+    <label for="inquiry-email">{copy.email}</label>
+    <input id="inquiry-email" name="email" type="email" required autocomplete="email" maxlength="254" />
+    <label for="inquiry-message">{copy.message}</label>
+    <textarea id="inquiry-message" name="message" rows="4" minlength="5" maxlength="3000" required></textarea>
+    <p class="lead-purpose">{copy.contactUse}</p>
+    <div class="lead-actions">
+      <button class="lead-button" type="submit">{copy.sendMessage}</button>
+      {purpose === 'partnership' && (
+        <a class="lead-privacy" href={locale === 'tr' ? '/gizlilik/' : '/en/privacy/'}>{copy.privacy}</a>
+      )}
+    </div>
+  </form>
+  <p class="lead-status" data-lead-status role="status" aria-atomic="true" tabindex="-1"></p>
+</div>
+
