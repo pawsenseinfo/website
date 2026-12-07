@@ -68,7 +68,7 @@ const structuredData = {
   <body>
     <Header {locale} {page} />
     <main><slot /></main>
-    <Footer {locale} />
+    <Footer {locale} {page} />
     <script>
       import { formsEnabled } from '../content/release';
       if (formsEnabled) void import('../scripts/lead-forms');

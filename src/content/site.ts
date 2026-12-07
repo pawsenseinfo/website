@@ -13,6 +13,11 @@ export const site = {
     alt: 'Kapı yanındaki alçak ahşap sekinin üzerinde dik duran PawSense. Mavi halkalı verici kapıdaki geçiş yoluna bakıyor.',
     filmAlt: 'Bir tekir kapıya yaklaşır. Eşiğe dönük, dik duran PawSense ve mavi halkalı ultrasonik vericisi görünür. Kedi dönüp avluya çıkar.',
     backToTop: 'Başa dön', concept: 'Ürün konsepti',
+    footer: {
+      nav: 'Alt menü', explore: 'Keşfet', whyLong: 'Neden PawSense?', help: 'Yardım', about: 'Hakkında',
+      investors: 'Yatırımcı ve iş birlikleri', privacy: 'Gizlilik', email: 'E-posta gönder', languageShort: 'EN',
+      rights: 'Tüm hakları saklıdır.',
+    },
   },
   en: {
     title: 'PawSense | Ultrasonic room guard for cats and dogs',
@@ -26,5 +31,10 @@ export const site = {
     alt: 'PawSense stands upright on a low wooden bench by the door. Its blue-ringed emitter faces across the path through the doorway.',
     filmAlt: 'A tabby approaches the doorway. PawSense stands upright facing the threshold. A close-up shows its blue-ringed ultrasonic emitter before the cat turns back into the courtyard.',
     backToTop: 'Back to top', concept: 'Product concept',
+    footer: {
+      nav: 'Footer', explore: 'Explore', whyLong: 'Why PawSense?', help: 'Help', about: 'About',
+      investors: 'Investors and partnerships', privacy: 'Privacy', email: 'Send an email', languageShort: 'TR',
+      rights: 'All rights reserved.',
+    },
   },
 } as const;
