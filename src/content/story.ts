@@ -17,13 +17,14 @@ const tr = {
     views: [
       { file: 'studio', name: 'Çaprazdan', alt: 'PawSense ahşap konsolda dik duruyor. Sağdaki mavi halkalı verici kapı eşiğine dönük.' },
       { file: 'top', name: 'Önden', alt: 'Dik duran PawSense’in ön yüzünde sağda verici, solda kamera ve sol altta kapağa işlenmiş pati ile PawSense yazısı görülüyor.' },
+      { file: 't40', name: 'Verici', alt: 'Dik duran ön panelde konik yuva, mavi çeper ve metal örgülü verici yüzeyi.' },
     ],
     film: 'Kasayı farklı açılardan gör',
     close: 'Kapat',
     specs: [
       { term: 'Besleme', value: '5 V / USB-C' },
       { term: 'Görüntü', value: 'Cihaz üzerinde işleme' },
-      { term: 'Ses çıkışı', value: '40 kHz T40 ultrasonik verici' },
+      { term: 'Uyarı sesi', value: 'İnsan kulağının duymadığı ultrasonik ses' },
       { term: 'Yüzey', value: 'Mat plastik' },
     ],
   },
@@ -64,13 +65,14 @@ const en: typeof tr = {
     views: [
       { file: 'studio', name: 'Three-quarter', alt: 'PawSense standing upright on the wooden console, with the blue-ringed emitter aimed towards the doorway.' },
       { file: 'top', name: 'Front', alt: 'The upright front face of PawSense, with the emitter on the right, the camera on the left and the engraved paw and name below.' },
+      { file: 't40', name: 'Emitter', alt: 'The upright front panel with a tapered recess, blue ring and woven metal emitter face.' },
     ],
     film: 'View the housing from different angles',
     close: 'Close',
     specs: [
       { term: 'Power', value: '5 V / USB-C' },
       { term: 'Vision', value: 'On-device processing' },
-      { term: 'Sound output', value: '40 kHz T40 ultrasonic emitter' },
+      { term: 'Cue', value: 'Ultrasonic sound people can’t hear' },
       { term: 'Finish', value: 'Matte plastic' },
     ],
   },

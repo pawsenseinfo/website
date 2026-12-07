@@ -10,6 +10,7 @@ const text = site[locale];
 const cta = formsEnabled ? text.registration : promotion[locale].status;
 const shortCta = formsEnabled ? (locale === 'tr' ? 'Haber al' : 'Get updates') : promotion[locale].shortStatus;
 const links = [
+  { hash: 'neden', label: text.why },
   { hash: 'nasil', label: text.how },
   { hash: 'yerlesim', label: text.placement },
   { hash: 'tasarim', label: text.design },
@@ -90,7 +91,7 @@ const other = locale === 'tr' ? 'en' : 'tr';
     .registration { padding:9px 10px; white-space:nowrap; }
     .mobile-menu summary { width:27px; }
   }
-  @media(max-width:359px) {
+  @media(max-width:374px) {
     .cta-full { display:none; }
     .cta-short { display:inline; }
     .mast { padding-inline:12px; }

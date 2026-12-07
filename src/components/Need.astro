@@ -1,0 +1,179 @@
+---
+import { need } from '../content/need';
+import type { Locale } from '../content/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { moments, remedies } = need[locale];
+---
+<section id="neden" class="moments" aria-labelledby="moments-title">
+  <div class="need-wrap moments-grid">
+    <div class="moments-intro">
+      <h2 id="moments-title">{moments.title}</h2>
+      <p>{moments.lead}</p>
+    </div>
+    <ol class="day">
+      {moments.items.map(item => (
+        <li>
+          <time datetime={item.time}>{item.time}</time>
+          <div>
+            <h3>{item.room}</h3>
+            <p>{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="remedies" aria-labelledby="remedies-title">
+  <div class="need-wrap">
+    <h2 id="remedies-title">{remedies.title}</h2>
+    <ul class="doors">
+      {remedies.items.map(item => (
+        <li class={'door door-' + item.id}>
+          <svg viewBox="0 0 200 262" aria-hidden="true" focusable="false">
+            {item.id === 'pawsense' && <polygon class="spill" points="46,230 154,230 192,258 8,258" />}
+            <line class="floor" x1="6" y1="230" x2="194" y2="230" />
+            {item.id === 'closed' ? (
+              <>
+                <rect class="leaf" x="46" y="26" width="108" height="204" />
+                <circle class="knob" cx="140" cy="134" r="4.5" />
+                <path class="scratch" d="M92 186l-7 30M103 184l-7 32M114 186l-7 30" />
+              </>
+            ) : (
+              <>
+                <rect class="opening" x="46" y="26" width="108" height="204" />
+                <polygon class="leaf" points="46,26 76,42 76,248 46,230" />
+              </>
+            )}
+            <rect class="frame" x="40" y="20" width="120" height="210" />
+            {item.id === 'gate' && (
+              <>
+                <path class="gate" d="M80 166H154M80 228H154M92 166V228M104 166V228M116 166V228M128 166V228M140 166V228" />
+                <path class="leap" d="M22 218Q112 84 184 214" />
+                <path class="leap-tip" d="M171 208l13 6 1-14" />
+              </>
+            )}
+            {item.id === 'spray' && (
+              <path class="fumes" d="M96 214c-8-10 8-16 0-26s8-16 0-26M116 214c-8-10 8-16 0-26s8-16 0-26M136 214c-8-10 8-16 0-26s8-16 0-26" />
+            )}
+            {item.id === 'pawsense' && (
+              <>
+                <g class="waves">
+                  <path class="wave" d="M160 196a20 20 0 0 0 0 30" />
+                  <path class="wave" d="M148 186a34 34 0 0 0 0 50" />
+                  <path class="wave" d="M136 176a48 48 0 0 0 0 70" />
+                </g>
+                <rect class="device" x="166" y="194" width="20" height="36" rx="3" />
+                <circle class="emitter" cx="176" cy="206" r="4.5" />
+              </>
+            )}
+          </svg>
+          <h3>{item.name}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .need-wrap { width: min(1320px, 89%); margin-inline: auto; }
+  :is(.moments, .remedies) :is(h2, h3, p, ol, ul) { margin: 0; padding: 0; }
+  :is(.moments, .remedies) h2 {
+    font-size: clamp(2.5rem, 5vw, 5.3rem);
+    font-weight: 500;
+    line-height: 1.025;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  :is(.moments, .remedies) { scroll-margin-top: 5rem; }
+
+  .moments { background: var(--pine); color: #f6f4ec; padding-block: clamp(4.5rem, 8vw, 8.5rem); }
+  .moments-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 9rem);
+    align-items: start;
+  }
+  .moments-intro { position: sticky; top: 6.5rem; }
+  .moments-intro p { max-width: 38ch; margin-top: 1.6rem; color: #d4dbcd; font-size: clamp(1rem, 1.1vw, 1.16rem); line-height: 1.6; }
+  .day { list-style: none; }
+  .day li {
+    display: grid;
+    grid-template-columns: clamp(5.4rem, 9.5vw, 9.5rem) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: baseline;
+    padding-block: clamp(1.3rem, 2.2vw, 2.1rem);
+    border-top: 1px solid #47635a;
+  }
+  .day li:last-child { border-bottom: 1px solid #47635a; }
+  .day time {
+    color: var(--leaf);
+    font-size: clamp(1.9rem, 3.4vw, 3.5rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.055em;
+    line-height: 1;
+  }
+  .day h3 { color: #b9c7b6; font-size: .9rem; font-weight: 550; }
+  .day p { max-width: 36ch; margin-top: .35rem; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.35; letter-spacing: -.02em; }
+  .day li:last-child p { color: var(--leaf); }
+
+  .remedies { background: #e7dfcb; color: var(--pine); padding-block: clamp(4.5rem, 8vw, 8.5rem); }
+  .remedies h2 { max-width: 15ch; }
+  .remedies .doors {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.4vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+    list-style: none;
+  }
+  .door svg { display: block; width: min(100%, 13rem); height: auto; margin-bottom: 1.5rem; overflow: visible; }
+  .door h3 { font-size: clamp(1.2rem, 1.7vw, 1.75rem); font-weight: 550; letter-spacing: -.04em; line-height: 1.15; }
+  .door p { max-width: 30ch; margin-top: .6rem; color: #44594b; line-height: 1.55; }
+  .door-pawsense p { color: var(--pine); }
+
+  .door :is(.frame, .floor, .gate, .leap, .leap-tip, .fumes, .scratch, .wave) {
+    fill: none; stroke: var(--pine); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .door .leaf { fill: var(--pine); }
+  .door .knob { fill: #e7dfcb; }
+  .door .scratch { stroke: #e7dfcb; stroke-width: 2.5; }
+  .door .opening { fill: #d3c9b0; }
+  .door-pawsense .opening { fill: #fbf8ec; }
+  .door .gate { stroke-width: 2.5; }
+  .door :is(.leap, .fumes) { stroke-width: 2.5; stroke-dasharray: 1 8; }
+  .door .leap-tip { stroke-width: 2.5; }
+  .door .spill { fill: var(--leaf); }
+  .door .device { fill: #f6f0e1; stroke: var(--pine); stroke-width: 2.5; }
+  .door .emitter { fill: none; stroke: #2f72b3; stroke-width: 3; }
+  .door .wave { stroke: #2f72b3; stroke-width: 2.5; animation: cue 3.2s ease-out infinite; }
+  .door .wave:nth-child(2) { animation-delay: .28s; }
+  .door .wave:nth-child(3) { animation-delay: .56s; }
+  @keyframes cue {
+    0%, 12% { opacity: 0; }
+    28%, 46% { opacity: 1; }
+    70%, 100% { opacity: 0; }
+  }
+
+  @media (max-width: 980px) {
+    .remedies .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+  }
+  @media (max-width: 730px) {
+    .need-wrap { width: 88%; }
+    .moments-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .moments-intro { position: static; }
+    .moments-intro p { margin-top: 1.1rem; }
+  }
+  @media (max-width: 520px) {
+    .remedies .doors { grid-template-columns: 1fr; row-gap: 2.2rem; }
+    .door { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.3rem; align-items: start; }
+    .door svg { grid-row: span 2; margin: 0; }
+    .door h3 { align-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door .wave { animation: none; opacity: 1; }
+  }
+</style>

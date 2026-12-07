@@ -40,7 +40,9 @@ const text = placement[locale];
           {rooms.map(room => (
             <div class="room-tip" data-room={room}>
               <h3>{text.rooms[room].heading}</h3>
-              <p>{text.rooms[room].tip}</p>
+              <p>{text.rooms[room].story}</p>
+              <h4>{text.placeLabel}</h4>
+              <p class="place-tip">{text.rooms[room].tip}</p>
             </div>
           ))}
         </div>
@@ -67,7 +69,7 @@ const text = placement[locale];
   .placement-guide { background: #eeede2; color: var(--pine); }
   .placement-wrap { width: min(1320px, 89%); margin-inline: auto; padding-block: clamp(3.5rem, 6.3vw, 6.5rem); }
   .placement-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; }
-  .placement-head h2 { max-width: 13ch; margin: 0; font-size: clamp(2.5rem, 5vw, 5.3rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.025; text-wrap: balance; }
+  .placement-head h2 { max-width: 14ch; margin: 0; font-size: clamp(2.5rem, 5vw, 5.3rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.025; text-wrap: balance; }
   .placement-guide fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
   .sr-only, .placement-guide input { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; margin: 0; }
   .room-picker, .light-options { display: inline-flex; align-items: stretch; }
@@ -83,6 +85,8 @@ const text = placement[locale];
   .room-notes { align-self: center; padding-bottom: 1.6rem; }
   .room-tip h3 { margin: 0; font-size: clamp(1.7rem, 2.55vw, 2.8rem); font-weight: 540; letter-spacing: -.055em; line-height: 1.13; text-wrap: balance; }
   .room-tip p, .night-note { margin: .95rem 0 0; max-width: 38ch; color: #40564a; line-height: 1.55; }
+  .room-tip h4 { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid #b9c1b1; font-size: .84rem; font-weight: 600; color: #44594b; }
+  .room-tip .place-tip { margin-top: .35rem; font-size: .92rem; }
   .placement-guide .light-picker { margin-top: 1.75rem; }
   .light-picker legend { padding: 0; margin-bottom: .4rem; color: #44594b; font-size: .84rem; }
   .light-options { padding: 3px; border: 1px solid #a5b2a1; border-radius: 30px; }
