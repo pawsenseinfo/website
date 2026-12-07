@@ -3,6 +3,7 @@ dist/
 yayin/
 output/
 .astro/
+.claude/
 __pycache__/
 .env
 .dev.vars
