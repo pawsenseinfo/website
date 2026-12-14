@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { routes, type Page } from '../content/routes';
 import { site, type Locale } from '../content/site';
-import { projectEmail } from '../content/site-contact';
+import { projectEmail, instagramUrl } from '../content/site-contact';
 import '../styles/site.css';
 
 interface Props { locale: Locale; page: Page; title: string; description: string }
@@ -29,6 +29,7 @@ const structuredData = {
       name: 'PawSense',
       url: origin.href,
       email: projectEmail,
+      sameAs: [instagramUrl],
       logo: new URL('/apple-touch-icon.png', origin).href,
     },
   ],
