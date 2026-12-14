@@ -2,7 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import { routes, type Page } from '../content/routes';
 import { site, type Locale } from '../content/site';
-import { projectEmail } from '../content/site-contact';
+import { projectEmail, instagramHandle, instagramUrl } from '../content/site-contact';
 import { formsEnabled, promotion } from '../content/release';
 interface Props { locale: Locale; page: Page }
 const { locale, page } = Astro.props;
@@ -52,6 +52,11 @@ const groups = [
         <li>
           <a href={'mailto:' + projectEmail} aria-label={t.email + ': ' + projectEmail} title={projectEmail}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="M4.5 7.5l7.5 5.5 7.5-5.5" /></svg>
+          </a>
+        </li>
+        <li>
+          <a href={instagramUrl} target="_blank" rel="noopener" aria-label={'Instagram: @' + instagramHandle} title={'@' + instagramHandle}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r=".6" /></svg>
           </a>
         </li>
         <li>
